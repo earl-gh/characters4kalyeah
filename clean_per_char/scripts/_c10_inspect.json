@@ -1,0 +1,4775 @@
+{
+  "ok": true,
+  "xform": {
+    "arm_loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "arm_rot": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "arm_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mesh_rot": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "mesh_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "offset": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "bbox_min": [
+      -0.31372,
+      -0.21558,
+      0.0
+    ],
+    "bbox_max": [
+      0.31372,
+      0.21558,
+      0.99951
+    ],
+    "height": 0.99951
+  },
+  "hygiene_before": {
+    "verts": 5080,
+    "faces": 5529,
+    "tris": 9764,
+    "nm": 16,
+    "bnd": 399,
+    "wire": 0,
+    "loose_verts": 0,
+    "loose": 0,
+    "degen": 0,
+    "flipE": 0,
+    "uv_layers": 1,
+    "island_count": 17,
+    "min_island_verts": 18,
+    "bbox_min": [
+      -0.31372,
+      -0.21558,
+      0.0
+    ],
+    "bbox_max": [
+      0.31372,
+      0.21558,
+      0.99951
+    ],
+    "height": 0.99951
+  },
+  "bone_count": 78,
+  "bones": [
+    {
+      "name": "BoneRoot",
+      "parent": null,
+      "use_connect": false,
+      "head": [
+        0.00195,
+        -0.05271,
+        0.4939
+      ],
+      "tail": [
+        -0.0031,
+        -0.04518,
+        0.49811
+      ],
+      "length": 0.01,
+      "roll": -0.6514
+    },
+    {
+      "name": "Hip",
+      "parent": "BoneRoot",
+      "use_connect": false,
+      "head": [
+        0.00133,
+        -0.05178,
+        0.49442
+      ],
+      "tail": [
+        0.00184,
+        -0.05246,
+        0.52085
+      ],
+      "length": 0.02644,
+      "roll": -1.5767
+    },
+    {
+      "name": "Pelvis",
+      "parent": "Hip",
+      "use_connect": false,
+      "head": [
+        0.00195,
+        -0.05232,
+        0.50874
+      ],
+      "tail": [
+        0.04157,
+        -0.05279,
+        0.4528
+      ],
+      "length": 0.06855,
+      "roll": 0.9582
+    },
+    {
+      "name": "L_Thigh",
+      "parent": "Pelvis",
+      "use_connect": false,
+      "head": [
+        0.05271,
+        -0.05271,
+        0.46266
+      ],
+      "tail": [
+        0.07906,
+        -0.05564,
+        0.3104
+      ],
+      "length": 0.15456,
+      "roll": 1.4154
+    },
+    {
+      "name": "L_Calf",
+      "parent": "L_Thigh",
+      "use_connect": false,
+      "head": [
+        0.08785,
+        -0.05661,
+        0.25964
+      ],
+      "tail": [
+        0.1035,
+        -0.05273,
+        0.16363
+      ],
+      "length": 0.09735,
+      "roll": 1.3753
+    },
+    {
+      "name": "L_Foot",
+      "parent": "L_Calf",
+      "use_connect": false,
+      "head": [
+        0.11908,
+        -0.0488,
+        0.06833
+      ],
+      "tail": [
+        0.15422,
+        -0.12299,
+        0.02538
+      ],
+      "length": 0.09264,
+      "roll": 1.3511
+    },
+    {
+      "name": "L_ToeBase",
+      "parent": "L_Foot",
+      "use_connect": true,
+      "head": [
+        0.15422,
+        -0.12299,
+        0.02538
+      ],
+      "tail": [
+        0.18936,
+        -0.19717,
+        -0.01757
+      ],
+      "length": 0.09264,
+      "roll": 1.3511
+    },
+    {
+      "name": "L_CalfTwist01",
+      "parent": "L_Calf",
+      "use_connect": false,
+      "head": [
+        0.10347,
+        -0.05271,
+        0.16398
+      ],
+      "tail": [
+        0.11908,
+        -0.0488,
+        0.06833
+      ],
+      "length": 0.097,
+      "roll": 1.3747
+    },
+    {
+      "name": "L_CalfTwist02",
+      "parent": "L_CalfTwist01",
+      "use_connect": true,
+      "head": [
+        0.11908,
+        -0.0488,
+        0.06833
+      ],
+      "tail": [
+        0.1347,
+        -0.0449,
+        -0.02733
+      ],
+      "length": 0.097,
+      "roll": 1.3747
+    },
+    {
+      "name": "L_KneeShareBone",
+      "parent": "L_Calf",
+      "use_connect": false,
+      "head": [
+        0.08747,
+        -0.05752,
+        0.25923
+      ],
+      "tail": [
+        0.05313,
+        -0.14043,
+        0.2215
+      ],
+      "length": 0.09735,
+      "roll": -2.1707
+    },
+    {
+      "name": "L_ThighTwist01",
+      "parent": "L_Thigh",
+      "use_connect": false,
+      "head": [
+        0.07028,
+        -0.05466,
+        0.36115
+      ],
+      "tail": [
+        0.08785,
+        -0.05661,
+        0.25964
+      ],
+      "length": 0.10304,
+      "roll": 1.4154
+    },
+    {
+      "name": "L_ThighTwist02",
+      "parent": "L_ThighTwist01",
+      "use_connect": true,
+      "head": [
+        0.08785,
+        -0.05661,
+        0.25964
+      ],
+      "tail": [
+        0.10542,
+        -0.05857,
+        0.15813
+      ],
+      "length": 0.10304,
+      "roll": 1.4154
+    },
+    {
+      "name": "R_Thigh",
+      "parent": "Pelvis",
+      "use_connect": false,
+      "head": [
+        -0.0488,
+        -0.05271,
+        0.46266
+      ],
+      "tail": [
+        -0.07516,
+        -0.05564,
+        0.3104
+      ],
+      "length": 0.15456,
+      "roll": 1.7647
+    },
+    {
+      "name": "R_Calf",
+      "parent": "R_Thigh",
+      "use_connect": false,
+      "head": [
+        -0.08394,
+        -0.05661,
+        0.25964
+      ],
+      "tail": [
+        -0.09971,
+        -0.05258,
+        0.16316
+      ],
+      "length": 0.09785,
+      "roll": 1.6843
+    },
+    {
+      "name": "R_KneeShareBone",
+      "parent": "R_Calf",
+      "use_connect": false,
+      "head": [
+        -0.08454,
+        -0.05448,
+        0.25841
+      ],
+      "tail": [
+        -0.10766,
+        0.02785,
+        0.21086
+      ],
+      "length": 0.09785,
+      "roll": 0.5879
+    },
+    {
+      "name": "R_Foot",
+      "parent": "R_Calf",
+      "use_connect": false,
+      "head": [
+        -0.11518,
+        -0.0488,
+        0.06833
+      ],
+      "tail": [
+        -0.15032,
+        -0.12299,
+        0.02538
+      ],
+      "length": 0.09264,
+      "roll": -2.4007
+    },
+    {
+      "name": "R_ToeBase",
+      "parent": "R_Foot",
+      "use_connect": true,
+      "head": [
+        -0.15032,
+        -0.12299,
+        0.02538
+      ],
+      "tail": [
+        -0.18546,
+        -0.19717,
+        -0.01757
+      ],
+      "length": 0.09264,
+      "roll": -2.4007
+    },
+    {
+      "name": "R_CalfTwist01",
+      "parent": "R_Calf",
+      "use_connect": false,
+      "head": [
+        -0.09956,
+        -0.05271,
+        0.16398
+      ],
+      "tail": [
+        -0.11518,
+        -0.0488,
+        0.06833
+      ],
+      "length": 0.097,
+      "roll": 1.6853
+    },
+    {
+      "name": "R_CalfTwist02",
+      "parent": "R_CalfTwist01",
+      "use_connect": true,
+      "head": [
+        -0.11518,
+        -0.0488,
+        0.06833
+      ],
+      "tail": [
+        -0.1308,
+        -0.0449,
+        -0.02733
+      ],
+      "length": 0.097,
+      "roll": 1.6853
+    },
+    {
+      "name": "R_ThighTwist01",
+      "parent": "R_Thigh",
+      "use_connect": false,
+      "head": [
+        -0.06637,
+        -0.05466,
+        0.36115
+      ],
+      "tail": [
+        -0.08394,
+        -0.05661,
+        0.25964
+      ],
+      "length": 0.10304,
+      "roll": 1.7647
+    },
+    {
+      "name": "R_ThighTwist02",
+      "parent": "R_ThighTwist01",
+      "use_connect": true,
+      "head": [
+        -0.08394,
+        -0.05661,
+        0.25964
+      ],
+      "tail": [
+        -0.10151,
+        -0.05857,
+        0.15813
+      ],
+      "length": 0.10304,
+      "roll": 1.7647
+    },
+    {
+      "name": "Waist",
+      "parent": "Hip",
+      "use_connect": false,
+      "head": [
+        0.00195,
+        -0.05271,
+        0.53294
+      ],
+      "tail": [
+        0.00195,
+        -0.05271,
+        0.57979
+      ],
+      "length": 0.04685,
+      "roll": -1.5708
+    },
+    {
+      "name": "Spine01",
+      "parent": "Waist",
+      "use_connect": true,
+      "head": [
+        0.00195,
+        -0.05271,
+        0.57979
+      ],
+      "tail": [
+        0.00195,
+        -0.0488,
+        0.64226
+      ],
+      "length": 0.06259,
+      "roll": -1.5084
+    },
+    {
+      "name": "Spine02",
+      "parent": "Spine01",
+      "use_connect": true,
+      "head": [
+        0.00195,
+        -0.0488,
+        0.64226
+      ],
+      "tail": [
+        0.00195,
+        -0.04145,
+        0.72981
+      ],
+      "length": 0.08785,
+      "roll": -1.487
+    },
+    {
+      "name": "NeckTwist01",
+      "parent": "Spine02",
+      "use_connect": false,
+      "head": [
+        0.00195,
+        -0.041,
+        0.74378
+      ],
+      "tail": [
+        0.00195,
+        -0.0449,
+        0.77696
+      ],
+      "length": 0.03342,
+      "roll": -1.6879
+    },
+    {
+      "name": "NeckTwist02",
+      "parent": "NeckTwist01",
+      "use_connect": true,
+      "head": [
+        0.00195,
+        -0.0449,
+        0.77696
+      ],
+      "tail": [
+        0.00195,
+        -0.0488,
+        0.81015
+      ],
+      "length": 0.03342,
+      "roll": -1.6879
+    },
+    {
+      "name": "Head",
+      "parent": "NeckTwist02",
+      "use_connect": true,
+      "head": [
+        0.00195,
+        -0.0488,
+        0.81015
+      ],
+      "tail": [
+        0.00195,
+        -0.09956,
+        0.87652
+      ],
+      "length": 0.08356,
+      "roll": -2.2236
+    },
+    {
+      "name": "FacialBone",
+      "parent": "Head",
+      "use_connect": true,
+      "head": [
+        0.00195,
+        -0.09956,
+        0.87652
+      ],
+      "tail": [
+        0.00195,
+        -0.11853,
+        0.90134
+      ],
+      "length": 0.03123,
+      "roll": -2.2236
+    },
+    {
+      "name": "R_Eye",
+      "parent": "FacialBone",
+      "use_connect": false,
+      "head": [
+        -0.02928,
+        -0.09956,
+        0.87652
+      ],
+      "tail": [
+        -0.06052,
+        -0.09956,
+        0.87652
+      ],
+      "length": 0.03123,
+      "roll": 0.0
+    },
+    {
+      "name": "L_Eye",
+      "parent": "FacialBone",
+      "use_connect": false,
+      "head": [
+        0.03319,
+        -0.09956,
+        0.87652
+      ],
+      "tail": [
+        0.06442,
+        -0.09956,
+        0.87652
+      ],
+      "length": 0.03123,
+      "roll": -0.0
+    },
+    {
+      "name": "L_Clavicle",
+      "parent": "Spine02",
+      "use_connect": false,
+      "head": [
+        0.02147,
+        -0.041,
+        0.72035
+      ],
+      "tail": [
+        0.09175,
+        -0.03319,
+        0.71645
+      ],
+      "length": 0.07082,
+      "roll": 0.0524
+    },
+    {
+      "name": "L_Upperarm",
+      "parent": "L_Clavicle",
+      "use_connect": true,
+      "head": [
+        0.09175,
+        -0.03319,
+        0.71645
+      ],
+      "tail": [
+        0.15617,
+        -0.03612,
+        0.63446
+      ],
+      "length": 0.10431,
+      "roll": 0.9185
+    },
+    {
+      "name": "L_Forearm",
+      "parent": "L_Upperarm",
+      "use_connect": false,
+      "head": [
+        0.17765,
+        -0.03709,
+        0.60713
+      ],
+      "tail": [
+        0.21605,
+        -0.05805,
+        0.56011
+      ],
+      "length": 0.06423,
+      "roll": 1.0448
+    },
+    {
+      "name": "L_ForearmTwist01",
+      "parent": "L_Forearm",
+      "use_connect": false,
+      "head": [
+        0.21595,
+        -0.05803,
+        0.56048
+      ],
+      "tail": [
+        0.25425,
+        -0.07896,
+        0.51384
+      ],
+      "length": 0.06388,
+      "roll": 1.0423
+    },
+    {
+      "name": "L_ForearmTwist02",
+      "parent": "L_ForearmTwist01",
+      "use_connect": true,
+      "head": [
+        0.25425,
+        -0.07896,
+        0.51384
+      ],
+      "tail": [
+        0.29255,
+        -0.0999,
+        0.4672
+      ],
+      "length": 0.06388,
+      "roll": 1.0423
+    },
+    {
+      "name": "L_ElbowShareBone",
+      "parent": "L_Forearm",
+      "use_connect": false,
+      "head": [
+        0.1781,
+        -0.03729,
+        0.60622
+      ],
+      "tail": [
+        0.20605,
+        -0.04981,
+        0.54977
+      ],
+      "length": 0.06423,
+      "roll": 1.233
+    },
+    {
+      "name": "L_Hand",
+      "parent": "L_Forearm",
+      "use_connect": false,
+      "head": [
+        0.25425,
+        -0.07896,
+        0.51384
+      ],
+      "tail": [
+        0.28784,
+        -0.10149,
+        0.46153
+      ],
+      "length": 0.06612,
+      "roll": 1.1912
+    },
+    {
+      "name": "L_Pinky1",
+      "parent": "L_Hand",
+      "use_connect": false,
+      "head": [
+        0.28654,
+        -0.07271,
+        0.45656
+      ],
+      "tail": [
+        0.29018,
+        -0.07271,
+        0.44094
+      ],
+      "length": 0.01604,
+      "roll": 1.3416
+    },
+    {
+      "name": "L_Pinky2",
+      "parent": "L_Pinky1",
+      "use_connect": true,
+      "head": [
+        0.29018,
+        -0.07271,
+        0.44094
+      ],
+      "tail": [
+        0.29122,
+        -0.07271,
+        0.42688
+      ],
+      "length": 0.0141,
+      "roll": 1.4969
+    },
+    {
+      "name": "L_Pinky3",
+      "parent": "L_Pinky2",
+      "use_connect": true,
+      "head": [
+        0.29122,
+        -0.07271,
+        0.42688
+      ],
+      "tail": [
+        0.29226,
+        -0.07271,
+        0.41282
+      ],
+      "length": 0.0141,
+      "roll": 1.4969
+    },
+    {
+      "name": "L_Ring1",
+      "parent": "L_Hand",
+      "use_connect": false,
+      "head": [
+        0.29331,
+        -0.0899,
+        0.4524
+      ],
+      "tail": [
+        0.29747,
+        -0.09198,
+        0.43626
+      ],
+      "length": 0.0168,
+      "roll": 1.4146
+    },
+    {
+      "name": "L_Ring2",
+      "parent": "L_Ring1",
+      "use_connect": true,
+      "head": [
+        0.29747,
+        -0.09198,
+        0.43626
+      ],
+      "tail": [
+        0.29955,
+        -0.09406,
+        0.41959
+      ],
+      "length": 0.01692,
+      "roll": 1.5554
+    },
+    {
+      "name": "L_Ring3",
+      "parent": "L_Ring2",
+      "use_connect": true,
+      "head": [
+        0.29955,
+        -0.09406,
+        0.41959
+      ],
+      "tail": [
+        0.30164,
+        -0.09614,
+        0.40293
+      ],
+      "length": 0.01692,
+      "roll": 1.5554
+    },
+    {
+      "name": "L_Mid1",
+      "parent": "L_Hand",
+      "use_connect": false,
+      "head": [
+        0.29122,
+        -0.10916,
+        0.45708
+      ],
+      "tail": [
+        0.30164,
+        -0.11229,
+        0.44042
+      ],
+      "length": 0.0199,
+      "roll": 1.0997
+    },
+    {
+      "name": "L_Mid2",
+      "parent": "L_Mid1",
+      "use_connect": true,
+      "head": [
+        0.30164,
+        -0.11229,
+        0.44042
+      ],
+      "tail": [
+        0.30528,
+        -0.11541,
+        0.4222
+      ],
+      "length": 0.01885,
+      "roll": 1.51
+    },
+    {
+      "name": "L_Mid3",
+      "parent": "L_Mid2",
+      "use_connect": true,
+      "head": [
+        0.30528,
+        -0.11541,
+        0.4222
+      ],
+      "tail": [
+        0.30893,
+        -0.11853,
+        0.40397
+      ],
+      "length": 0.01885,
+      "roll": 1.51
+    },
+    {
+      "name": "L_Index1",
+      "parent": "L_Hand",
+      "use_connect": false,
+      "head": [
+        0.29278,
+        -0.12739,
+        0.45917
+      ],
+      "tail": [
+        0.29903,
+        -0.13155,
+        0.44459
+      ],
+      "length": 0.0164,
+      "roll": 1.3358
+    },
+    {
+      "name": "L_Index2",
+      "parent": "L_Index1",
+      "use_connect": true,
+      "head": [
+        0.29903,
+        -0.13155,
+        0.44459
+      ],
+      "tail": [
+        0.3006,
+        -0.13468,
+        0.43001
+      ],
+      "length": 0.01499,
+      "roll": 1.6528
+    },
+    {
+      "name": "L_Index3",
+      "parent": "L_Index2",
+      "use_connect": true,
+      "head": [
+        0.3006,
+        -0.13468,
+        0.43001
+      ],
+      "tail": [
+        0.30216,
+        -0.1378,
+        0.41543
+      ],
+      "length": 0.01499,
+      "roll": 1.6528
+    },
+    {
+      "name": "L_Thumb1",
+      "parent": "L_Hand",
+      "use_connect": false,
+      "head": [
+        0.25738,
+        -0.10552,
+        0.49249
+      ],
+      "tail": [
+        0.25738,
+        -0.12582,
+        0.47635
+      ],
+      "length": 0.02594,
+      "roll": 2.47
+    },
+    {
+      "name": "L_Thumb2",
+      "parent": "L_Thumb1",
+      "use_connect": true,
+      "head": [
+        0.25738,
+        -0.12582,
+        0.47635
+      ],
+      "tail": [
+        0.25634,
+        -0.14197,
+        0.45813
+      ],
+      "length": 0.02437,
+      "roll": 2.3906
+    },
+    {
+      "name": "L_Thumb3",
+      "parent": "L_Thumb2",
+      "use_connect": true,
+      "head": [
+        0.25634,
+        -0.14197,
+        0.45813
+      ],
+      "tail": [
+        0.25529,
+        -0.15811,
+        0.4399
+      ],
+      "length": 0.02437,
+      "roll": 2.3906
+    },
+    {
+      "name": "L_UpperarmTwist01",
+      "parent": "L_Upperarm",
+      "use_connect": false,
+      "head": [
+        0.1347,
+        -0.03514,
+        0.66179
+      ],
+      "tail": [
+        0.17765,
+        -0.03709,
+        0.60713
+      ],
+      "length": 0.06954,
+      "roll": 0.9185
+    },
+    {
+      "name": "L_UpperarmTwist02",
+      "parent": "L_UpperarmTwist01",
+      "use_connect": true,
+      "head": [
+        0.17765,
+        -0.03709,
+        0.60713
+      ],
+      "tail": [
+        0.2206,
+        -0.03904,
+        0.55246
+      ],
+      "length": 0.06954,
+      "roll": 0.9185
+    },
+    {
+      "name": "R_Clavicle",
+      "parent": "Spine02",
+      "use_connect": false,
+      "head": [
+        -0.01757,
+        -0.041,
+        0.72035
+      ],
+      "tail": [
+        -0.08785,
+        -0.03319,
+        0.71645
+      ],
+      "length": 0.07082,
+      "roll": 0.8749
+    },
+    {
+      "name": "R_Upperarm",
+      "parent": "R_Clavicle",
+      "use_connect": true,
+      "head": [
+        -0.08785,
+        -0.03319,
+        0.71645
+      ],
+      "tail": [
+        -0.15227,
+        -0.03612,
+        0.63446
+      ],
+      "length": 0.10431,
+      "roll": 2.2945
+    },
+    {
+      "name": "R_Forearm",
+      "parent": "R_Upperarm",
+      "use_connect": false,
+      "head": [
+        -0.17374,
+        -0.03709,
+        0.60712
+      ],
+      "tail": [
+        -0.2127,
+        -0.05791,
+        0.56029
+      ],
+      "length": 0.06438,
+      "roll": 2.9455
+    },
+    {
+      "name": "R_ElbowShareBone",
+      "parent": "R_Forearm",
+      "use_connect": false,
+      "head": [
+        -0.17307,
+        -0.03698,
+        0.60685
+      ],
+      "tail": [
+        -0.11413,
+        -0.02701,
+        0.58294
+      ],
+      "length": 0.06438,
+      "roll": 0.3551
+    },
+    {
+      "name": "R_ForearmTwist01",
+      "parent": "R_Forearm",
+      "use_connect": false,
+      "head": [
+        -0.21257,
+        -0.05783,
+        0.56048
+      ],
+      "tail": [
+        -0.2514,
+        -0.07857,
+        0.51384
+      ],
+      "length": 0.06414,
+      "roll": 2.9464
+    },
+    {
+      "name": "R_ForearmTwist02",
+      "parent": "R_ForearmTwist01",
+      "use_connect": true,
+      "head": [
+        -0.2514,
+        -0.07857,
+        0.51384
+      ],
+      "tail": [
+        -0.29024,
+        -0.09931,
+        0.4672
+      ],
+      "length": 0.06414,
+      "roll": 2.9464
+    },
+    {
+      "name": "R_Hand",
+      "parent": "R_Forearm",
+      "use_connect": false,
+      "head": [
+        -0.2514,
+        -0.07857,
+        0.51384
+      ],
+      "tail": [
+        -0.28612,
+        -0.10065,
+        0.46295
+      ],
+      "length": 0.06544,
+      "roll": 2.8051
+    },
+    {
+      "name": "R_Ring1",
+      "parent": "R_Hand",
+      "use_connect": false,
+      "head": [
+        -0.29046,
+        -0.09003,
+        0.45656
+      ],
+      "tail": [
+        -0.29566,
+        -0.09159,
+        0.43938
+      ],
+      "length": 0.01802,
+      "roll": 1.9819
+    },
+    {
+      "name": "R_Ring2",
+      "parent": "R_Ring1",
+      "use_connect": true,
+      "head": [
+        -0.29566,
+        -0.09159,
+        0.43938
+      ],
+      "tail": [
+        -0.29879,
+        -0.09367,
+        0.42272
+      ],
+      "length": 0.01708,
+      "roll": 1.9034
+    },
+    {
+      "name": "R_Ring3",
+      "parent": "R_Ring2",
+      "use_connect": true,
+      "head": [
+        -0.29879,
+        -0.09367,
+        0.42272
+      ],
+      "tail": [
+        -0.30191,
+        -0.09575,
+        0.40605
+      ],
+      "length": 0.01708,
+      "roll": 1.9034
+    },
+    {
+      "name": "R_Mid1",
+      "parent": "R_Hand",
+      "use_connect": false,
+      "head": [
+        -0.29046,
+        -0.10825,
+        0.4576
+      ],
+      "tail": [
+        -0.30035,
+        -0.1119,
+        0.44198
+      ],
+      "length": 0.01885,
+      "roll": 2.4865
+    },
+    {
+      "name": "R_Mid2",
+      "parent": "R_Mid1",
+      "use_connect": true,
+      "head": [
+        -0.30035,
+        -0.1119,
+        0.44198
+      ],
+      "tail": [
+        -0.30452,
+        -0.1145,
+        0.4248
+      ],
+      "length": 0.01787,
+      "roll": 1.9943
+    },
+    {
+      "name": "R_Mid3",
+      "parent": "R_Mid2",
+      "use_connect": true,
+      "head": [
+        -0.30452,
+        -0.1145,
+        0.4248
+      ],
+      "tail": [
+        -0.30868,
+        -0.1171,
+        0.40762
+      ],
+      "length": 0.01787,
+      "roll": 1.9943
+    },
+    {
+      "name": "R_Thumb1",
+      "parent": "R_Hand",
+      "use_connect": false,
+      "head": [
+        -0.25661,
+        -0.10513,
+        0.49353
+      ],
+      "tail": [
+        -0.25661,
+        -0.12595,
+        0.47739
+      ],
+      "length": 0.02635,
+      "roll": 2.4823
+    },
+    {
+      "name": "R_Thumb2",
+      "parent": "R_Thumb1",
+      "use_connect": true,
+      "head": [
+        -0.25661,
+        -0.12595,
+        0.47739
+      ],
+      "tail": [
+        -0.25609,
+        -0.1421,
+        0.4576
+      ],
+      "length": 0.02554,
+      "roll": 2.2122
+    },
+    {
+      "name": "R_Thumb3",
+      "parent": "R_Thumb2",
+      "use_connect": true,
+      "head": [
+        -0.25609,
+        -0.1421,
+        0.4576
+      ],
+      "tail": [
+        -0.25557,
+        -0.15824,
+        0.43782
+      ],
+      "length": 0.02554,
+      "roll": 2.2122
+    },
+    {
+      "name": "R_Index1",
+      "parent": "R_Hand",
+      "use_connect": false,
+      "head": [
+        -0.28994,
+        -0.127,
+        0.46073
+      ],
+      "tail": [
+        -0.29723,
+        -0.13116,
+        0.44771
+      ],
+      "length": 0.01549,
+      "roll": 2.5405
+    },
+    {
+      "name": "R_Index2",
+      "parent": "R_Index1",
+      "use_connect": true,
+      "head": [
+        -0.29723,
+        -0.13116,
+        0.44771
+      ],
+      "tail": [
+        -0.29931,
+        -0.13429,
+        0.43469
+      ],
+      "length": 0.01355,
+      "roll": 2.0019
+    },
+    {
+      "name": "R_Index3",
+      "parent": "R_Index2",
+      "use_connect": true,
+      "head": [
+        -0.29931,
+        -0.13429,
+        0.43469
+      ],
+      "tail": [
+        -0.30139,
+        -0.13741,
+        0.42168
+      ],
+      "length": 0.01355,
+      "roll": 2.0019
+    },
+    {
+      "name": "R_Pinky1",
+      "parent": "R_Hand",
+      "use_connect": false,
+      "head": [
+        -0.28629,
+        -0.07232,
+        0.45708
+      ],
+      "tail": [
+        -0.28994,
+        -0.0718,
+        0.4425
+      ],
+      "length": 0.01504,
+      "roll": 1.7714
+    },
+    {
+      "name": "R_Pinky2",
+      "parent": "R_Pinky1",
+      "use_connect": true,
+      "head": [
+        -0.28994,
+        -0.0718,
+        0.4425
+      ],
+      "tail": [
+        -0.29098,
+        -0.07232,
+        0.42844
+      ],
+      "length": 0.01411,
+      "roll": 1.6845
+    },
+    {
+      "name": "R_Pinky3",
+      "parent": "R_Pinky2",
+      "use_connect": true,
+      "head": [
+        -0.29098,
+        -0.07232,
+        0.42844
+      ],
+      "tail": [
+        -0.29202,
+        -0.07284,
+        0.41439
+      ],
+      "length": 0.01411,
+      "roll": 1.6845
+    },
+    {
+      "name": "R_UpperarmTwist01",
+      "parent": "R_Upperarm",
+      "use_connect": false,
+      "head": [
+        -0.1308,
+        -0.03514,
+        0.66179
+      ],
+      "tail": [
+        -0.17374,
+        -0.03709,
+        0.60713
+      ],
+      "length": 0.06954,
+      "roll": 2.2945
+    },
+    {
+      "name": "R_UpperarmTwist02",
+      "parent": "R_UpperarmTwist01",
+      "use_connect": true,
+      "head": [
+        -0.17374,
+        -0.03709,
+        0.60713
+      ],
+      "tail": [
+        -0.21669,
+        -0.03904,
+        0.55246
+      ],
+      "length": 0.06954,
+      "roll": 2.2945
+    }
+  ],
+  "vgroup_count": 51,
+  "weighted_vgroup_count": 51,
+  "vgroups": [
+    {
+      "name": "Head",
+      "verts": 2231,
+      "w_sum": 2142.408,
+      "max_w": 1.0,
+      "centroid": [
+        -0.0014,
+        -0.0382,
+        0.811
+      ]
+    },
+    {
+      "name": "Spine02",
+      "verts": 1549,
+      "w_sum": 95.636,
+      "max_w": 0.6197,
+      "centroid": [
+        0.001,
+        -0.0404,
+        0.6978
+      ]
+    },
+    {
+      "name": "L_Thigh",
+      "verts": 487,
+      "w_sum": 210.793,
+      "max_w": 1.0,
+      "centroid": [
+        0.0662,
+        -0.0466,
+        0.3616
+      ]
+    },
+    {
+      "name": "R_Thigh",
+      "verts": 427,
+      "w_sum": 242.275,
+      "max_w": 1.0,
+      "centroid": [
+        -0.0674,
+        -0.0468,
+        0.3738
+      ]
+    },
+    {
+      "name": "Spine01",
+      "verts": 395,
+      "w_sum": 84.692,
+      "max_w": 0.6791,
+      "centroid": [
+        0.0044,
+        -0.0541,
+        0.6213
+      ]
+    },
+    {
+      "name": "R_Upperarm",
+      "verts": 385,
+      "w_sum": 127.867,
+      "max_w": 1.0,
+      "centroid": [
+        -0.1101,
+        -0.036,
+        0.6882
+      ]
+    },
+    {
+      "name": "R_Calf",
+      "verts": 348,
+      "w_sum": 99.811,
+      "max_w": 1.0,
+      "centroid": [
+        -0.0909,
+        -0.0404,
+        0.2101
+      ]
+    },
+    {
+      "name": "L_Clavicle",
+      "verts": 346,
+      "w_sum": 109.925,
+      "max_w": 0.8466,
+      "centroid": [
+        0.0708,
+        -0.0375,
+        0.7233
+      ]
+    },
+    {
+      "name": "L_Calf",
+      "verts": 342,
+      "w_sum": 100.062,
+      "max_w": 1.0,
+      "centroid": [
+        0.0911,
+        -0.0402,
+        0.2039
+      ]
+    },
+    {
+      "name": "R_Clavicle",
+      "verts": 342,
+      "w_sum": 106.739,
+      "max_w": 0.8425,
+      "centroid": [
+        -0.068,
+        -0.038,
+        0.7253
+      ]
+    },
+    {
+      "name": "R_Foot",
+      "verts": 321,
+      "w_sum": 162.461,
+      "max_w": 1.0,
+      "centroid": [
+        -0.139,
+        -0.0747,
+        0.0366
+      ]
+    },
+    {
+      "name": "L_Foot",
+      "verts": 314,
+      "w_sum": 158.309,
+      "max_w": 1.0,
+      "centroid": [
+        0.138,
+        -0.0747,
+        0.0367
+      ]
+    },
+    {
+      "name": "L_Upperarm",
+      "verts": 303,
+      "w_sum": 119.418,
+      "max_w": 1.0,
+      "centroid": [
+        0.1119,
+        -0.0357,
+        0.6868
+      ]
+    },
+    {
+      "name": "L_ToeBase",
+      "verts": 302,
+      "w_sum": 128.228,
+      "max_w": 1.0,
+      "centroid": [
+        0.1696,
+        -0.1274,
+        0.0231
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "verts": 298,
+      "w_sum": 50.446,
+      "max_w": 0.5363,
+      "centroid": [
+        0.0033,
+        -0.0446,
+        0.4549
+      ]
+    },
+    {
+      "name": "R_ToeBase",
+      "verts": 292,
+      "w_sum": 127.823,
+      "max_w": 1.0,
+      "centroid": [
+        -0.1675,
+        -0.127,
+        0.0235
+      ]
+    },
+    {
+      "name": "Waist",
+      "verts": 256,
+      "w_sum": 56.441,
+      "max_w": 0.5527,
+      "centroid": [
+        0.0198,
+        -0.0627,
+        0.5435
+      ]
+    },
+    {
+      "name": "R_Hand",
+      "verts": 211,
+      "w_sum": 142.803,
+      "max_w": 1.0,
+      "centroid": [
+        -0.2566,
+        -0.079,
+        0.509
+      ]
+    },
+    {
+      "name": "L_Hand",
+      "verts": 114,
+      "w_sum": 42.559,
+      "max_w": 0.9744,
+      "centroid": [
+        0.2662,
+        -0.0846,
+        0.4912
+      ]
+    },
+    {
+      "name": "L_Forearm",
+      "verts": 110,
+      "w_sum": 63.255,
+      "max_w": 1.0,
+      "centroid": [
+        0.2018,
+        -0.0492,
+        0.5764
+      ]
+    },
+    {
+      "name": "R_Forearm",
+      "verts": 99,
+      "w_sum": 58.993,
+      "max_w": 1.0,
+      "centroid": [
+        -0.1975,
+        -0.0478,
+        0.5812
+      ]
+    },
+    {
+      "name": "L_Thumb1",
+      "verts": 82,
+      "w_sum": 26.702,
+      "max_w": 0.9248,
+      "centroid": [
+        0.2561,
+        -0.1167,
+        0.4849
+      ]
+    },
+    {
+      "name": "R_Thumb1",
+      "verts": 80,
+      "w_sum": 24.346,
+      "max_w": 0.9349,
+      "centroid": [
+        -0.2554,
+        -0.1162,
+        0.4855
+      ]
+    },
+    {
+      "name": "L_Thumb2",
+      "verts": 79,
+      "w_sum": 33.077,
+      "max_w": 0.9162,
+      "centroid": [
+        0.2558,
+        -0.1358,
+        0.4665
+      ]
+    },
+    {
+      "name": "R_Thumb2",
+      "verts": 79,
+      "w_sum": 35.432,
+      "max_w": 0.9307,
+      "centroid": [
+        -0.2553,
+        -0.1358,
+        0.4666
+      ]
+    },
+    {
+      "name": "L_Pinky1",
+      "verts": 70,
+      "w_sum": 26.46,
+      "max_w": 0.9978,
+      "centroid": [
+        0.286,
+        -0.0705,
+        0.4548
+      ]
+    },
+    {
+      "name": "R_Pinky1",
+      "verts": 66,
+      "w_sum": 22.188,
+      "max_w": 0.9499,
+      "centroid": [
+        -0.2852,
+        -0.0707,
+        0.4574
+      ]
+    },
+    {
+      "name": "L_Index1",
+      "verts": 64,
+      "w_sum": 23.459,
+      "max_w": 1.0,
+      "centroid": [
+        0.2936,
+        -0.129,
+        0.4564
+      ]
+    },
+    {
+      "name": "R_Ring1",
+      "verts": 63,
+      "w_sum": 13.865,
+      "max_w": 0.8901,
+      "centroid": [
+        -0.2938,
+        -0.09,
+        0.4507
+      ]
+    },
+    {
+      "name": "L_Ring1",
+      "verts": 62,
+      "w_sum": 19.366,
+      "max_w": 0.9452,
+      "centroid": [
+        0.2961,
+        -0.0898,
+        0.4462
+      ]
+    },
+    {
+      "name": "R_Index1",
+      "verts": 59,
+      "w_sum": 17.813,
+      "max_w": 0.9993,
+      "centroid": [
+        -0.2911,
+        -0.1276,
+        0.4607
+      ]
+    },
+    {
+      "name": "L_Mid2",
+      "verts": 58,
+      "w_sum": 26.161,
+      "max_w": 0.973,
+      "centroid": [
+        0.3034,
+        -0.1138,
+        0.4326
+      ]
+    },
+    {
+      "name": "L_Mid1",
+      "verts": 57,
+      "w_sum": 14.895,
+      "max_w": 0.8314,
+      "centroid": [
+        0.2986,
+        -0.1106,
+        0.4518
+      ]
+    },
+    {
+      "name": "R_Mid1",
+      "verts": 57,
+      "w_sum": 12.501,
+      "max_w": 0.8551,
+      "centroid": [
+        -0.2971,
+        -0.1098,
+        0.4536
+      ]
+    },
+    {
+      "name": "L_Pinky2",
+      "verts": 55,
+      "w_sum": 21.411,
+      "max_w": 0.9382,
+      "centroid": [
+        0.2911,
+        -0.0725,
+        0.4342
+      ]
+    },
+    {
+      "name": "R_Pinky2",
+      "verts": 55,
+      "w_sum": 23.009,
+      "max_w": 0.9516,
+      "centroid": [
+        -0.2907,
+        -0.0713,
+        0.4362
+      ]
+    },
+    {
+      "name": "L_Ring2",
+      "verts": 53,
+      "w_sum": 21.972,
+      "max_w": 0.928,
+      "centroid": [
+        0.2983,
+        -0.0925,
+        0.4279
+      ]
+    },
+    {
+      "name": "L_Thumb3",
+      "verts": 50,
+      "w_sum": 27.449,
+      "max_w": 1.0,
+      "centroid": [
+        0.2568,
+        -0.1488,
+        0.4477
+      ]
+    },
+    {
+      "name": "L_Index2",
+      "verts": 47,
+      "w_sum": 16.9,
+      "max_w": 0.91,
+      "centroid": [
+        0.3001,
+        -0.1331,
+        0.4375
+      ]
+    },
+    {
+      "name": "R_Thumb3",
+      "verts": 46,
+      "w_sum": 26.302,
+      "max_w": 1.0,
+      "centroid": [
+        -0.2572,
+        -0.149,
+        0.4472
+      ]
+    },
+    {
+      "name": "R_Ring3",
+      "verts": 45,
+      "w_sum": 26.567,
+      "max_w": 1.0,
+      "centroid": [
+        -0.2994,
+        -0.0937,
+        0.4137
+      ]
+    },
+    {
+      "name": "R_Mid3",
+      "verts": 45,
+      "w_sum": 26.438,
+      "max_w": 1.0,
+      "centroid": [
+        -0.3058,
+        -0.1163,
+        0.4157
+      ]
+    },
+    {
+      "name": "R_Ring2",
+      "verts": 43,
+      "w_sum": 18.401,
+      "max_w": 0.8931,
+      "centroid": [
+        -0.2982,
+        -0.0915,
+        0.4347
+      ]
+    },
+    {
+      "name": "R_Mid2",
+      "verts": 42,
+      "w_sum": 18.77,
+      "max_w": 0.8961,
+      "centroid": [
+        -0.303,
+        -0.113,
+        0.4383
+      ]
+    },
+    {
+      "name": "R_Index3",
+      "verts": 41,
+      "w_sum": 25.425,
+      "max_w": 1.0,
+      "centroid": [
+        -0.3008,
+        -0.1364,
+        0.4247
+      ]
+    },
+    {
+      "name": "R_Index2",
+      "verts": 37,
+      "w_sum": 14.892,
+      "max_w": 0.8745,
+      "centroid": [
+        -0.2989,
+        -0.1317,
+        0.4447
+      ]
+    },
+    {
+      "name": "R_Pinky3",
+      "verts": 35,
+      "w_sum": 18.881,
+      "max_w": 1.0,
+      "centroid": [
+        -0.2911,
+        -0.073,
+        0.4201
+      ]
+    },
+    {
+      "name": "L_Pinky3",
+      "verts": 27,
+      "w_sum": 16.292,
+      "max_w": 1.0,
+      "centroid": [
+        0.2909,
+        -0.0724,
+        0.4189
+      ]
+    },
+    {
+      "name": "L_Ring3",
+      "verts": 26,
+      "w_sum": 16.668,
+      "max_w": 1.0,
+      "centroid": [
+        0.2995,
+        -0.0942,
+        0.4093
+      ]
+    },
+    {
+      "name": "L_Mid3",
+      "verts": 26,
+      "w_sum": 16.714,
+      "max_w": 1.0,
+      "centroid": [
+        0.3061,
+        -0.1169,
+        0.411
+      ]
+    },
+    {
+      "name": "L_Index3",
+      "verts": 25,
+      "w_sum": 16.7,
+      "max_w": 1.0,
+      "centroid": [
+        0.301,
+        -0.1371,
+        0.4209
+      ]
+    }
+  ],
+  "islands": [
+    {
+      "verts": 3548,
+      "bbox_min": [
+        -0.3137,
+        -0.1555,
+        0.2637
+      ],
+      "bbox_max": [
+        0.3137,
+        0.2156,
+        0.9297
+      ]
+    },
+    {
+      "verts": 286,
+      "bbox_min": [
+        0.0227,
+        -0.1692,
+        0.0151
+      ],
+      "bbox_max": [
+        0.2073,
+        -0.0012,
+        0.3452
+      ]
+    },
+    {
+      "verts": 285,
+      "bbox_min": [
+        -0.2073,
+        -0.1692,
+        0.0151
+      ],
+      "bbox_max": [
+        -0.0227,
+        -0.0012,
+        0.3452
+      ]
+    },
+    {
+      "verts": 238,
+      "bbox_min": [
+        -0.0916,
+        -0.2156,
+        0.8784
+      ],
+      "bbox_max": [
+        0.0911,
+        0.0876,
+        0.9946
+      ]
+    },
+    {
+      "verts": 96,
+      "bbox_min": [
+        -0.2751,
+        -0.1062,
+        0.4971
+      ],
+      "bbox_max": [
+        -0.2302,
+        -0.05,
+        0.5342
+      ]
+    },
+    {
+      "verts": 75,
+      "bbox_min": [
+        -0.1794,
+        -0.1492,
+        0.0151
+      ],
+      "bbox_max": [
+        -0.1052,
+        -0.0413,
+        0.0518
+      ]
+    },
+    {
+      "verts": 75,
+      "bbox_min": [
+        -0.0505,
+        -0.1199,
+        0.8462
+      ],
+      "bbox_max": [
+        -0.011,
+        -0.1072,
+        0.8872
+      ]
+    },
+    {
+      "verts": 75,
+      "bbox_min": [
+        0.011,
+        -0.1199,
+        0.8462
+      ],
+      "bbox_max": [
+        0.0505,
+        -0.1072,
+        0.8872
+      ]
+    },
+    {
+      "verts": 74,
+      "bbox_min": [
+        0.1052,
+        -0.1492,
+        0.0151
+      ],
+      "bbox_max": [
+        0.1794,
+        -0.0413,
+        0.0518
+      ]
+    },
+    {
+      "verts": 59,
+      "bbox_min": [
+        -0.0369,
+        -0.1565,
+        0.9106
+      ],
+      "bbox_max": [
+        0.0369,
+        -0.137,
+        0.9287
+      ]
+    },
+    {
+      "verts": 56,
+      "bbox_min": [
+        -0.2112,
+        -0.178,
+        -0.0
+      ],
+      "bbox_max": [
+        -0.0828,
+        0.0007,
+        0.0156
+      ]
+    },
+    {
+      "verts": 56,
+      "bbox_min": [
+        0.0828,
+        -0.178,
+        -0.0
+      ],
+      "bbox_max": [
+        0.2112,
+        0.0007,
+        0.0156
+      ]
+    },
+    {
+      "verts": 42,
+      "bbox_min": [
+        -0.0583,
+        -0.1243,
+        0.8618
+      ],
+      "bbox_max": [
+        -0.0164,
+        -0.1052,
+        0.8735
+      ]
+    },
+    {
+      "verts": 42,
+      "bbox_min": [
+        0.0164,
+        -0.1243,
+        0.8618
+      ],
+      "bbox_max": [
+        0.0583,
+        -0.1052,
+        0.8735
+      ]
+    },
+    {
+      "verts": 37,
+      "bbox_min": [
+        -0.011,
+        -0.0286,
+        0.9902
+      ],
+      "bbox_max": [
+        0.011,
+        -0.0066,
+        0.9995
+      ]
+    },
+    {
+      "verts": 18,
+      "bbox_min": [
+        -0.0212,
+        -0.1272,
+        0.8086
+      ],
+      "bbox_max": [
+        0.0212,
+        -0.1179,
+        0.8169
+      ]
+    },
+    {
+      "verts": 18,
+      "bbox_min": [
+        -0.0222,
+        -0.1292,
+        0.813
+      ],
+      "bbox_max": [
+        0.0222,
+        -0.1189,
+        0.8228
+      ]
+    }
+  ],
+  "tere_nape": {
+    "slices": [
+      {
+        "z": 0.64,
+        "center": {
+          "n": 13,
+          "y_min": -0.1296,
+          "y_max": 0.1707,
+          "rear_backface_ys": [
+            0.0253,
+            0.0256,
+            0.1594,
+            0.1677,
+            0.1705
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.1023,
+            0.1702,
+            3
+          ],
+          "light_skin_y_range": [
+            0.0251,
+            0.1707,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0684
+        },
+        "side": {
+          "n": 20,
+          "y_min": -0.1243,
+          "y_max": 0.1907,
+          "rear_backface_ys": [
+            0.0001,
+            0.0221,
+            0.1418,
+            0.1541,
+            0.1756
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0007,
+            0.1863,
+            3
+          ],
+          "light_skin_y_range": [
+            0.0007,
+            0.1907,
+            12
+          ],
+          "est_gap_hair_minus_skin": -0.1914
+        }
+      },
+      {
+        "z": 0.655,
+        "center": {
+          "n": 4,
+          "y_min": 0.0271,
+          "y_max": 0.1707,
+          "rear_backface_ys": [
+            0.0272,
+            0.0275,
+            0.0295,
+            0.0663,
+            0.1498
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0276,
+            0.0315,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0271,
+            0.1707,
+            2
+          ],
+          "est_gap_hair_minus_skin": -0.1431
+        },
+        "side": {
+          "n": 20,
+          "y_min": -0.095,
+          "y_max": 0.1804,
+          "rear_backface_ys": [
+            -0.0403,
+            -0.0095,
+            0.0144,
+            0.026,
+            0.1712
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0095,
+            0.1804,
+            9
+          ],
+          "light_skin_y_range": [
+            0.0144,
+            0.1716,
+            5
+          ],
+          "est_gap_hair_minus_skin": -0.1812
+        }
+      },
+      {
+        "z": 0.67,
+        "center": {
+          "n": 7,
+          "y_min": -0.1238,
+          "y_max": 0.0315,
+          "rear_backface_ys": [
+            0.0267,
+            0.027,
+            0.0273,
+            0.0286,
+            0.0309
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0266,
+            0.0315,
+            3
+          ],
+          "light_skin_y_range": [
+            0.0271,
+            0.0271,
+            1
+          ],
+          "est_gap_hair_minus_skin": -0.0005
+        },
+        "side": {
+          "n": 22,
+          "y_min": -0.1189,
+          "y_max": 0.1638,
+          "rear_backface_ys": [
+            -0.0567,
+            -0.0498,
+            -0.0432,
+            0.0032,
+            0.1095
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0144,
+            0.1638,
+            7
+          ],
+          "light_skin_y_range": [
+            -0.0042,
+            0.1594,
+            5
+          ],
+          "est_gap_hair_minus_skin": -0.1738
+        }
+      },
+      {
+        "z": 0.685,
+        "center": {
+          "n": 9,
+          "y_min": -0.1135,
+          "y_max": 0.0862,
+          "rear_backface_ys": [
+            0.0262,
+            0.0266,
+            0.0271,
+            0.0295,
+            0.0307
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0261,
+            0.0862,
+            3
+          ],
+          "light_skin_y_range": [
+            0.0271,
+            0.031,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.0049
+        },
+        "side": {
+          "n": 32,
+          "y_min": -0.1067,
+          "y_max": 0.1702,
+          "rear_backface_ys": [
+            -0.0667,
+            -0.0227,
+            0.0139,
+            0.0251,
+            0.0588
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.012,
+            0.0833,
+            5
+          ],
+          "light_skin_y_range": [
+            0.012,
+            0.1702,
+            9
+          ],
+          "est_gap_hair_minus_skin": -0.1582
+        }
+      },
+      {
+        "z": 0.7,
+        "center": {
+          "n": 10,
+          "y_min": -0.1135,
+          "y_max": 0.1672,
+          "rear_backface_ys": [
+            0.025,
+            0.0273,
+            0.1531,
+            0.1604,
+            0.1671
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0242,
+            0.1672,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0271,
+            0.1667,
+            5
+          ],
+          "est_gap_hair_minus_skin": -0.1426
+        },
+        "side": {
+          "n": 23,
+          "y_min": -0.1067,
+          "y_max": 0.1614,
+          "rear_backface_ys": [
+            -0.0071,
+            0.0232,
+            0.1428,
+            0.1501,
+            0.1587
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0071,
+            0.1614,
+            9
+          ],
+          "light_skin_y_range": [
+            -0.0027,
+            0.1506,
+            6
+          ],
+          "est_gap_hair_minus_skin": -0.1577
+        }
+      },
+      {
+        "z": 0.715,
+        "center": {
+          "n": 3,
+          "y_min": -0.1013,
+          "y_max": -0.0989,
+          "rear_backface_ys": [],
+          "rear_inner_ys": []
+        },
+        "side": {
+          "n": 18,
+          "y_min": -0.0916,
+          "y_max": 0.0173,
+          "rear_backface_ys": [
+            0.0149,
+            0.0154,
+            0.0168,
+            0.0172,
+            0.0173
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0032,
+            -0.0027,
+            3
+          ],
+          "light_skin_y_range": [
+            -0.0027,
+            0.0173,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0205
+        }
+      },
+      {
+        "z": 0.73,
+        "center": {
+          "n": 8,
+          "y_min": -0.0901,
+          "y_max": 0.0652,
+          "rear_backface_ys": [
+            0.0165,
+            0.0168,
+            0.0173,
+            0.0173,
+            0.0173
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0652,
+            0.0652,
+            1
+          ],
+          "light_skin_y_range": [
+            0.0164,
+            0.0173,
+            3
+          ],
+          "est_gap_hair_minus_skin": 0.0479
+        },
+        "side": {
+          "n": 18,
+          "y_min": -0.1082,
+          "y_max": 0.0559,
+          "rear_backface_ys": [
+            0.0085,
+            0.0096,
+            0.0103,
+            0.0116,
+            0.0149
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0559,
+            0.0559,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0085,
+            0.0149,
+            8
+          ],
+          "est_gap_hair_minus_skin": 0.041
+        }
+      },
+      {
+        "z": 0.745,
+        "center": {
+          "n": 24,
+          "y_min": -0.0867,
+          "y_max": 0.1565,
+          "rear_backface_ys": [
+            0.0061,
+            0.0066,
+            0.1423,
+            0.1492,
+            0.1563
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": null,
+          "light_skin_y_range": [
+            0.0061,
+            0.1565,
+            7
+          ]
+        },
+        "side": {
+          "n": 38,
+          "y_min": -0.1013,
+          "y_max": 0.1414,
+          "rear_backface_ys": [
+            -0.0935,
+            -0.0081,
+            0.0625,
+            0.131,
+            0.1406
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0081,
+            0.1287,
+            5
+          ],
+          "light_skin_y_range": [
+            -0.0081,
+            0.1414,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.1494
+        }
+      },
+      {
+        "z": 0.76,
+        "center": {
+          "n": 24,
+          "y_min": -0.0764,
+          "y_max": 0.0017,
+          "rear_backface_ys": [
+            -0.0085,
+            -0.0078,
+            -0.0046,
+            0.0007,
+            0.0014
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0134,
+            -0.0027,
+            4
+          ],
+          "light_skin_y_range": [
+            -0.0134,
+            0.0017,
+            9
+          ],
+          "est_gap_hair_minus_skin": -0.0151
+        },
+        "side": {
+          "n": 38,
+          "y_min": -0.0964,
+          "y_max": 0.0007,
+          "rear_backface_ys": [
+            -0.0818,
+            -0.0164,
+            -0.0129,
+            -0.0095,
+            0.0007
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0129,
+            -0.0095,
+            3
+          ],
+          "light_skin_y_range": [
+            -0.0164,
+            0.0007,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0137
+        }
+      },
+      {
+        "z": 0.775,
+        "center": {
+          "n": 26,
+          "y_min": -0.1174,
+          "y_max": 0.1257,
+          "rear_backface_ys": [
+            -0.0271,
+            -0.0229,
+            -0.0188,
+            0.0547,
+            0.1257
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0188,
+            0.0388,
+            7
+          ],
+          "light_skin_y_range": [
+            -0.0085,
+            0.1257,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.1445
+        },
+        "side": {
+          "n": 15,
+          "y_min": -0.1125,
+          "y_max": 0.1208,
+          "rear_backface_ys": [
+            -0.0701,
+            0.0208,
+            0.1125,
+            0.1189,
+            0.1208
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0198,
+            0.1125,
+            4
+          ],
+          "light_skin_y_range": [
+            0.1169,
+            0.1208,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.1406
+        }
+      },
+      {
+        "z": 0.79,
+        "center": {
+          "n": 69,
+          "y_min": -0.1277,
+          "y_max": 0.1492,
+          "rear_backface_ys": [
+            -0.032,
+            -0.0232,
+            0.1257,
+            0.1379,
+            0.1457
+          ],
+          "rear_inner_ys": [
+            0.1269,
+            0.1335,
+            0.1394
+          ],
+          "dark_hair_y_range": [
+            0.137,
+            0.1428,
+            3
+          ],
+          "light_skin_y_range": [
+            0.1257,
+            0.1492,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0122
+        },
+        "side": {
+          "n": 35,
+          "y_min": -0.1101,
+          "y_max": 0.1414,
+          "rear_backface_ys": [
+            -0.1101,
+            -0.1073,
+            -0.0017,
+            0.1208,
+            0.1333
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0979,
+            0.1414,
+            9
+          ],
+          "light_skin_y_range": [
+            0.1174,
+            0.1282,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0303
+        }
+      },
+      {
+        "z": 0.805,
+        "center": {
+          "n": 93,
+          "y_min": -0.1331,
+          "y_max": 0.137,
+          "rear_backface_ys": [
+            -0.1243,
+            -0.0466,
+            -0.0232,
+            0.1238,
+            0.1324
+          ],
+          "rear_inner_ys": [
+            0.0257,
+            0.116,
+            0.1234
+          ],
+          "dark_hair_y_range": [
+            0.0032,
+            0.137,
+            6
+          ],
+          "light_skin_y_range": [
+            0.116,
+            0.1345,
+            6
+          ],
+          "est_gap_hair_minus_skin": -0.1313
+        },
+        "side": {
+          "n": 46,
+          "y_min": -0.1199,
+          "y_max": 0.1135,
+          "rear_backface_ys": [
+            -0.094,
+            -0.0627,
+            -0.052,
+            0.1013,
+            0.1129
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.1082,
+            0.1135,
+            2
+          ],
+          "light_skin_y_range": [
+            0.093,
+            0.1121,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0039
+        }
+      },
+      {
+        "z": 0.82,
+        "center": {
+          "n": 167,
+          "y_min": -0.1404,
+          "y_max": 0.1248,
+          "rear_backface_ys": [
+            -0.1298,
+            -0.1282,
+            -0.1233,
+            -0.1213,
+            0.1096
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0032,
+            0.1248,
+            4
+          ],
+          "light_skin_y_range": [
+            0.1077,
+            0.1125,
+            2
+          ],
+          "est_gap_hair_minus_skin": -0.1094
+        },
+        "side": {
+          "n": 42,
+          "y_min": -0.1243,
+          "y_max": 0.1028,
+          "rear_backface_ys": [
+            -0.0466,
+            0.082,
+            0.0957,
+            0.1018,
+            0.1026
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0027,
+            0.1028,
+            6
+          ],
+          "light_skin_y_range": [
+            0.0974,
+            0.1023,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0996
+        }
+      },
+      {
+        "z": 0.835,
+        "center": {
+          "n": 62,
+          "y_min": -0.1487,
+          "y_max": 0.1145,
+          "rear_backface_ys": [
+            0.1095,
+            0.1108,
+            0.1125,
+            0.1135,
+            0.1143
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.1145,
+            0.1145,
+            1
+          ],
+          "light_skin_y_range": [
+            0.1091,
+            0.1125,
+            2
+          ],
+          "est_gap_hair_minus_skin": 0.002
+        },
+        "side": {
+          "n": 68,
+          "y_min": -0.1248,
+          "y_max": 0.094,
+          "rear_backface_ys": [
+            -0.1136,
+            -0.0658,
+            -0.0437,
+            -0.0363,
+            -0.0234
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.094,
+            0.094,
+            1
+          ],
+          "light_skin_y_range": null
+        }
+      },
+      {
+        "z": 0.85,
+        "center": {
+          "n": 68,
+          "y_min": -0.1423,
+          "y_max": 0.1008,
+          "rear_backface_ys": [
+            0.0959,
+            0.0959,
+            0.0974,
+            0.0974,
+            0.1001
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0959,
+            0.1008,
+            5
+          ],
+          "light_skin_y_range": null
+        },
+        "side": {
+          "n": 76,
+          "y_min": -0.1218,
+          "y_max": 0.0891,
+          "rear_backface_ys": [
+            -0.1183,
+            -0.0698,
+            -0.0261,
+            0.0521,
+            0.0891
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0891,
+            0.0891,
+            1
+          ],
+          "light_skin_y_range": [
+            0.0774,
+            0.0891,
+            3
+          ],
+          "est_gap_hair_minus_skin": 0.0
+        }
+      },
+      {
+        "z": 0.865,
+        "center": {
+          "n": 136,
+          "y_min": -0.1326,
+          "y_max": -0.1101,
+          "rear_backface_ys": [
+            -0.1218,
+            -0.1213,
+            -0.1213,
+            -0.1208,
+            -0.1208
+          ],
+          "rear_inner_ys": []
+        },
+        "side": {
+          "n": 152,
+          "y_min": -0.1248,
+          "y_max": -0.0242,
+          "rear_backface_ys": [
+            -0.1201,
+            -0.116,
+            -0.1096,
+            -0.1072,
+            -0.025
+          ],
+          "rear_inner_ys": []
+        }
+      },
+      {
+        "z": 0.88,
+        "center": {
+          "n": 66,
+          "y_min": -0.1345,
+          "y_max": 0.0876,
+          "rear_backface_ys": [
+            0.0798,
+            0.0798,
+            0.0798,
+            0.0811,
+            0.082
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0798,
+            0.0876,
+            5
+          ],
+          "light_skin_y_range": [
+            0.0852,
+            0.0852,
+            1
+          ],
+          "est_gap_hair_minus_skin": -0.0054
+        },
+        "side": {
+          "n": 136,
+          "y_min": -0.1277,
+          "y_max": 0.0784,
+          "rear_backface_ys": [
+            -0.1236,
+            -0.116,
+            -0.1052,
+            0.0212,
+            0.0666
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0212,
+            0.0784,
+            11
+          ],
+          "light_skin_y_range": [
+            0.0403,
+            0.0632,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.042
+        }
+      },
+      {
+        "z": 0.895,
+        "center": {
+          "n": 18,
+          "y_min": -0.1345,
+          "y_max": 0.0867,
+          "rear_backface_ys": [
+            0.0706,
+            0.0735,
+            0.0754,
+            0.0847,
+            0.086
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0706,
+            0.0867,
+            4
+          ],
+          "light_skin_y_range": [
+            0.0706,
+            0.0847,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0142
+        },
+        "side": {
+          "n": 53,
+          "y_min": -0.1941,
+          "y_max": 0.0784,
+          "rear_backface_ys": [
+            -0.125,
+            -0.1205,
+            -0.0308,
+            0.0638,
+            0.0784
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0193,
+            0.0784,
+            7
+          ],
+          "light_skin_y_range": [
+            0.0784,
+            0.0784,
+            1
+          ],
+          "est_gap_hair_minus_skin": -0.0977
+        }
+      },
+      {
+        "z": 0.91,
+        "center": {
+          "n": 51,
+          "y_min": -0.2156,
+          "y_max": 0.0793,
+          "rear_backface_ys": [
+            -0.1385,
+            -0.137,
+            0.0706,
+            0.075,
+            0.0793
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0715,
+            0.0793,
+            4
+          ],
+          "light_skin_y_range": [
+            0.0706,
+            0.0793,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0078
+        },
+        "side": {
+          "n": 52,
+          "y_min": -0.2048,
+          "y_max": 0.0642,
+          "rear_backface_ys": [
+            -0.1389,
+            -0.1233,
+            -0.1167,
+            0.0378,
+            0.0642
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0642,
+            0.0642,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0378,
+            0.0378,
+            2
+          ],
+          "est_gap_hair_minus_skin": 0.0264
+        }
+      },
+      {
+        "z": 0.925,
+        "center": {
+          "n": 58,
+          "y_min": -0.1541,
+          "y_max": 0.0842,
+          "rear_backface_ys": [
+            -0.1404,
+            -0.1389,
+            -0.137,
+            0.0765,
+            0.0833
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0715,
+            0.0842,
+            8
+          ],
+          "light_skin_y_range": [
+            0.0725,
+            0.0833,
+            4
+          ],
+          "est_gap_hair_minus_skin": -0.0117
+        },
+        "side": {
+          "n": 22,
+          "y_min": -0.1458,
+          "y_max": 0.0642,
+          "rear_backface_ys": [
+            -0.1389,
+            -0.0948,
+            0.0374,
+            0.0575,
+            0.0642
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0642,
+            0.0642,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0374,
+            0.0374,
+            2
+          ],
+          "est_gap_hair_minus_skin": 0.0269
+        }
+      },
+      {
+        "z": 0.94,
+        "center": {
+          "n": 11,
+          "y_min": -0.1243,
+          "y_max": 0.0823,
+          "rear_backface_ys": [
+            0.0779,
+            0.0779,
+            0.0813,
+            0.0813,
+            0.0821
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0779,
+            0.0823,
+            5
+          ],
+          "light_skin_y_range": null
+        },
+        "side": {
+          "n": 14,
+          "y_min": -0.1096,
+          "y_max": 0.073,
+          "rear_backface_ys": [
+            0.0374,
+            0.0436,
+            0.0623,
+            0.0703,
+            0.073
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0066,
+            0.0623,
+            3
+          ],
+          "light_skin_y_range": [
+            0.0066,
+            0.073,
+            5
+          ],
+          "est_gap_hair_minus_skin": -0.0664
+        }
+      },
+      {
+        "z": 0.955,
+        "center": {
+          "n": 16,
+          "y_min": -0.1267,
+          "y_max": 0.0754,
+          "rear_backface_ys": [
+            0.0706,
+            0.0706,
+            0.073,
+            0.0754,
+            0.0754
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0706,
+            0.0754,
+            4
+          ],
+          "light_skin_y_range": null
+        },
+        "side": {
+          "n": 18,
+          "y_min": -0.1038,
+          "y_max": 0.0642,
+          "rear_backface_ys": [
+            0.0374,
+            0.0417,
+            0.0549,
+            0.0619,
+            0.0642
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0076,
+            0.0642,
+            6
+          ],
+          "light_skin_y_range": [
+            0.0076,
+            0.0549,
+            2
+          ],
+          "est_gap_hair_minus_skin": -0.0474
+        }
+      },
+      {
+        "z": 0.97,
+        "center": {
+          "n": 7,
+          "y_min": -0.1228,
+          "y_max": 0.0613,
+          "rear_backface_ys": [
+            0.0569,
+            0.0569,
+            0.0569,
+            0.0591,
+            0.0608
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0569,
+            0.0613,
+            2
+          ],
+          "light_skin_y_range": [
+            0.0569,
+            0.0569,
+            1
+          ],
+          "est_gap_hair_minus_skin": 0.0
+        },
+        "side": {
+          "n": 20,
+          "y_min": -0.094,
+          "y_max": 0.051,
+          "rear_backface_ys": [
+            0.0365,
+            0.0369,
+            0.0369,
+            0.0475,
+            0.051
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0085,
+            0.0369,
+            6
+          ],
+          "light_skin_y_range": [
+            0.051,
+            0.051,
+            2
+          ],
+          "est_gap_hair_minus_skin": -0.0425
+        }
+      },
+      {
+        "z": 0.985,
+        "center": {
+          "n": 30,
+          "y_min": -0.0935,
+          "y_max": 0.0374,
+          "rear_backface_ys": [
+            -0.0125,
+            -0.0095,
+            -0.0078,
+            0.0374,
+            0.0374
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0178,
+            0.0374,
+            11
+          ],
+          "light_skin_y_range": [
+            -0.0071,
+            0.0105,
+            2
+          ],
+          "est_gap_hair_minus_skin": -0.0283
+        },
+        "side": {
+          "n": 8,
+          "y_min": -0.0725,
+          "y_max": 0.0095,
+          "rear_backface_ys": [],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0095,
+            0.0095,
+            2
+          ],
+          "light_skin_y_range": null
+        }
+      }
+    ],
+    "hair_summary": {
+      "all_dark_head_verts": 1064,
+      "all_dark_bbox_min": [
+        -0.1965,
+        -0.2151,
+        0.6006
+      ],
+      "all_dark_bbox_max": [
+        0.1995,
+        0.2014,
+        0.9995
+      ],
+      "rear_nape_hair_verts": 159,
+      "rear_nape_hair_vgroups": {
+        "Head": 158,
+        "Spine01": 1,
+        "Spine02": 1,
+        "L_Clavicle": 1,
+        "R_Clavicle": 1
+      }
+    }
+  },
+  "narda_src": "c:\\Users\\Jnorlynne\\Downloads\\characters\\clean_per_char\\C01_Narda.blend",
+  "narda_nape": {
+    "slices": [
+      {
+        "z": 0.64,
+        "center": {
+          "n": 24,
+          "y_min": 0.0574,
+          "y_max": 0.0901,
+          "rear_backface_ys": [
+            0.0583,
+            0.0737,
+            0.0881,
+            0.0891,
+            0.0898
+          ],
+          "rear_inner_ys": [
+            0.0855,
+            0.0872,
+            0.0886
+          ],
+          "dark_hair_y_range": [
+            0.0852,
+            0.0886,
+            5
+          ],
+          "light_skin_y_range": [
+            0.0574,
+            0.0901,
+            19
+          ],
+          "est_gap_hair_minus_skin": -0.0049
+        },
+        "side": {
+          "n": 4,
+          "y_min": 0.0188,
+          "y_max": 0.053,
+          "rear_backface_ys": [
+            0.0189,
+            0.0195,
+            0.0352,
+            0.0511,
+            0.0526
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0188,
+            0.0188,
+            1
+          ],
+          "light_skin_y_range": [
+            0.0198,
+            0.053,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.0342
+        }
+      },
+      {
+        "z": 0.655,
+        "center": {
+          "n": 546,
+          "y_min": -0.0852,
+          "y_max": 0.0994,
+          "rear_backface_ys": [
+            0.0825,
+            0.0857,
+            0.0886,
+            0.0923,
+            0.0974
+          ],
+          "rear_inner_ys": [
+            0.0785,
+            0.0837,
+            0.0929
+          ],
+          "dark_hair_y_range": [
+            0.071,
+            0.0994,
+            275
+          ],
+          "light_skin_y_range": [
+            0.0608,
+            0.0994,
+            260
+          ],
+          "est_gap_hair_minus_skin": -0.0283
+        },
+        "side": {
+          "n": 84,
+          "y_min": -0.0759,
+          "y_max": 0.0691,
+          "rear_backface_ys": [
+            0.028,
+            0.0662,
+            0.0676,
+            0.0681,
+            0.0688
+          ],
+          "rear_inner_ys": [
+            0.0635,
+            0.0652,
+            0.0676
+          ],
+          "dark_hair_y_range": [
+            0.0188,
+            0.0686,
+            33
+          ],
+          "light_skin_y_range": [
+            0.0188,
+            0.0691,
+            45
+          ],
+          "est_gap_hair_minus_skin": -0.0503
+        }
+      },
+      {
+        "z": 0.67,
+        "center": {
+          "n": 538,
+          "y_min": 0.0603,
+          "y_max": 0.1013,
+          "rear_backface_ys": [
+            0.0745,
+            0.0798,
+            0.0847,
+            0.0867,
+            0.0994
+          ],
+          "rear_inner_ys": [
+            0.0666,
+            0.0767,
+            0.0974
+          ],
+          "dark_hair_y_range": [
+            0.0632,
+            0.1013,
+            269
+          ],
+          "light_skin_y_range": [
+            0.0603,
+            0.1013,
+            258
+          ],
+          "est_gap_hair_minus_skin": -0.0381
+        },
+        "side": {
+          "n": 295,
+          "y_min": 0.031,
+          "y_max": 0.0833,
+          "rear_backface_ys": [
+            0.0419,
+            0.0671,
+            0.0681,
+            0.0696,
+            0.0805
+          ],
+          "rear_inner_ys": [
+            0.0613,
+            0.0632,
+            0.0693
+          ],
+          "dark_hair_y_range": [
+            0.0315,
+            0.0833,
+            135
+          ],
+          "light_skin_y_range": [
+            0.031,
+            0.0798,
+            147
+          ],
+          "est_gap_hair_minus_skin": -0.0483
+        }
+      },
+      {
+        "z": 0.685,
+        "center": {
+          "n": 293,
+          "y_min": -0.0818,
+          "y_max": 0.1208,
+          "rear_backface_ys": [
+            0.0774,
+            0.0793,
+            0.0847,
+            0.0881,
+            0.1145
+          ],
+          "rear_inner_ys": [
+            0.0657,
+            0.071,
+            0.114
+          ],
+          "dark_hair_y_range": [
+            0.0652,
+            0.1204,
+            167
+          ],
+          "light_skin_y_range": [
+            0.0632,
+            0.1208,
+            119
+          ],
+          "est_gap_hair_minus_skin": -0.0557
+        },
+        "side": {
+          "n": 473,
+          "y_min": -0.073,
+          "y_max": 0.1194,
+          "rear_backface_ys": [
+            0.0725,
+            0.0779,
+            0.0886,
+            0.1116,
+            0.1179
+          ],
+          "rear_inner_ys": [
+            0.0618,
+            0.0696,
+            0.1111
+          ],
+          "dark_hair_y_range": [
+            0.0608,
+            0.1189,
+            247
+          ],
+          "light_skin_y_range": [
+            0.0613,
+            0.1194,
+            203
+          ],
+          "est_gap_hair_minus_skin": -0.0586
+        }
+      },
+      {
+        "z": 0.7,
+        "center": {
+          "n": 322,
+          "y_min": 0.0784,
+          "y_max": 0.1233,
+          "rear_backface_ys": [
+            0.0793,
+            0.0823,
+            0.0916,
+            0.1101,
+            0.1208
+          ],
+          "rear_inner_ys": [
+            0.1006,
+            0.1082,
+            0.1204
+          ],
+          "dark_hair_y_range": [
+            0.0789,
+            0.1233,
+            168
+          ],
+          "light_skin_y_range": [
+            0.0784,
+            0.1233,
+            145
+          ],
+          "est_gap_hair_minus_skin": -0.0444
+        },
+        "side": {
+          "n": 556,
+          "y_min": -0.0383,
+          "y_max": 0.1248,
+          "rear_backface_ys": [
+            0.074,
+            0.0818,
+            0.0872,
+            0.0955,
+            0.1038
+          ],
+          "rear_inner_ys": [
+            0.0618,
+            0.0706,
+            0.0969
+          ],
+          "dark_hair_y_range": [
+            0.0579,
+            0.1238,
+            290
+          ],
+          "light_skin_y_range": [
+            0.0525,
+            0.1248,
+            255
+          ],
+          "est_gap_hair_minus_skin": -0.0669
+        }
+      },
+      {
+        "z": 0.715,
+        "center": {
+          "n": 260,
+          "y_min": -0.0818,
+          "y_max": 0.1121,
+          "rear_backface_ys": [
+            -0.0639,
+            0.0851,
+            0.0947,
+            0.1029,
+            0.1091
+          ],
+          "rear_inner_ys": [
+            0.0942,
+            0.1011,
+            0.1038
+          ],
+          "dark_hair_y_range": [
+            0.0813,
+            0.1111,
+            126
+          ],
+          "light_skin_y_range": [
+            0.0618,
+            0.1121,
+            68
+          ],
+          "est_gap_hair_minus_skin": -0.0308
+        },
+        "side": {
+          "n": 458,
+          "y_min": -0.0618,
+          "y_max": 0.1018,
+          "rear_backface_ys": [
+            0.0764,
+            0.0818,
+            0.0847,
+            0.0919,
+            0.0999
+          ],
+          "rear_inner_ys": [
+            0.0583,
+            0.0627,
+            0.073
+          ],
+          "dark_hair_y_range": [
+            0.0569,
+            0.1018,
+            235
+          ],
+          "light_skin_y_range": [
+            0.0569,
+            0.1018,
+            212
+          ],
+          "est_gap_hair_minus_skin": -0.0449
+        }
+      },
+      {
+        "z": 0.73,
+        "center": {
+          "n": 619,
+          "y_min": -0.0828,
+          "y_max": 0.1194,
+          "rear_backface_ys": [
+            -0.0662,
+            -0.0613,
+            -0.0569,
+            0.0997,
+            0.116
+          ],
+          "rear_inner_ys": [
+            0.1025,
+            0.1072,
+            0.1125
+          ],
+          "dark_hair_y_range": [
+            0.0867,
+            0.1194,
+            133
+          ],
+          "light_skin_y_range": [
+            0.0925,
+            0.1194,
+            69
+          ],
+          "est_gap_hair_minus_skin": -0.0327
+        },
+        "side": {
+          "n": 374,
+          "y_min": -0.0486,
+          "y_max": 0.1052,
+          "rear_backface_ys": [
+            0.0759,
+            0.0793,
+            0.0857,
+            0.0947,
+            0.1038
+          ],
+          "rear_inner_ys": [
+            0.0549,
+            0.0579,
+            0.0935
+          ],
+          "dark_hair_y_range": [
+            0.0544,
+            0.1052,
+            216
+          ],
+          "light_skin_y_range": [
+            0.053,
+            0.1047,
+            142
+          ],
+          "est_gap_hair_minus_skin": -0.0503
+        }
+      },
+      {
+        "z": 0.745,
+        "center": {
+          "n": 589,
+          "y_min": -0.0798,
+          "y_max": 0.1204,
+          "rear_backface_ys": [
+            -0.065,
+            -0.0579,
+            -0.0535,
+            0.0983,
+            0.1182
+          ],
+          "rear_inner_ys": [
+            0.0955,
+            0.1106,
+            0.1131
+          ],
+          "dark_hair_y_range": [
+            0.054,
+            0.1204,
+            104
+          ],
+          "light_skin_y_range": [
+            0.054,
+            0.1199,
+            65
+          ],
+          "est_gap_hair_minus_skin": -0.0659
+        },
+        "side": {
+          "n": 355,
+          "y_min": 0.0486,
+          "y_max": 0.1208,
+          "rear_backface_ys": [
+            0.0784,
+            0.0806,
+            0.0911,
+            0.1016,
+            0.1194
+          ],
+          "rear_inner_ys": [
+            0.0517,
+            0.0916,
+            0.1085
+          ],
+          "dark_hair_y_range": [
+            0.0769,
+            0.1208,
+            182
+          ],
+          "light_skin_y_range": [
+            0.0486,
+            0.1208,
+            165
+          ],
+          "est_gap_hair_minus_skin": -0.0439
+        }
+      },
+      {
+        "z": 0.76,
+        "center": {
+          "n": 219,
+          "y_min": -0.0505,
+          "y_max": 0.1179,
+          "rear_backface_ys": [
+            -0.0408,
+            -0.028,
+            0.0977,
+            0.1028,
+            0.1067
+          ],
+          "rear_inner_ys": [
+            0.0976,
+            0.0994,
+            0.1134
+          ],
+          "dark_hair_y_range": [
+            0.0959,
+            0.1165,
+            75
+          ],
+          "light_skin_y_range": [
+            -0.0183,
+            0.1179,
+            39
+          ],
+          "est_gap_hair_minus_skin": -0.022
+        },
+        "side": {
+          "n": 460,
+          "y_min": -0.0281,
+          "y_max": 0.1204,
+          "rear_backface_ys": [
+            0.0764,
+            0.084,
+            0.0969,
+            0.1047,
+            0.1184
+          ],
+          "rear_inner_ys": [
+            0.0398,
+            0.0916,
+            0.1101
+          ],
+          "dark_hair_y_range": [
+            0.0422,
+            0.1204,
+            228
+          ],
+          "light_skin_y_range": [
+            -0.0183,
+            0.1199,
+            213
+          ],
+          "est_gap_hair_minus_skin": -0.0776
+        }
+      },
+      {
+        "z": 0.775,
+        "center": {
+          "n": 220,
+          "y_min": -0.0349,
+          "y_max": 0.1072,
+          "rear_backface_ys": [
+            -0.0256,
+            -0.0125,
+            0.0969,
+            0.1018,
+            0.1057
+          ],
+          "rear_inner_ys": [
+            0.1015,
+            0.1023,
+            0.1031
+          ],
+          "dark_hair_y_range": [
+            -0.0198,
+            0.1067,
+            73
+          ],
+          "light_skin_y_range": [
+            -0.0198,
+            0.1072,
+            78
+          ],
+          "est_gap_hair_minus_skin": -0.127
+        },
+        "side": {
+          "n": 437,
+          "y_min": -0.011,
+          "y_max": 0.1165,
+          "rear_backface_ys": [
+            0.075,
+            0.0823,
+            0.0959,
+            0.1023,
+            0.1135
+          ],
+          "rear_inner_ys": [
+            0.0183,
+            0.0327,
+            0.1049
+          ],
+          "dark_hair_y_range": [
+            -0.01,
+            0.115,
+            205
+          ],
+          "light_skin_y_range": [
+            -0.011,
+            0.1165,
+            224
+          ],
+          "est_gap_hair_minus_skin": -0.1265
+        }
+      },
+      {
+        "z": 0.79,
+        "center": {
+          "n": 365,
+          "y_min": -0.0271,
+          "y_max": 0.1101,
+          "rear_backface_ys": [
+            -0.0012,
+            0.0266,
+            0.0916,
+            0.0959,
+            0.1086
+          ],
+          "rear_inner_ys": [
+            0.0056,
+            0.0217,
+            0.0554
+          ],
+          "dark_hair_y_range": [
+            -0.0134,
+            0.1101,
+            135
+          ],
+          "light_skin_y_range": [
+            -0.0149,
+            0.1101,
+            220
+          ],
+          "est_gap_hair_minus_skin": -0.1235
+        },
+        "side": {
+          "n": 414,
+          "y_min": 0.0012,
+          "y_max": 0.1086,
+          "rear_backface_ys": [
+            0.0524,
+            0.0789,
+            0.0835,
+            0.099,
+            0.1057
+          ],
+          "rear_inner_ys": [
+            0.0071,
+            0.0149,
+            0.0236
+          ],
+          "dark_hair_y_range": [
+            0.0046,
+            0.1082,
+            207
+          ],
+          "light_skin_y_range": [
+            0.0012,
+            0.1086,
+            195
+          ],
+          "est_gap_hair_minus_skin": -0.104
+        }
+      },
+      {
+        "z": 0.805,
+        "center": {
+          "n": 263,
+          "y_min": -0.0671,
+          "y_max": 0.1106,
+          "rear_backface_ys": [
+            0.0269,
+            0.0344,
+            0.0916,
+            0.0942,
+            0.11
+          ],
+          "rear_inner_ys": [
+            0.0194,
+            0.0261,
+            0.1056
+          ],
+          "dark_hair_y_range": [
+            -0.0076,
+            0.1106,
+            107
+          ],
+          "light_skin_y_range": [
+            -0.0076,
+            0.1106,
+            123
+          ],
+          "est_gap_hair_minus_skin": -0.1182
+        },
+        "side": {
+          "n": 327,
+          "y_min": 0.0037,
+          "y_max": 0.0989,
+          "rear_backface_ys": [
+            0.049,
+            0.0515,
+            0.075,
+            0.0851,
+            0.0951
+          ],
+          "rear_inner_ys": [
+            0.0046,
+            0.009,
+            0.0149
+          ],
+          "dark_hair_y_range": [
+            0.0037,
+            0.0979,
+            195
+          ],
+          "light_skin_y_range": [
+            0.0042,
+            0.0969,
+            126
+          ],
+          "est_gap_hair_minus_skin": -0.0933
+        }
+      },
+      {
+        "z": 0.82,
+        "center": {
+          "n": 231,
+          "y_min": -0.0754,
+          "y_max": 0.1096,
+          "rear_backface_ys": [
+            0.0426,
+            0.0876,
+            0.0906,
+            0.093,
+            0.108
+          ],
+          "rear_inner_ys": [
+            0.0102,
+            0.0203,
+            0.1037
+          ],
+          "dark_hair_y_range": [
+            -0.0046,
+            0.1096,
+            86
+          ],
+          "light_skin_y_range": [
+            -0.0144,
+            0.1091,
+            46
+          ],
+          "est_gap_hair_minus_skin": -0.1138
+        },
+        "side": {
+          "n": 352,
+          "y_min": 0.0042,
+          "y_max": 0.092,
+          "rear_backface_ys": [
+            0.0182,
+            0.0515,
+            0.0674,
+            0.073,
+            0.0848
+          ],
+          "rear_inner_ys": [
+            0.0056,
+            0.0093,
+            0.0154
+          ],
+          "dark_hair_y_range": [
+            0.0042,
+            0.092,
+            206
+          ],
+          "light_skin_y_range": [
+            0.0042,
+            0.0891,
+            142
+          ],
+          "est_gap_hair_minus_skin": -0.085
+        }
+      },
+      {
+        "z": 0.835,
+        "center": {
+          "n": 415,
+          "y_min": -0.0828,
+          "y_max": 0.1033,
+          "rear_backface_ys": [
+            -0.0756,
+            -0.069,
+            0.0806,
+            0.0876,
+            0.1008
+          ],
+          "rear_inner_ys": [
+            0.0129,
+            0.0178,
+            0.0962
+          ],
+          "dark_hair_y_range": [
+            -0.0115,
+            0.1033,
+            75
+          ],
+          "light_skin_y_range": [
+            -0.0188,
+            0.1028,
+            62
+          ],
+          "est_gap_hair_minus_skin": -0.1143
+        },
+        "side": {
+          "n": 359,
+          "y_min": -0.0579,
+          "y_max": 0.0833,
+          "rear_backface_ys": [
+            -0.0146,
+            0.0532,
+            0.0588,
+            0.0691,
+            0.0798
+          ],
+          "rear_inner_ys": [
+            0.0061,
+            0.011,
+            0.0154
+          ],
+          "dark_hair_y_range": [
+            -0.0085,
+            0.0823,
+            196
+          ],
+          "light_skin_y_range": [
+            -0.0188,
+            0.0833,
+            136
+          ],
+          "est_gap_hair_minus_skin": -0.0918
+        }
+      },
+      {
+        "z": 0.85,
+        "center": {
+          "n": 525,
+          "y_min": -0.0911,
+          "y_max": 0.0959,
+          "rear_backface_ys": [
+            -0.075,
+            -0.0706,
+            0.0339,
+            0.0867,
+            0.0935
+          ],
+          "rear_inner_ys": [
+            0.0154,
+            0.0212,
+            0.0906
+          ],
+          "dark_hair_y_range": [
+            0.0154,
+            0.0959,
+            55
+          ],
+          "light_skin_y_range": [
+            0.0154,
+            0.0959,
+            45
+          ],
+          "est_gap_hair_minus_skin": -0.0806
+        },
+        "side": {
+          "n": 381,
+          "y_min": -0.0706,
+          "y_max": 0.0793,
+          "rear_backface_ys": [
+            -0.011,
+            -0.0046,
+            0.0554,
+            0.0696,
+            0.075
+          ],
+          "rear_inner_ys": [
+            0.0054,
+            0.0125,
+            0.0154
+          ],
+          "dark_hair_y_range": [
+            -0.0139,
+            0.0793,
+            202
+          ],
+          "light_skin_y_range": [
+            -0.0198,
+            0.0735,
+            137
+          ],
+          "est_gap_hair_minus_skin": -0.0874
+        }
+      },
+      {
+        "z": 0.865,
+        "center": {
+          "n": 320,
+          "y_min": -0.0955,
+          "y_max": 0.0901,
+          "rear_backface_ys": [
+            -0.0823,
+            -0.0818,
+            0.0823,
+            0.085,
+            0.0889
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0491,
+            0.0901,
+            33
+          ],
+          "light_skin_y_range": [
+            0.0491,
+            0.0901,
+            27
+          ],
+          "est_gap_hair_minus_skin": -0.041
+        },
+        "side": {
+          "n": 579,
+          "y_min": -0.0847,
+          "y_max": 0.0823,
+          "rear_backface_ys": [
+            -0.0818,
+            -0.0217,
+            0.0017,
+            0.0596,
+            0.0753
+          ],
+          "rear_inner_ys": [
+            0.0042,
+            0.0129,
+            0.0149
+          ],
+          "dark_hair_y_range": [
+            -0.0188,
+            0.0823,
+            234
+          ],
+          "light_skin_y_range": [
+            -0.0193,
+            0.075,
+            181
+          ],
+          "est_gap_hair_minus_skin": -0.0938
+        }
+      },
+      {
+        "z": 0.88,
+        "center": {
+          "n": 656,
+          "y_min": -0.0896,
+          "y_max": 0.0872,
+          "rear_backface_ys": [
+            -0.0847,
+            -0.0828,
+            -0.0696,
+            -0.0681,
+            0.0847
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0632,
+            0.0872,
+            25
+          ],
+          "light_skin_y_range": [
+            0.0593,
+            0.0872,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0239
+        },
+        "side": {
+          "n": 1193,
+          "y_min": -0.0876,
+          "y_max": 0.0837,
+          "rear_backface_ys": [
+            -0.0837,
+            -0.0657,
+            -0.0271,
+            0.0105,
+            0.0736
+          ],
+          "rear_inner_ys": [
+            0.0032,
+            0.0115,
+            0.0139
+          ],
+          "dark_hair_y_range": [
+            -0.0198,
+            0.0818,
+            243
+          ],
+          "light_skin_y_range": [
+            -0.0198,
+            0.0837,
+            251
+          ],
+          "est_gap_hair_minus_skin": -0.1035
+        }
+      },
+      {
+        "z": 0.895,
+        "center": {
+          "n": 473,
+          "y_min": -0.0881,
+          "y_max": 0.0881,
+          "rear_backface_ys": [
+            -0.0856,
+            -0.075,
+            -0.071,
+            -0.0691,
+            0.0857
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0813,
+            0.0881,
+            18
+          ],
+          "light_skin_y_range": [
+            0.0652,
+            0.0876,
+            11
+          ],
+          "est_gap_hair_minus_skin": -0.0063
+        },
+        "side": {
+          "n": 1801,
+          "y_min": -0.0881,
+          "y_max": 0.0833,
+          "rear_backface_ys": [
+            -0.0847,
+            -0.0647,
+            -0.0291,
+            0.0105,
+            0.0715
+          ],
+          "rear_inner_ys": [
+            0.0007,
+            0.0063,
+            0.012
+          ],
+          "dark_hair_y_range": [
+            -0.0198,
+            0.0833,
+            328
+          ],
+          "light_skin_y_range": [
+            -0.0198,
+            0.0833,
+            476
+          ],
+          "est_gap_hair_minus_skin": -0.103
+        }
+      },
+      {
+        "z": 0.91,
+        "center": {
+          "n": 76,
+          "y_min": -0.092,
+          "y_max": 0.0881,
+          "rear_backface_ys": [
+            -0.0857,
+            -0.084,
+            0.0842,
+            0.0852,
+            0.0876
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0842,
+            0.0881,
+            10
+          ],
+          "light_skin_y_range": [
+            0.0798,
+            0.0876,
+            8
+          ],
+          "est_gap_hair_minus_skin": -0.0034
+        },
+        "side": {
+          "n": 840,
+          "y_min": -0.0916,
+          "y_max": 0.0823,
+          "rear_backface_ys": [
+            -0.0845,
+            -0.073,
+            -0.0496,
+            0.0125,
+            0.0755
+          ],
+          "rear_inner_ys": [
+            0.0081,
+            0.0098,
+            0.0105
+          ],
+          "dark_hair_y_range": [
+            -0.0193,
+            0.0818,
+            131
+          ],
+          "light_skin_y_range": [
+            -0.0193,
+            0.0823,
+            111
+          ],
+          "est_gap_hair_minus_skin": -0.1016
+        }
+      },
+      {
+        "z": 0.925,
+        "center": {
+          "n": 154,
+          "y_min": -0.093,
+          "y_max": 0.0857,
+          "rear_backface_ys": [
+            -0.0872,
+            -0.0852,
+            -0.0759,
+            0.0769,
+            0.0837
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0803,
+            0.0857,
+            9
+          ],
+          "light_skin_y_range": [
+            0.0759,
+            0.0857,
+            7
+          ],
+          "est_gap_hair_minus_skin": -0.0054
+        },
+        "side": {
+          "n": 445,
+          "y_min": -0.0925,
+          "y_max": 0.0793,
+          "rear_backface_ys": [
+            -0.0867,
+            -0.0737,
+            0.0139,
+            0.0642,
+            0.076
+          ],
+          "rear_inner_ys": [
+            0.0051,
+            0.0071,
+            0.01
+          ],
+          "dark_hair_y_range": [
+            -0.0193,
+            0.0784,
+            63
+          ],
+          "light_skin_y_range": [
+            -0.0183,
+            0.0779,
+            51
+          ],
+          "est_gap_hair_minus_skin": -0.0972
+        }
+      },
+      {
+        "z": 0.94,
+        "center": {
+          "n": 383,
+          "y_min": -0.093,
+          "y_max": 0.0837,
+          "rear_backface_ys": [
+            -0.0852,
+            -0.0833,
+            -0.0793,
+            0.074,
+            0.0813
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0715,
+            0.0837,
+            17
+          ],
+          "light_skin_y_range": [
+            0.0793,
+            0.0833,
+            3
+          ],
+          "est_gap_hair_minus_skin": -0.0117
+        },
+        "side": {
+          "n": 369,
+          "y_min": -0.0901,
+          "y_max": 0.075,
+          "rear_backface_ys": [
+            -0.0828,
+            -0.0004,
+            0.0396,
+            0.0599,
+            0.0727
+          ],
+          "rear_inner_ys": [
+            0.0007,
+            0.0039,
+            0.0091
+          ],
+          "dark_hair_y_range": [
+            -0.0022,
+            0.074,
+            70
+          ],
+          "light_skin_y_range": [
+            -0.0159,
+            0.075,
+            62
+          ],
+          "est_gap_hair_minus_skin": -0.0771
+        }
+      },
+      {
+        "z": 0.955,
+        "center": {
+          "n": 352,
+          "y_min": -0.0891,
+          "y_max": 0.0769,
+          "rear_backface_ys": [
+            -0.0796,
+            0.0662,
+            0.0701,
+            0.0737,
+            0.0765
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0627,
+            0.0769,
+            17
+          ],
+          "light_skin_y_range": [
+            0.0627,
+            0.0769,
+            9
+          ],
+          "est_gap_hair_minus_skin": -0.0142
+        },
+        "side": {
+          "n": 225,
+          "y_min": -0.0793,
+          "y_max": 0.0701,
+          "rear_backface_ys": [
+            -0.0066,
+            0.0287,
+            0.0527,
+            0.0569,
+            0.0673
+          ],
+          "rear_inner_ys": [
+            0.001,
+            0.0034,
+            0.0065
+          ],
+          "dark_hair_y_range": [
+            -0.0159,
+            0.0681,
+            64
+          ],
+          "light_skin_y_range": [
+            -0.0173,
+            0.0701,
+            72
+          ],
+          "est_gap_hair_minus_skin": -0.0859
+        }
+      },
+      {
+        "z": 0.97,
+        "center": {
+          "n": 236,
+          "y_min": -0.073,
+          "y_max": 0.0706,
+          "rear_backface_ys": [
+            0.0515,
+            0.0565,
+            0.0593,
+            0.0631,
+            0.0697
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            0.0481,
+            0.0681,
+            22
+          ],
+          "light_skin_y_range": [
+            0.054,
+            0.0706,
+            16
+          ],
+          "est_gap_hair_minus_skin": -0.0225
+        },
+        "side": {
+          "n": 154,
+          "y_min": -0.0569,
+          "y_max": 0.0608,
+          "rear_backface_ys": [
+            -0.0144,
+            -0.0115,
+            0.0422,
+            0.0476,
+            0.055
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0178,
+            0.0608,
+            56
+          ],
+          "light_skin_y_range": [
+            -0.0193,
+            0.05,
+            76
+          ],
+          "est_gap_hair_minus_skin": -0.0679
+        }
+      },
+      {
+        "z": 0.985,
+        "center": {
+          "n": 235,
+          "y_min": -0.0579,
+          "y_max": 0.0603,
+          "rear_backface_ys": [
+            -0.0208,
+            -0.0164,
+            0.033,
+            0.0438,
+            0.0535
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0198,
+            0.0603,
+            90
+          ],
+          "light_skin_y_range": [
+            -0.0198,
+            0.0593,
+            73
+          ],
+          "est_gap_hair_minus_skin": -0.0791
+        },
+        "side": {
+          "n": 96,
+          "y_min": -0.0256,
+          "y_max": 0.0422,
+          "rear_backface_ys": [
+            -0.0168,
+            0.0177,
+            0.0352,
+            0.0388,
+            0.0415
+          ],
+          "rear_inner_ys": [],
+          "dark_hair_y_range": [
+            -0.0139,
+            0.0403,
+            61
+          ],
+          "light_skin_y_range": [
+            -0.0168,
+            0.0422,
+            31
+          ],
+          "est_gap_hair_minus_skin": -0.0562
+        }
+      }
+    ],
+    "hair_summary": {
+      "all_dark_head_verts": 10091,
+      "all_dark_bbox_min": [
+        -0.2019,
+        -0.0955,
+        0.6006
+      ],
+      "all_dark_bbox_max": [
+        0.1804,
+        0.1238,
+        0.999
+      ],
+      "rear_nape_hair_verts": 5209,
+      "rear_nape_hair_vgroups": {
+        "clavicle_r": 3544,
+        "spine_05": 3348,
+        "clavicle_l": 3274,
+        "head": 2633,
+        "upperarm_r": 2183,
+        "upperarm_l": 2014,
+        "neck_02": 420,
+        "spine_04": 8,
+        "neck_01": 7
+      }
+    }
+  },
+  "nape_sheet_png": "C:\\Users\\Jnorlynne\\.gemini\\antigravity\\brain\\a0d55202-8339-42c9-87ad-652ae19b30d2\\C10_Tere_vs_Narda_nape_inspect.png"
+}
