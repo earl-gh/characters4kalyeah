@@ -1,0 +1,8 @@
+# Narda, polished
+
+- `narda.json`: mesh, UV, skin weights, skeleton, face and hand shapes. Skeleton names and order are the same as in the original.
+- `a.png` color, `n.png` normal, `r.png` roughness, `h.png` and `hn.png` hair, `w0` to `w2.png` folds that come with the movement.
+- `film.html` with the scripts beside it shows the hero. Open it through a local web server.
+- `work/`: source meshes.
+- This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
+- Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-narda`, `SourceArt/CHARACTERS`.
