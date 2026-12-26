@@ -4,6 +4,6 @@
 - `t.png` and `tn.png` are the towel.
 - `a.png` color, `n.png` normal, `r.png` roughness, `h.png` and `hn.png` hair, `w0` to `w2.png` folds that come with the movement.
 - `film.html` with the scripts beside it shows the hero. Open it through a local web server.
-- `work/`: source meshes.
+- `work/`: source meshes from before the face was laid on the character sheet. The newest face is in the `.json` and in `a.png`; `skill/kalyeah-hero-polish/scripts/match/facefit.py` makes that step.
 - This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
-- Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-narda`, `SourceArt/CHARACTERS`.
+- Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-inggo`, `SourceArt/CHARACTERS`.
