@@ -10,3 +10,13 @@
 - This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
 - Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-inggo`, `SourceArt/CHARACTERS`.
 - `armpit.js` is the armpit in motion: stretch, spring and soft creases.
+
+## New hair (folder `hair`)
+
+One sculpted solid traced from the character sheet, about 17,800 triangles. The back follows the head of a normal person.
+
+- `hair.json`: base64 arrays. `p`, `n`, `u`, `i` are the hair (points, normals, texture places, triangles). `hp` to `hi` are the head and shirt, `gp` to `gi` the goggles, both for the still pictures.
+- `c.png`, `n.png`, `r.png`: color, normal and roughness of the hair.
+- `skin.png`: skin texture with the root color under the hair. It replaces `a.png` when the new hair goes on.
+
+The film page still shows the old hair. The new hair is checked in still pictures only, not yet in motion.
