@@ -18,4 +18,4 @@
 
 - `cloth`: white hairband, plaited necklace, river stone. `metal`: silver glasses, for a metal material. `glass.npz`: clear lenses.
 
-The film page still shows the old hair. The new parts are checked in still pictures only, not yet in motion.
+The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.

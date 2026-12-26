@@ -19,4 +19,4 @@ One sculpted solid traced from the character sheet, about 17,800 triangles. The 
 - `c.png`, `n.png`, `r.png`: color, normal and roughness of the hair.
 - `skin.png`: skin texture with the root color under the hair. It replaces `a.png` when the new hair goes on.
 
-The film page still shows the old hair. The new hair is checked in still pictures only, not yet in motion.
+The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.

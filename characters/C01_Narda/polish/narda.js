@@ -88,7 +88,7 @@ class Hair{
     this.C0=new Float64Array(this.bl.length*3);this.CN=new Float64Array(this.bl.length*3);
     // how far each lock is from each ball at rest: contact begins only when it gets closer than that
     this.nd={};for(const c in this.N.hair){const Q=this.N.hair[c].map(q=>q.p);this.nd[c]=[0,1,2,3].map(k=>[.5,1].map(t=>{const p=add(mul(Q[k],1-t),mul(Q[k+1],t));return this.bl.map(b=>{const d=sub(p,b.o);return Math.min(dot(d,b.n)<0?0:len(d),b.r+SKT.hth)})}))}
-    const hv=[];for(let i=0;i<hero.n;i++)if(D.part[i]=='hair'&&V[i*3+2]<121)hv.push(i);this.hv=hv;this.hn=new Float32Array(hv.length*this.bl.length);hv.forEach((i,a)=>this.bl.forEach((b,q)=>{const d=sub([V[i*3],V[i*3+1],V[i*3+2]],b.o),l=dot(d,b.n)<0?0:len(d);this.hn[a*this.bl.length+q]=Math.min(l,b.r+SKT.hvt)}))}
+    const hv=[];for(let i=0;i<hero.n;i++)if(D.part[i]=='hair'&&V[i*3+2]<HZ)hv.push(i);this.hv=hv;this.hn=new Float32Array(hv.length*this.bl.length);hv.forEach((i,a)=>this.bl.forEach((b,q)=>{const d=sub([V[i*3],V[i*3+1],V[i*3+2]],b.o),l=dot(d,b.n)<0?0:len(d);this.hn[a*this.bl.length+q]=Math.min(l,b.r+SKT.hvt)}))}
   carry(R,P){this.bl.forEach((b,q)=>{let x=0,y=0,z=0,u=[0,0,0];for(const[i,w,o]of b.w){u=add(u,mul(mv(R[i],b.n),w));const p=mv(R[i],o);x+=w*(P[i][0]+p[0]);y+=w*(P[i][1]+p[1]);z+=w*(P[i][2]+p[2])}u=nz(u);this.CN[q*3]=u[0];this.CN[q*3+1]=u[1];this.CN[q*3+2]=u[2];this.C0[q*3]=x;this.C0[q*3+1]=y;this.C0[q*3+2]=z})}
   // how far a point must go outward: always along the skin of the body, never to the other side of a ball
   out(x,y,z,nd,o0,g){const C=this.C0,W=this.CN,nb=this.bl.length;let gx=0,gy=0,gz=0,m=0,e=0;for(let q=0;q<nb;q++){const n=nd[o0+q],j=q*3,dx=x-C[j],dy=y-C[j+1],dz=z-C[j+2],h=dx*W[j]+dy*W[j+1]+dz*W[j+2];if(h>n||h<-9)continue;const s=dx*dx+dy*dy+dz*dz-h*h;if(s>=n*n)continue;const o=Math.sqrt(n*n-s)-h;if(o<=0)continue;const w=o*o*(1-s/(n*n));gx+=W[j]*w;gy+=W[j+1]*w;gz+=W[j+2]*w;e+=w*o;m+=w}
@@ -100,13 +100,14 @@ class Hair{
   drape(hero){const pos=hero.pos,hn=this.hn,hv=this.hv,nb=this.bl.length,g=[0,0,0],n=hv.length;if(!this.hE){const at=new Map(hv.map((i,a)=>[i,a])),key=new Map,V=hero.V0||hero.V,rep=hv.map(i=>{const k=[0,1,2].map(e=>V[i*3+e].toFixed(2)).join();if(!key.has(k))key.set(k,at.get(i));return key.get(k)}),E=new Set,T=hero.T,g0=hero.D.grp.find(o=>o[2]=='hair');for(let t=g0[0];t<g0[0]+g0[1];t+=3)for(const[x,y]of[[0,1],[1,2],[2,0]]){const a=at.get(T[t+x]),b=at.get(T[t+y]);if(a===undefined||b===undefined)continue;const p=rep[a],q=rep[b];if(p!=q)E.add(Math.min(p,q)*65536+Math.max(p,q))}
       // strands that lie on each other belong together: each point is also tied to its two nearest of another strand
       this.hE=[...E].map(k=>[Math.floor(k/65536),k%65536]);const ow=rep.map((_,i)=>i),fd=i=>{while(ow[i]!=i)i=ow[i]=ow[ow[i]];return i};for(const[p,q]of this.hE)ow[fd(p)]=fd(q);const cell=new Map,ck=p=>p.map(v=>Math.floor(v/2.5)),P_=hv.map(i=>[V[i*3],V[i*3+1],V[i*3+2]]);rep.forEach((r,i)=>{if(r==i){const k=ck(P_[i]).join();(cell.get(k)||cell.set(k,[]).get(k)).push(i)}});rep.forEach((r,i)=>{if(r!=i)return;const c=ck(P_[i]),l=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++)for(const o of cell.get([c[0]+x,c[1]+y,c[2]+z].join())||[])if(fd(o)!=fd(i)){const d=len(sub(P_[o],P_[i]));if(d<2.5)l.push([d,o])}l.sort((a,b)=>a[0]-b[0]);for(const[,o]of l.slice(0,2))this.hE.push([i,o])});
-      this.rep=rep;this.hc=new Float32Array(n);for(const[p,q]of this.hE){this.hc[p]++;this.hc[q]++}this.hw=hv.map(i=>sm(cl((121-V[i*3+2])/5,0,1)));this.G=new Float32Array(n*3);this.G2=new Float32Array(n*3)}
+      this.rep=rep;this.hc=new Float32Array(n);for(const[p,q]of this.hE){this.hc[p]++;this.hc[q]++}this.hw=hv.map(i=>sm(cl((HZ-V[i*3+2])/4,0,1)));this.G=new Float32Array(n*3);this.G2=new Float32Array(n*3)}
     const G=this.G,G2=this.G2,rep=this.rep,E=this.hE,hc=this.hc,w=this.hw;G.fill(0);let any=false;for(let a=0;a<n;a++){if(rep[a]!=a)continue;const j=hv[a]*3;if(this.out(pos[j],pos[j+1],pos[j+2],hn,a*nb,g)>0){G[a*3]=g[0];G[a*3+1]=g[1];G[a*3+2]=g[2];any=true}}if(!any)return;
     // the push runs on into the hair around it, so the lock bends over the shoulder in one soft curve
     for(let s=0;s<SKT.hsm;s++){G2.fill(0);for(let e=0;e<E.length;e++){const a=E[e][0]*3,b=E[e][1]*3;for(let k=0;k<3;k++){G2[a+k]+=G[b+k];G2[b+k]+=G[a+k]}}for(let a=0;a<n;a++)if(hc[a])for(let k=0;k<3;k++)G[a*3+k]+=(G2[a*3+k]/hc[a]-G[a*3+k])*.6}
     for(let a=0;a<n;a++){const r=rep[a]*3,j=hv[a]*3;for(let k=0;k<3;k++)pos[j+k]+=G[r+k]*w[a]*SKT.hgn}}
 }
 const mixv3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],mixp=(P,w)=>{let o=[0,0,0];for(const[i,j,k]of w)o=add(o,mul(P[i][j],k));return o};
+const HZ=126;
 class Hero{
   constructor(N){this.D=N;this.ix={};N.names.forEach((b,i)=>this.ix[b]=i);const n=this.n=N.n;this.V=dec(N.v,Float32Array);
     // the end of the arm that always lies inside the sleeve is slimmer and a little shorter, so it never comes through the cloth when the shoulder pushes. The arm that shows keeps its size
@@ -312,3 +313,18 @@ class Hero{
 }
 Object.assign(G,{NardaHero:Hero,NardaSkirt:SKT});
 })(typeof window!='undefined'?window:globalThis);
+
+// the plaited cord of the necklace lies on neck and shirt: rings along the cord feel the skin and the cloth near them and are lifted out, neighbours go along
+(G=>{const H=G.NardaHero,r0=H.prototype.run,sm=t=>{t=Math.min(Math.max(t,0),1);return t*t*(3-2*t)};H.prototype.run=function(...a){const o=r0.apply(this,a);this.cordLie();return o};
+H.prototype.cordLie=function(){const D=this.D,{pos,nor}=this,RG=.20;if(!this.CL){const V=this.V0||this.V,n0=D.part.length,cd=[],L=[[],[]];for(let i=0;i<n0;i++){const p=D.part[i],z=V[i*3+2];if(p=='cord')cd.push(i);else if(this.src[i]>=0&&z>102&&z<126&&Math.abs(V[i*3])<13){if(p=='head')L[0].push(i);else if(p=='shirt')L[1].push(i)}}
+  // rings: the way round the loop, from the drop on one side over the nape to the other
+  const M=72,ang=i=>Math.atan2(V[i*3],-(V[i*3+1]+2.2)),ri=Array.from({length:M},()=>[]);const K=cd.map(i=>{const q=Math.min(Math.max((Math.PI-Math.abs(ang(i)))*0+ang(i)/Math.PI*.5+.5,0),.99999)*M;return q});cd.forEach((i,k)=>ri[K[k]|0].push(i));const R=[];ri.forEach((v,k)=>{if(!v.length)return;const c=[0,1,2].map(e=>v.reduce((s,i)=>s+V[i*3+e],0)/v.length);const nb=L.map(l=>l.map(i=>[Math.hypot(V[i*3]-c[0],V[i*3+1]-c[1],V[i*3+2]-c[2]),i]).sort((a,b)=>a[0]-b[0]).slice(0,40).map(e=>e[1]));R.push({v,nb,c0:c,rest:[0,0]})});
+  this.CL={R,cd};
+  // every point of the cord hangs between two rings
+  const key=R.map(o=>K[cd.indexOf(o.v[0])]|0);this.CL.w=cd.map((i,k)=>{const x=K[k]-.5;let a=0;while(a<R.length-1&&key[a+1]<=x)a++;const b=Math.min(a+1,R.length-1),t=b>a?Math.min(Math.max((x-key[a])/(key[b]-key[a]),0),1):0;return[a,b,t]});this.CL.G=new Float64Array(R.length*3);this.CL.first=true}
+ const C=this.CL,R=C.R,G_=C.G,n=R.length,g=new Float64Array(n*3),P=R.map(o=>{let x=0,y=0,z=0;for(const i of o.v){x+=pos[i*3];y+=pos[i*3+1];z+=pos[i*3+2]}const m=o.v.length;return[x/m,y/m,z/m]});
+ const deep=(c,l)=>{let a=1e9,b=1e9,d=1e9,A=-1,B=-1,E=-1;for(const i of l){const e=(pos[i*3]-c[0])**2+(pos[i*3+1]-c[1])**2+(pos[i*3+2]-c[2])**2;if(e<a){d=b;E=B;b=a;B=A;a=e;A=i}else if(e<b){d=b;E=B;b=e;B=i}else if(e<d){d=e;E=i}}let v=-1e9,N=[0,0,0];for(const[i,e]of[[A,a],[B,b],[E,d]]){const u=(c[0]-pos[i*3])*nor[i*3]+(c[1]-pos[i*3+1])*nor[i*3+1]+(c[2]-pos[i*3+2])*nor[i*3+2],w=1/(e+.05);if(u>v)v=u;for(let k=0;k<3;k++)N[k]+=nor[i*3+k]*w}const s=Math.hypot(...N)||1;return[v,N.map(x=>x/s),Math.sqrt(a)]};
+ if(C.first){C.first=false;for(const o of R){const V=this.V0||this.V,c=o.c0;o.rest=o.nb.map(l=>{let a=1e9,A=0;for(const i of l){const e=(V[i*3]-c[0])**2+(V[i*3+1]-c[1])**2+(V[i*3+2]-c[2])**2;if(e<a){a=e;A=i}}const N=this.N0;return Math.min(RG,(c[0]-V[A*3])*N[A*3]+(c[1]-V[A*3+1])*N[A*3+1]+(c[2]-V[A*3+2])*N[A*3+2])})}}
+ for(let it=0;it<4;it++){for(let k=0;k<n;k++){const o=R[k];for(let s=0;s<2;s++){const c=[0,1,2].map(e=>P[k][e]+g[k*3+e]),[v,N,d]=deep(c,o.nb[s]),m=(o.rest[s]-v)*(1-sm((d-1.6)/1.2));if(m>0)for(let e=0;e<3;e++)g[k*3+e]+=N[e]*Math.min(m,2.5)}}
+  if(it<3)for(let q=0;q<3;q++){const h=g.slice();for(let k=1;k<n-1;k++)for(let e=0;e<3;e++)g[k*3+e]=Math.max(0,1)*(h[k*3+e]*.5+(h[k*3-3+e]+h[k*3+3+e])*.25)}}
+ const f=1-Math.exp(-(this.dt||1/60)*40);for(let k=0;k<n*3;k++)G_[k]+=(g[k]-G_[k])*f;C.cd.forEach((i,k)=>{const[a,b,t]=C.w[k];for(let e=0;e<3;e++)pos[i*3+e]+=G_[a*3+e]*(1-t)+G_[b*3+e]*t})}})(typeof window!='undefined'?window:globalThis);
