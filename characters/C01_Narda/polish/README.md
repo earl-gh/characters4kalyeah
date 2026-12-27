@@ -1,0 +1,21 @@
+# Narda, polished
+
+- `narda.json`: mesh, UV, skin weights, skeleton, face and hand shapes. Skeleton names and order are the same as in the original.
+- `a.png` color, `n.png` normal, `r.png` roughness, `h.png` and `hn.png` hair, `w0` to `w2.png` folds that come with the movement.
+- `tone.js` is the light on skin and cloth: three soft tones.
+- `film.html` with the scripts beside it shows the hero. Open it through a local web server.
+- `work/`: source meshes from before the face was laid on the character sheet. The newest face is in the `.json` and in `a.png`; `skill/kalyeah-hero-polish/scripts/match/facefit.py` makes that step.
+- This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
+- Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-inggo`, `SourceArt/CHARACTERS`.
+
+## New hair (folder `hair`)
+
+- `hair.json`: base64 arrays. `p`, `n`, `u`, `i` are the hair (points, normals, texture places, triangles). `hp` to `hi` are the body parts of the check picture.
+- `c.png`, `n.png`, `r.png`: color, normal and roughness of the hair.
+- `skin.png`: skin texture with the root color under the hair. It replaces `a.png` when the new hair goes on.
+
+## New items (folder `items`)
+
+- `cloth`: white hairband, plaited necklace, river stone. `metal`: silver glasses, for a metal material. `glass.npz`: clear lenses.
+
+The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.

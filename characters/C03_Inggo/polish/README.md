@@ -1,0 +1,22 @@
+# Inggo, polished
+
+- `inggo.json`: mesh, UV, skin weights, skeleton, face and hand shapes. Skeleton names and order are the same as in the original.
+- `a.png` color, `n.png` normal, `r.png` roughness, `h.png` and `hn.png` hair, `w0` to `w2.png` folds that come with the movement.
+- `goggles.js` with `gog_c.png`, `gog_n.png` and `gog_r.png`: the carved wood and black rubber of the goggles. The mesh is in `inggo.json` under `gog`.
+- `glass.js` builds the solid clear lenses of the goggles. `drape.js` holds the cloth settings of his sando and his folded denim.
+- `tone.js` is the light on skin and cloth: three soft tones.
+- `film.html` with the scripts beside it shows the hero. Open it through a local web server.
+- `work/`: source meshes.
+- This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
+- Build scripts, checks and the guide: maps4kalyeah, branch `claude/character-polish-inggo`, `SourceArt/CHARACTERS`.
+- `armpit.js` is the armpit in motion: stretch, spring and soft creases.
+
+## New hair (folder `hair`)
+
+One sculpted solid traced from the character sheet, about 17,800 triangles. The back follows the head of a normal person.
+
+- `hair.json`: base64 arrays. `p`, `n`, `u`, `i` are the hair (points, normals, texture places, triangles). `hp` to `hi` are the head and shirt, `gp` to `gi` the goggles, both for the still pictures.
+- `c.png`, `n.png`, `r.png`: color, normal and roughness of the hair.
+- `skin.png`: skin texture with the root color under the hair. It replaces `a.png` when the new hair goes on.
+
+The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.
