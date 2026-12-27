@@ -1,0 +1,8 @@
+__pycache__/
+out/
+final/
+src/
+work/*.blend*
+narda/work/new.npz
+narda/work/*.blend*
+narda/proptex/
