@@ -1558,6 +1558,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 - **Look at what a removed part has covered [M].** Without the old rubber, the cut top of the ribbon and the edge of the scalp lay open. The ribbon now starts under the band, and the scalp at the temple takes the tone and the light of the skin.
 - **Judge a face through a long lens [U] [M].** A close camera at 1.2 m swells the nose and pulls the face to the middle, and the user calls that skewed. The close cameras stand 4.2 times farther away with a narrow angle, a little below the eye line. Judge in the camera of the film, never only in the measuring camera.
 - **Look at the profile before you send a face [U] [M].** Mouth and jaw pushed forward read as a duck face. `profile.py` changes only the depth, so the front view keeps the lines of the sheet. Look at 0, 30, 60 and 90 degrees.
+- **Measure the middle line of the profile, for all heroes at once [M].** `midp.py` reads the depth at every height. On Narda and Inggo the chin lies about 0.8 cm behind the upper lip, on Jumong it was 1.7 cm, and that reads as a weak chin. `profile_jumong.py` moves nose, lips and chin to a drawn middle line and keeps every point on its ray from the front camera, so the front view does not move. Move the lips as one piece: a step that pulls each height to the line on its own turns the mouth into a sharp edge, and a full lower lip pouts. After the chin comes forward, measure the way to the slingshot again.
 - **Light with three soft tones [U] [M].** `tone.js`: light, middle and core, the dark side of skin turns red and never gray, a soft glow from below, hardly any hard shadow on skin. A soft front light belongs to each close camera. The shader of the game needs the same mark for skin, else the faces turn dark again.
 - **One even skin for each hero [U] [M].** `skin.py` holds one tone for face, scalp, arms and legs. Narda is clearly the fairest, Jumong is brown. Wide soft warm zones, no spots.
 - **Always build from the clean source [M].** `go.sh` starts from the untouched picture and mesh. A second run on its own result gave yellow lips.
@@ -1672,6 +1673,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 31 | 2026-12-27 | 18.2: painted shading is measured and brought to one level for all heroes |
 | 32 | 2026-12-27 | 18.2: silhouette match of Inggo, glossy eyeball, honest measuring |
 | 33 | 2026-12-27 | The skill, guide and scripts move to `workshop` in characters4kalyeah, joined with the lessons from Jopay |
+| 34 | 2026-12-28 | 18.2: side profile of Jumong, measured middle line |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 
