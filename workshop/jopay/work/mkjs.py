@@ -20,7 +20,7 @@ r("this.bones(B,dt,gz);this.chin(dt);","this.bones(B,dt,gz);this.sway(dt);")
 r("r<1004","r<D_NT",2);r("row[a]<1004&&row[b]<1004","row[a]<D_NT&&row[b]<D_NT");r("if(!T.lp){","if(!T.lp){const D_NT=this.D.nt;")
 cut("    // the towel rides on the shirt","    C.G=A=>new")
 cut("    for(const[i,k,w]of C.rope)","    // soft floor")
-r("this.swing(dt)}\n","this.band(dt);this.lock(dt)}\n")
+r("this.swing(dt)}\n","this.seat();this.band(dt);this.lock(dt)}\n")
 cut("  // the ribbons: two chains","  // how far head, ear and neck reach","")
 cut("  // how far head, ear and neck reach","  // what a ribbon can touch","")
 r("// what a ribbon can touch below the head","// what the hair can touch below the head")
@@ -73,12 +73,19 @@ s=s[:i]+r"""  // the creature bag hangs from its strap at the left hip. It swing
     // the places near shirt and hand look for a way out. The way spreads to the neighbours and comes and goes softly
     const nC=L.C.length,J=L.C.map(({p,a})=>add(at(p),way(a[0],a[1],a[2],a[3]*a[4],a[4]))),E=J.map(()=>[0,0,0]);this.around(J.filter((_,i)=>L.C[i].p[2]<132));
     const all=this.NT,ce=all.map(t=>[0,1,2].map(c=>(pos[t[0]*3+c]+pos[t[1]*3+c]+pos[t[2]*3+c])/3));
-    J.forEach((p,i)=>{let q=p;if(L.C[i].p[2]<132&&all.length){this.NT=all.filter((_,k)=>{const c=ce[k];return Math.abs(c[0]-p[0])<5&&Math.abs(c[1]-p[1])<5&&Math.abs(c[2]-p[2])<5});if(this.NT.length)for(let y=0;y<2;y++){const z=this.push(q,HT.gap);if(!z)break;q=add(q,z)}}const h=this.hand(q,R);if(h)q=add(q,h);E[i]=sub(q,p)});this.NT=all;
+    J.forEach((p,i)=>{let q=p;if(L.C[i].p[2]<132&&all.length){this.NT=all.filter((_,k)=>{const c=ce[k];return Math.abs(c[0]-p[0])<7&&Math.abs(c[1]-p[1])<7&&Math.abs(c[2]-p[2])<7});let dz=this.NT.length?this.push(q,0):0;if(dz&&len(dz)>.6){/* deep inside: the nearest skin can be the wrong side. Front hair comes out to the front, back hair to the back */const y_=L.C[i].p[1],Rc=this.R[X.spine_05],DR_=(y_<-6.5?[[0,-1,.35]]:y_>-3?[[0,1,.35]]:[[0,.3,1],[0,1,.35]]).map(v=>nz(mv(Rc,v)));this.NT=all.filter((_,k)=>{const c=ce[k];return Math.abs(c[0]-p[0])<13&&Math.abs(c[1]-p[1])<13&&Math.abs(c[2]-p[2])<13});ways:for(let s=1;s<13;s++)for(const dr of DR_){const q2=add(p,mul(dr,s)),z=this.push(q2,HT.gap);if(!z||len(z)<HT.gap+.3){q=q2;break ways}}}
+      if(this.NT.length)for(let y=0;y<4;y++){const z=this.push(q,HT.gap);if(!z)break;q=add(q,z)}}const h=this.hand(q,R);if(h)q=add(q,h);E[i]=sub(q,p)});this.NT=all;
     let u=E;for(let it=0;it<3;it++)u=u.map((x,i)=>{const nb=K.nb[i],m=mul(x,.5);for(const j of nb)for(let c=0;c<3;c++)m[c]+=u[j][c]*.5/nb.length;return len(m)>len(x)?m:x});
+    // the spread way may still end inside: the last bit of the way out counts in full
+    u=u.map((x,i)=>{const p=add(J[i],x);if(!len(x)||!all.length)return x;this.NT=all.filter((_,k)=>{const c=ce[k];return Math.abs(c[0]-p[0])<5&&Math.abs(c[1]-p[1])<5&&Math.abs(c[2]-p[2])<5});const z=this.NT.length?this.push(p,HT.gap*.8):0;return z?add(x,z):x});this.NT=all;
     const b_=S.pu;S.pu=u=b_&&b_.length==nC?u.map((x,j)=>add(b_[j],mul(sub(x,b_[j]),1-Math.exp(-dt*(len(x)>len(b_[j])?45:14))))):u;
     const{i4,w4,at:A,f:F}=L,o0=K.o;for(let k=0;k<K.n;k++){const g=A[k*2],q=A[k*2+1],f=F[k*3],t=F[k*3+1],rr=F[k*3+2],g2=(g+1)%NG,a1=q?S.d[g][q-1]:D0,a2=q?S.d[g2][q-1]:D0,b1=S.d[g][q],b2=S.d[g2][q],y=(o0+k)*3,h=HT.lv[q+1]-HT.lv[q];let o0_=0,o1=0,o2=0,s=0;
       for(let c=0;c<3;c++){const a=a1[c]*(1-f)+a2[c]*f,b=b1[c]*(1-f)+b2[c]*f;let o=a*rr*(1-t)+b*t;s+=(b-a)*nor[y+c];for(let e=0;e<4;e++){const w=w4[k*4+e];if(w)o+=w*u[i4[k*4+e]][c]}if(c==0)o0_=o;else if(c==1)o1=o;else o2=o}
       s=s/h*rr;const n0=nor[y]+lift[0]*s,n1=nor[y+1]+lift[1]*s,n2=nor[y+2]+lift[2]*s,L_=Math.hypot(n0,n1,n2)||1;nor[y]=n0/L_;nor[y+1]=n1/L_;nor[y+2]=n2/L_;const down=(o0_*o0_+o1*o1)/40;pos[y]+=o0_;pos[y+1]+=o1;pos[y+2]+=o2+Math.min(down,3)*.6}}
+  // the turned edge of the shirt always lies behind the cloth it belongs to
+  seat(){const D=this.D,{pos,nor}=this,V=this.V0||this.V;if(!this.ST){const I=[],b0=Math.min(...D.part.map((p,i)=>p=='tank'&&this.src[i]>=0?this.src[i]:1e9)),o=[];for(let i=0;i<D.part.length;i++)if(D.part[i]=='tank'){const s=this.src[i];if(s<0)continue;if(s-b0<D.nt)o.push(i);else I.push(i)}
+      this.ST=I.map(i=>[i,o.map(k=>[(V[k*3]-V[i*3])**2+(V[k*3+1]-V[i*3+1])**2+(V[k*3+2]-V[i*3+2])**2,k]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(e=>e[1])])}
+    for(const[i,l]of this.ST){const j=i*3;for(const k of l){const o=k*3,d=(pos[j]-pos[o])*nor[o]+(pos[j+1]-pos[o+1])*nor[o+1]+(pos[j+2]-pos[o+2])*nor[o+2]+.24;if(d>0&&d<3)for(let c=0;c<3;c++)pos[j+c]-=nor[o+c]*d}}}
   // while Jopay aims, hand and rubber are beside the cheek: the hair there gives way to the back
   hand(p,R){const S=this.sh;if(!S||!(S.wl>.05||S.att>.05))return 0;const X=this.ix,Q=n=>this.P[X[n+'_r']],C=[[Q('hand'),Q('middle_01'),3.6],[Q('index_01'),Q('index_03'),2.0],[Q('middle_01'),Q('middle_03'),2.0],[Q('lowerarm'),Q('hand'),4.2],[Q('thumb_01'),Q('thumb_03'),1.8]];let o=null;for(const[a,b,r]of C){const d=sub(b,a),t=cl(dot(sub(p,a),d)/(dot(d,d)||1e-6),0,1),v=sub(p,add(a,mul(d,t))),l=len(v);if(l<r+1.2){const bk=mv(R,[-.45,.9,0]),u=nz(add(mul(v,1/(l||1)),mul(bk,1.4)));const m=mul(u,(r+1.2-l)*1.15);if(!o||len(m)>len(o))o=m}}return o||0}
 }
