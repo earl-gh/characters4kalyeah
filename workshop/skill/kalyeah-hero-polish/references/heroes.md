@@ -39,6 +39,20 @@ Numbers come from measuring the files in characters4kalyeah, commit 6d77c2c, and
 - The hair ends at the shoulders in loose points. The sheet shows a parting on the left side of the head and a fringe over the right brow.
 - Bracelets on the right wrist only: white above, red below. Slippers purple with yellow straps. Denim shorts with a rolled hem and two back pockets.
 
+## Oriang, first look on 2026-12-29
+
+- The design doc says that Oriang goes barefoot in a traditional layered skirt. Both stay.
+- The face is already near the sheet [M]. With the irises on top of each other (19.77 dots of the sheet for one cm), chin, nose and mouth fall together within a few mm. Clean it, do not rebuild it. The eyes are splinters: lid, lash and white cut through each other.
+- The hair is black at the top and copper orange at the ends on the sheet and in the file. The back shows flat plates and a dark wedge. The sheet shows a soft change of color and waves.
+- The sheet has no waist rope. The file has one, and the default pouch needs it.
+- **The pouch and the black bag want the same place [M].** The middle of the bag is at -57 degrees round the waist, the default place of the pouch is -74. From -46 to -105 degrees the two cut into each other. At -120 there are 2.6 cm between them.
+- The strap of the bag is cut at the sash on the back. On the sheet it runs over the sash on the back and under it in front.
+- The motion code draws the hero 152 cm tall, `K.size` 1.015. All joint checks pass, apart from the known 8 cm dip of the lower leg in the crouch.
+- The legs pass through the skirt in every move, also in idle, until the skirt has its own cloth.
+- 14,995 triangles, 17 loose pieces, 467 open edges, 6.6 dots per cm. All 16 twist bones are empty.
+- Left and right differ by 0.67 cm at the head, 0.91 at the hands and 1.43 at the feet on average.
+- Skin of the paint: face 175 111 75, arms 172 115 82, feet 174 119 86. Hands and toes are blocky.
+
 ## Ask the user, do not decide
 - Manoy's Coldwheels shirt.
 - Printed words on shirts: SUPER (Inggo), PALAWAN (Jumong). They are readable and part of the look today. Narda's print was removed on request, that says nothing about these.
