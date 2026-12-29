@@ -19,6 +19,11 @@ def face(P,N):
     ho=np.interp(z,OZ,OX);w=sm((ho-.9-np.abs(x))/2.6)*sm((z-141.3)/1.6)*sm((-N[...,1]-.12)/.35)*sm((166.2-z)/2.2)*(y<-3)
     # the middle of the forehead is hidden by hair on the sheet: plain skin
     hid=np.maximum(sm((z-161.2)/2.)*sm((4.0-np.abs(x))/2.4),sm((z-163.9)/1.5));w=w*(1-hid)
+    # hair shadow of the sheet is no skin: only the brow itself is taken over, plain skin over it and at both ends. The dirty patch over each corner of the mouth is mostly taken out
+    u=np.abs(x);bz=np.interp(u,[2.7,3.4,5.8,8.5,10.7,11.6],[160.9,161.55,163.0,163.75,163.15,162.6]);th=np.interp(u,[2.7,3.4,5.8,8.5,10.7,11.6],[.62,.72,.72,.58,.28,.1])
+    w=w*(1-sm((z-bz-th)/.34));w=w*(1-sm((3.35-u)/.4)*sm((z-159.7)/.9));w=w*(1-sm((u-10.9)/.7)*sm((z-159.6)/.8))
+    for mx,mz in((6.1,150.6),(-6.0,149.2)):w=w*(1-.75*np.exp(-(((x-mx)/1.25)**2+((z-mz)/.8)**2)))
+    w=w*(1-.30*sm((z-158.9)/.8)*sm((bz-th-z)/.6)*(y<0))      # the lid is a little less red, the light of the page warms it already
     c=b*(1-w[...,None])+f*w[...,None]
     # the lash line of the sheet: thin at the nose, thick to the outside, ends in a small point
     L=np.array([(602,569),(609,556),(618,545),(630,534),(645,526),(660,522.5),(675,522.5),(688,526),(700,532),(712,535),(723,531)],float);L=np.c_[(L[:,0]-547)/15.1,156.3-(L[:,1]-570)/15.1];q=np.linspace(0,1,120);s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))];s_/=s_[-1];Q=np.c_[np.interp(q,s_,L[:,0]),np.interp(q,s_,L[:,1])+.10]

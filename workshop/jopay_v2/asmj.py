@@ -3,7 +3,7 @@ import pickle,json,base64,collections,os,sys
 from clothj import *
 import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components as CCs
-Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=Q['FI'];LMAP=Q['LMAP'];GR=pickle.load(open('gearj.pkl','rb'));HM_=np.load(os.environ.get('HAIR','h_a')+'_m.npz');HD=dict(np.load('headj.npz',allow_pickle=True));HD['V']=Q['HV'];SHN=Q['SHN'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz')
+Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=Q['FI'];LMAP=Q['LMAP'];GR=pickle.load(open('gearj.pkl','rb'));HM_=np.load(os.environ.get('HAIR','h_c')+'_m.npz');HD=dict(np.load('headj.npz',allow_pickle=True));HD['V']=Q['HV'];SHN=Q['SHN'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz')
 b2=np.array([IX.get(b,-1) for b in bn])
 for k in('leg','head'):
     a=list(P[k]);w=a[3];wi=b2[a[2]];assert (wi[w>1e-4]>=0).all(),k;wi[wi<0]=0;P[k]=(a[0],a[1],wi,w)

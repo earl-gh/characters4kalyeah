@@ -95,6 +95,13 @@ def body():
     # her shorts are short: the fork of the legs goes up under them
     b_=np.exp(-(V[:,0]/7.5)**2);f_=np.interp(V[:,2],[50,61.5,82],[50,73,82]);V[:,2]+=b_*(np.where((V[:,2]>50)&(V[:,2]<80),f_,V[:,2])-V[:,2]);k_=sm((V[:,2]-50)/6)*sm((82-V[:,2])/8)
     for _ in range(8):V=V+.45*k_[:,None]*(G@V-V);V=V-.46*k_[:,None]*(G@V-V)
+    # the knee as on the first three heroes: narrowest just below the joint, the calf begins lower and goes back slowly, the thigh stays on the bone line
+    _t=np.r_[-.60,-.40,-.30,-.20,-.10,0,.05,.10,.20,.30,.40,.50,.62];_g=lambda *a:PC(_t,np.array(a,float))
+    KW=_g(1,1,.99,.99,.985,.98,.945,.90,.89,.93,.97,1,1);KD=_g(1,.99,.97,.98,.99,1,.985,.96,.945,.97,1,1,1);KY=_g(0,.5,.75,.6,.2,-.15,-.55,-.75,-.60,-.30,-.05,0,0);KX=_g(0,.35,.4,.3,.05,-.2,-.25,-.25,-.2,-.1,0,0,0)
+    for q,s in(('l',1),('r',-1)):
+        T0,K0,F0=H['thigh_'+q],H['calf_'+q],H['foot_'+q];m=(V[:,0]*s>0);z=V[m,2];t=np.where(z>K0[2],-(z-K0[2])/(T0[2]-K0[2]),(K0[2]-z)/(K0[2]-F0[2])).clip(-.6,.62);c=np.where((z>K0[2])[:,None],K0+(T0-K0)*(-t)[:,None],K0+(F0-K0)*t[:,None])
+        # the middle of the ring at every height, so a ring shrinks about itself
+        cy=np.interp(t,[-.6,-.3,-.1,0,.1,.2,.3,.5,.62],[-.5,-1.5,0,1.4,2.5,3.1,3.3,2.9,2.7]);o=c[:,1]+cy;V[m,1]=o+(V[m,1]-o)*KD(t)+KY(t);V[m,0]=c[:,0]+(V[m,0]-c[:,0])*KW(t)+s*KX(t)
     out['leg']=(V,F,wi,ww)
     for q,s in(('l',1),('r',-1)):
         V,F,wi,ww,_=part('arm_'+q);V=move(V,wi,ww);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>20)&(c[:,2]>84));U,E,W=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));V=press(V,F,U,E,T,.3,1.1,14,.3);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>28)&(c[:,2]>74));V=press(V,F,E,W,T,-.1,.9,14,.4);out['arm_'+q]=(V,F,wi,ww)
