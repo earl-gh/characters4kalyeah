@@ -7,7 +7,7 @@ The user asked for a full redo that follows the skills. The version before it st
 | Part | State (open, in loop, locked) | Tries | Number | Accepted file | Seen by the user |
 |---|---|---|---|---|---|
 | 0 Fault map and targets | done | 1 | below | this page | no |
-| 0 Beauty board, approved | waiting for the user | 1 | | private, not in the repository | sent |
+| 0 Beauty board, approved | waiting for the user | 2 | | private, not in the repository | sent |
 | 1 Gray shape and frame of the head, approved | open | | | | |
 | 1 Net | open | | | | |
 | 1 Rig, big parts to fingers | open | | | | |
@@ -36,7 +36,7 @@ The user asked for a full redo that follows the skills. The version before it st
 
 ## Targets
 
-- Look: the sheet. Build and height: the original. Side view: `sidedraw.py`, from children of 12, at the heights of the traced front. Ear to nose base 0.92, nose root to nose base 31 degrees, nose base to chin 36 degrees.
+- Look: the sheet. Build and height: the original. Side view: `prof3d.py`, the real head of the old version with only its depth changed. Soft forehead, small round nose, full lips, round chin.
 - Expression: calm, sure, a little cheeky. Small closed smile, higher on one side. Never angry, smug, sad or grown up.
 - Skin: one step deeper than Inggo and less orange, close to the sheet.
 - Shading: rich and soft like the first three, no dirty shadow.

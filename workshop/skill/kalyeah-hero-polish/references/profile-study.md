@@ -72,3 +72,10 @@ For a hero in work (Jopay, Oriang): do steps 1 to 3 before hair, glasses and pai
 - 80.lv: https://80.lv/articles/stylized-character-sculpting-in-zbrush , https://80.lv/articles/002mrs-working-on-stylized-characters-with-christoph-schoch , https://80.lv/articles/stylized-character-from-2d-to-3d , https://80.lv/articles/etugen-sculpting-and-texturing-a-stylized-3d-character
 
 Not found: a full table of head depth for Filipino children, and a word from Riot about profiles.
+
+## The side view on the board is a render, not a flat drawing (Jopay)
+
+- A flat outline drawn from the child numbers fits every number and still looks ugly: helmet hair, drooping nose, cartoon eye. The user rejects it at once [U].
+- Bend the real 3D head to the target instead (depth only), light it, keep its hair, and show old, target and a turned view side by side.
+- The numbers find faults. The eye decides beauty. Look at the picture as the user does before it is sent.
+- Teeth and scalp are separate parts. They move with the face, or they stick out of it.
