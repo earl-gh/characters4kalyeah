@@ -112,7 +112,7 @@ YEL=np.array([224,178,34.])*(1+.018*noi(3,v))[:,None];pr_=np.clip(hard*crk,0,1);
 TR_=rims('tank',NTT);dd,ii=cKDTree(TR_).query(v);ez=TR_[ii];col_=(ez[:,2]>112)&(np.abs(ez[:,0])<18.4);hem_=ez[:,2]<80;ins_=(T[m]-of['tank']>=NTT).any(1);wd=np.where(col_,1.25,np.where(hem_,1.5,1.35))
 k=np.exp(-((dd-wd)/.09)**2)*~ins_;c=c*(1-.20*k)[:,None];hh[m]+=-.06*k+.04*sm((wd-dd)/.2)*~ins_      # the step of the folded edge
 dsh=sm((np.sin(np.where(hem_|col_,np.arctan2(v[:,0],-(v[:,1]-.4))*17,v[:,1]*1.3+v[:,2])*2*np.pi/.6)+.35)/.35);k=(np.exp(-((dd-wd+.25)/.06)**2)*dsh*~ins_*~col_)[:,None];c=c+(np.array([146,92,172.])-c)*.55*k
-rb=np.sin(np.arctan2(v[:,0],-(v[:,1]-3.))*300*.5)*(dd<1.1)*col_*~ins_;c*=(1+.035*rb)[:,None];hh[m]+=.016*rb;dp_=((T[m]-of['tank']>=NTT+(len(BV[of['tank']:of['shorts']])-NTT)//2)*w[m]).sum(1);C[m]=c*(1-.38*dp_*ins_)[:,None]
+rb=np.sin(np.arctan2(v[:,0],-(v[:,1]-3.))*300*.5)*(dd<1.1)*col_*~ins_;c*=(1+.035*rb)[:,None];hh[m]+=.016*rb;dp_=((T[m]-of['tank']>=NTT+(len(BV[of['tank']:of['shorts']])-NTT)//2)*w[m]).sum(1);C[m]=c*(1-0*dp_)[:,None]
 # ---- denim: twill with small light and dark threads; one rolled hem shows the pale inside
 import pickle;SG=np.load('srg.npz');rg0=SG['r'];NL_=int(SG['NL']);m=np.where(is_('shorts'))[0];v=V[m];z=v[:,2];s=np.sign(v[:,0]);al=np.arctan2((v[:,0]-11.4*s)*s,-(v[:,1]-.4));fr3=rg0[T[m]-of['shorts']];cu=(fr3>=NL_+2).all(1);rf=np.where(cu,(fr3*w[m]).sum(1),-9.)
 tw=np.sin((al*9.5+z)*2*np.pi/.16)*.5;fade=np.exp(-((al)/.75)**2)*np.exp(-((z-62)/6.)**2);DN=np.array([44,74,100.]);DP=np.array([84,118,146.]);c=DN*(1+.035*noi(4,v)+.025*noi(.35,v)+.035*tw)[:,None];c+=(np.array([78,110,136.])-c)*(.24*fade)[:,None];c=np.where(cu[:,None],DP*(1+.035*noi(3,v)+.05*noi(.3,v)-.06*tw)[:,None],c)

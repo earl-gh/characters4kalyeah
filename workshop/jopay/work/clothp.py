@@ -35,12 +35,13 @@ def torsoW(V,arm=1.,hip=1.,lift=1.):
         d['clavicle_'+q]=c*(1-u);d['upperarm_'+q]=u;d['thigh_'+q]=t;rest=rest-np.minimum(c*(1-u)+u+t,1)
     for b in SPN:d[b]=d[b]*np.clip(rest,0,1)
     return W(d,n)
+IN_=1.6
 def lip(V,F,loop,ins,d1=.22,d2=.9):
     """the edge of a cloth turns inward: two more rows. ins gives for each edge point the way into the inside"""
     n=len(V);L=len(loop);a=V[loop]+ins*d1;t=np.zeros_like(a);nb=collections.defaultdict(list)
     for f in F:
         for u,v in zip(f,np.roll(f,-1)):nb[u].append(v);nb[v].append(u)
-    S=set(loop);back=np.array([np.mean([V[j] for j in nb[i] if j not in S] or [V[i]],0) for i in loop]);b=back+(V[loop]-back)*max(0,1-d2/np.linalg.norm(V[loop]-back,axis=1).mean())+ins*d1*1.6
+    S=set(loop);back=np.array([np.mean([V[j] for j in nb[i] if j not in S] or [V[i]],0) for i in loop]);b=back+(V[loop]-back)*max(0,1-d2/np.linalg.norm(V[loop]-back,axis=1).mean())+ins*d1*IN_
     V2=np.r_[V,a,b];A=np.arange(L);G=np.r_[np.c_[loop,np.roll(loop,-1),n+np.roll(A,-1),n+A],np.c_[n+A,n+np.roll(A,-1),n+L+np.roll(A,-1),n+L+A]];return V2,np.r_[F,G]
 import collections
 def orient(V,F,out_):      # all faces look to the outside
@@ -231,9 +232,11 @@ def build():
         for f in F_:
             for a,b in zip(f,np.roll(f,-1)):E[(a,b)]=1
         if (l[0],l[1]) not in E:l=l[::-1]
-        TV,FL=lip(TV,FL,l,-n[l],.26,1.1)
+        global IN_;IN_=2.2;TV,FL=lip(TV,FL,l,-n[l],.30,1.0);IN_=1.6
     M=dense(*torsoW(TV,0.,1.));k=np.maximum(sm((TV[:,2]-93)/8),sm((np.abs(TV[:,0])-16.5)/2)*(TV[:,2]>90));M=M*(1-k)[:,None]+ride(TV,FL,SV,SK,k);G=nbr(FL,len(TV))
     for _ in range(4):M=.5*M+.5*(G@M)
+    # the turned edge goes with the cloth it lies on: the same bones, so it never comes through
+    d_,i_=cKDTree(TV[:NT0]).query(TV[NT0:],k=3);w_=1/(d_+.05)**2;w_/=w_.sum(1)[:,None];M[NT0:]=(M[i_]*w_[...,None]).sum(1)
     M=M/M.sum(1)[:,None];P['tee']=(TV,FL,*top4(M));global NT;NT=NT0;cl=T0_
     Y=list(shorts());Y[0]=tuck(Y[0],Y[1],cl,.6,Y[0][:,2]>69,14);P['shorts']=tuple(Y)
     B_ARM.update(l=B_['arm_l'],r=B_['arm_r']);w2=B_['arm_r'];P.update(bands());P['strap_b']=strap_bag(T0_[0],T0_[1],M[:NT0])
