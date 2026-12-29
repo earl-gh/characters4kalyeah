@@ -37,6 +37,7 @@ Numbers come from measuring the files in characters4kalyeah, commit 6d77c2c, and
 - In idle, jog and run the left forearm lies on the bag. The bag needs its own swing and room for the arm.
 - 27 percent of the triangles are never seen, most of them in the head under the hair.
 - The hair ends at the shoulders in loose points. The sheet shows a parting on the left side of the head and a fringe over the right brow.
+- **Restarted on 2026-12-29 [U].** State, fault map and targets: `workshop/jopay/restart/PROGRESS.md`. The original face sits too far in front of the ear (1.26, right is 0.9) [M].
 - Bracelets on the right wrist only: white above, red below. Slippers purple with yellow straps. Denim shorts with a rolled hem and two back pockets.
 
 ## Ask the user, do not decide
