@@ -1,0 +1,4 @@
+// node dump3.js SITEdir/ hero.json Class out.json : points of the hero in five moves, both arms
+const d=require('path').resolve(process.argv[2])+'/',fs=require('fs');for(const f of['core','narda','jumong','inggo','drape'].filter(f=>fs.existsSync(d+f+'.js')))require(d+f+'.js');if(fs.existsSync(d+'armpit.js'))require(d+'armpit.js');
+const N=JSON.parse(fs.readFileSync(d+process.argv[3])),o={};for(const[k,mv,n]of[['stand',{},60],['walk',{my:.45},70],['run',{my:1},75],['run2',{my:1},86],['aim',{fire:1},32]]){const P=new KidPlayer(N.K,[]),H=new globalThis[process.argv[4]](N);for(let i=0;i<n;i++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},mv),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))}const e={p:Array.from(H.pos).slice(0,N.part.length*3).map(x=>+x.toFixed(3)),C:H.R[H.ix.spine_05]};for(const q of'lr'){e['S'+q]=H.P[H.ix['upperarm_'+q]];e['E'+q]=H.P[H.ix['lowerarm_'+q]]}o[k]=e}
+fs.writeFileSync(process.argv[5],JSON.stringify(o));

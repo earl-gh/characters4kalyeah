@@ -1,0 +1,7 @@
+// node flip.js SITE drape? : how much of the shirt hem is turned up, by move. Counts frames where an edge point is above the row 4 cm over it
+const d=require('path').resolve(process.argv[2])+'/',fs=require('fs');for(const f of['core','narda','jumong'])require(d+f+'.js');require(process.argv[3]?require('path').resolve(process.argv[3]):d+'drape.js');require(d+'armpit.js');
+const N=JSON.parse(fs.readFileSync(d+'jumong.json'));const M={run:[[40,{}],[150,{my:1}]],stop:[[100,{my:1}],[60,{}]],jump:[[60,{my:1}],[70,{my:1,jump:1}]],dash:[[60,{my:1}],[70,{my:1,dash:1}]],aim:[[90,{fire:1}]],strafe:[[110,{mx:1}]]};
+for(const m of(process.argv[4]||Object.keys(M).join()).split(',')){const H=new JumongHero(N).fine('jum'),P=new KidPlayer(N.K,[]);let fr=0,mx=0,wh=[],f=0;const L=H.DP.L.find(l=>l.s.p=='tank');let pr=null;
+for(const[n,i]of M[m])for(let k=0;k<n;k++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},i),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z));f++;if(!pr){const X=H.DP.X,rim=[],up=[];for(let v=0;v<L.m;v++){const z=X[L.of[v]][2];if(z<66.62&&z>66)rim.push(v);if(z>69.5&&z<70.6)up.push(v)}pr=rim.map(v=>{let b=1e9,k=-1;for(const q of up){const e=Math.hypot(...[0,1,2].map(c=>X[L.of[v]][c]-X[L.of[q]][c]));if(e<b){b=e;k=q}}return[v,k]})}
+const R=H.R[H.ix.pelvis];let c=0;for(const[a,b]of pr){const y=[0,1,2].map(c=>L.x[a*3+c]-L.x[b*3+c]);if(R[2]*y[0]+R[5]*y[1]+R[8]*y[2]>.5)c++}const q=c/pr.length;if(q>.02){fr++;wh.push(f)}mx=Math.max(mx,q)}
+console.log(m,'frames',f,'turned up in',fr,'worst share',(mx*100).toFixed(0)+'%',wh.slice(0,30).join(' '))}

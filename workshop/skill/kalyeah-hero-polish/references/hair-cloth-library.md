@@ -158,6 +158,8 @@ Proven on three heads: short spiky, long wavy, layered. **Not tried yet:** tails
 - `scripts/wear/example_hair.py` (crop, swept, spiky, bob, long) and `example_cloth.py` (jersey, plain, denim, ribbed).
 - On heroes, older ways: `inggo/work/clothi.py`, `jumong/work/cloth.py`, `towelp.py`, `drape.js`, `scripts/mesh/pocket.py`. For hair, `inggo/work/hairlocks.py` keeps the outline of the original but reads as scales from behind: do not start from it.
 
+- `scripts/look/wearsheet.py` is the version the three heroes wear: own sheet, bands by distance along the cloth, folds with a cause. Start clothes of a next hero from it.
+
 ## 8. What is weak in the kit
 
 - `long` narrows to a tail, because the test has no shoulders. On a hero, spread the ends over his shoulders by hand or with `comb`.

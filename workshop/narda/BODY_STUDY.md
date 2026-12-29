@@ -87,6 +87,7 @@ Marks: [S] read on the page, [E] read only in a search extract, [M] measured on 
 
 **Armpit**
 - A hollow with a front wall, a back wall and a floor. Front: lower edge of the chest muscle. Back: broad back muscle and the round muscle beside it [S] ([Wayne State](https://learning.medicine.wsu.edu/gross-anatomy/textbook/9-axilla-and-brachial-plexus), [Radiopaedia](https://radiopaedia.org/articles/axilla)).
+- Height: the armpit lies about 6% of the body height below the top of the shoulder, close under the joint [E]. In our cut pictures: way from the joint 1.5 times half the arm [M].
 - The front fold is rounded and sits higher than the back fold [E] ([Creative Bloq](https://creativebloq.com/how-to/how-to-draw-a-torso)). It reaches farther down the arm, so the front wall is longer [E] ([Bridgman](http://www.artgraphica.net/free-art-lessons/constructive-anatomy-george-bridgman/shoulder-anatomy-and-art.html)).
 - Connective tissue pulls the floor inward, so the hollow stays when the arm is up [E] ([pectoral fascia](https://en.wikipedia.org/wiki/Pectoral_fascia)).
 - Arm fully up: the chest muscle becomes flat and runs into the shoulder, and the floor may bulge a little [E] ([Lovelife Drawing](https://www.lovelifedrawing.com/if-you-can-draw-armpits-you-can-draw-figures/)).
@@ -105,6 +106,7 @@ Marks: [S] read on the page, [E] read only in a search extract, [M] measured on 
 
 **A child of 8 to 12 years**
 - 6 to 7 heads tall. The neck rises from an almost level shoulder line because the neck muscle is small. Soft outlines, no sharp muscles [E] ([Tuts+](https://design.tutsplus.com/tutorials/human-anatomy-fundamentals-drawing-different-ages--cms-21905)).
+- On our heroes a ramp from the jaw to the shoulder makes a child look like a trained adult. Slim neck, small soft corner, gentle fall [U] [M].
 
 **Mouth and nose**
 - The mouth lies on a round wall like a can, not on a flat plate. The corners lie farther back and are small tucked folds, not holes [E] ([Proko](https://www.proko.com/course-lesson/how-to-draw-lips-anatomy-and-structure)).

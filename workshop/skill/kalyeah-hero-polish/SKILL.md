@@ -158,3 +158,7 @@ Hair that the user accepted is not rebuilt unless the user asks.
 - `assets/kit`: the gray kid, a free child body, and Narda's finished parts and data. Private.
 
 If this session runs in a fresh container, copy the result of a hero somewhere that lasts before you stop: send the user a private zip. A container disappears. After the user agrees, the hero also goes to characters4kalyeah, branch `character-polish`.
+
+## Replies to the user
+
+The result comes first, then the reason, then what is open. One idea per sentence, short words. No greeting, no recap, no closing offer, no wrap-up box. Never drop a not, a number or a fault to save words. Warnings and questions are full sentences. Between tool calls write only when something changes. Files in the repository keep normal prose.
