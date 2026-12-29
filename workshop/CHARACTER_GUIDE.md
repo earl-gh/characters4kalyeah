@@ -494,6 +494,8 @@ The step I am most tempted to skip, and the one that decides most.
 - Cloth thickness: a visible edge gets a real fold inward of 0.8 to 1.2 cm, one row deep [G].
 - Gap between cloth and skin 0.4 to 0.8 cm for tight cloth, more for loose cloth [G]. Less will flicker or cut through.
 - Order of layers from inside: skin, under-shorts, shirt, lower cloth, belt or rope, bag. Write which layer wins, and test that order in every pose.
+- **Plan the crossings before the mesh [U].** One table from the skin outward: lies on, lies under, held by what. Check every crossing of the sheet from the front and from behind. An order that nobody can put on is corrected with the user, not copied. Example: `workshop/oriang/LAYERS.md`, test: `workshop/oriang/work/layers.py`.
+- Place each layer from the layer under it, never from the body. A skirt falls in one line from the hem above it to its own hem, a pulled strap takes the shortest way, and cloth rises softly where it runs over a strap.
 - Mirror work: build one side, mirror it, then break symmetry with parting, pocket, strap and wear.
 - No doubled items. Narda had two pairs of glasses and two necklaces [U]. A script lists all parts by name and position, and a person looks at the front view.
 - No brand, no known team, no TV art. Write own lettering as vector shapes.

@@ -88,3 +88,5 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 
 - Measure hem, band and thread rows from the open edge, along the cloth. Hem 2.1 cm, rib 1.7 cm, two thread rows about 0.3 cm apart.
 - The inside of light cloth is a soft warm shade, never gray or black.
+
+**Worn things over clothes: strap, sash, bag.** Write the order from the skin outward before the first shape, one line for each thing: lies on, lies under, held by what. Look at every crossing on the sheet from the front and from behind, and ask if a person can put it on like that. The sheet of Oriang had a strap under the sash in front and over it behind. The user: unrealistic, it goes under the cloth on both sides [U]. Build each thing from the layer under it: strap 0.3 cm over the shirt, sash 0.8 cm over the strap, with a soft rise of 2.6 cm to each side [M]. A strap with a weight on it takes the shortest way, so let it slide like a rubber band between shoulder and bag, do not draw it. Worked example: `workshop/oriang/work/acc.py`, order and measures in `workshop/oriang/LAYERS.md`.
