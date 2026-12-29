@@ -5,7 +5,7 @@ description: Make or polish any object, prop, weapon, worn item or pickup for Ka
 
 # Craft a Kalyeah prop
 
-Four props are approved by the user: the slingshot, the berry pouch, the rift berry and the goggles of Inggo. What they share: real references first, then a plan, then shape, then paint, then a hard look. This skill keeps that order and removes the waiting. One full pass from numbers to a checked picture takes about 10 seconds, so the time goes into judging.
+Four props are approved by the user: the slingshot, the berry pouch, the rift berry and the goggles of Inggo. What they share: real references first, then a plan, then shape, then a clean net, then paint, then a hard look. This skill keeps that order and removes the waiting. One full pass from numbers to a checked picture takes about 10 seconds, so the time goes into judging.
 
 ## Order of work
 
@@ -23,13 +23,22 @@ Four props are approved by the user: the slingshot, the berry pouch, the rift be
 
 **5. Shape with a reason in every part.** Use the shapes of `propkit.py`. Straight knife cuts with uneven spacing for carved wood. A tie has a knot and two ends that start inside the knot. Nothing floats, nothing is perfectly even, nothing is a plain tube.
 
-**6. Paint.** Two or three close tones in flat areas, a quiet middle, one thin light line on hard edges, soft dark where parts meet. No pure black, no pure white, no fine noise, no dirt without a reason.
+**6. Retopology, before any paint.** Rebuild the shape as a clean net:
+   - Quads in rows that follow the form and the grain, close to square. Cut to triangles once, at the end.
+   - Points go where the outline or a bend needs them. Flat hidden places get few. No long thin faces.
+   - Closed rings where a thing bends or is tied: strap, cord, rubber, hinge, the mouth of a bag. A strap that moves needs a row about every centimeter.
+   - Hard edges get a small bevel, and the cut of the sheet runs along them.
+   - Cloth and leather get thickness with a turned edge, never a single sheet at an opening.
+   - The shapes of `propkit.py` give such rows from the start. A sculpted or melted shape does not: lay a new net over it and check that it stays within 1 mm of the shape.
+   - Look at the net view of `look.js`. A row that wanders or a star of many edges on a visible place goes back.
 
-**7. Check, then look.** `save()` prints the numbers, `look.js` makes one picture. Look at it as if somebody else made it. Fix the worst thing, run again. Three to six rounds are normal. After three tries on one part change the method, not the numbers.
+**7. Paint.** Two or three close tones in flat areas, a quiet middle, one thin light line on hard edges, soft dark where parts meet. No pure black, no pure white, no fine noise, no dirt without a reason.
 
-**8. On the hero, in motion, in his light.** Distance to head, hand and cloth in every move. Then one short film with the hero.
+**8. Check, then look.** `save()` prints the numbers, `look.js` makes one picture. Look at it as if somebody else made it. Fix the worst thing, run again. Three to six rounds are normal. After three tries on one part change the method, not the numbers.
 
-**9. Write down what was learned** in `references/library.md`: what the user liked, the numbers, the source.
+**9. On the hero, in motion, in his light.** Distance to head, hand and cloth in every move. Then one short film with the hero.
+
+**10. Write down what was learned** in `references/library.md`: what the user liked, the numbers, the source.
 
 ## Fast start
 

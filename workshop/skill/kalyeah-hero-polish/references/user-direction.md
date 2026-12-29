@@ -82,7 +82,7 @@ All of this was said by the user while Narda was made. The newest decision stand
 ## Added with Jumong
 - Polish the original, do not build a new model. "the reference ... 1 is to 1 as much as possible. be very careful with the face."
 - No smirk or smile as the default face.
-- Keep and only clean the hair of heroes with short hair, no hair motion.
+- Short hair has no motion. It keeps the hairstyle of the sheet, and is rebuilt as one sculpted solid: the user rejected the cleaned old hair and the strips on 2026-12-26 because they looked like scales.
 - Shoulders never look pulled down. Check them on every hero against the original.
 - Folded cloth must look folded: bandana, towel. See `match-original.md`.
 - Heroes are made in number order.
