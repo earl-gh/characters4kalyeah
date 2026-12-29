@@ -27,7 +27,7 @@ R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.poc
 R("bpk:.45","bpk:.6");R("pull:1};C.neck","pull:0};C.neck")
 # her shorts are short: when the thigh comes up the front has slack and goes along toward the knee, so the cuff shows in front of the tee
 R("*sm(cl((82-z)/10,0,1))}}","*sm(cl((82-z)/10,0,1))+t[c]*fk2*sm(cl((4-S.p0[j+1])/9,0,1))*sm(cl((82-z)/13,0,1))}}")
-R("bk=mv(this.R[X['thigh_'+q]],[0,1,0]);","bk=mv(this.R[X['thigh_'+q]],[0,1,0]),fk2=sm(cl((Math.atan2(-tp[1],-tp[2])/D2-35)/50,0,1))*4.6+sm(cl((Math.atan2(-tp[1],-tp[2])/D2-75)/40,0,1))*5.5;")
+R("bk=mv(this.R[X['thigh_'+q]],[0,1,0]);","bk=mv(this.R[X['thigh_'+q]],[0,1,0]),fk2=sm(cl((Math.atan2(-tp[1],-tp[2])/D2-32)/42,0,1))*6.6+sm(cl((Math.atan2(-tp[1],-tp[2])/D2-75)/40,0,1))*4.0;")
 # she wears sleeves: like the first hero, no web of skin at the armpit (it blew the upper arm up by 42 percent)
 R("wi:14,cdp","wi:0,cdp")
 # methods still needed from the third hero and from the first
@@ -62,3 +62,12 @@ y="      if(s.p!='shorts'){if(!this.tail)";assert d.count(y)==1
 d=d.replace(y,'''      if(TP){const{of,nb}=this.tn,n=of.length;let D=of.map(o=>{const i=o[0],p=TP.get(i);return[pos[i*3]-p[0],pos[i*3+1]-p[1],pos[i*3+2]-p[2]]});for(let r=0;r<4;r++)D=D.map((v,k)=>{const l=nb[k];if(!l.length)return v;const a=[0,0,0];for(const q of l)for(let e=0;e<3;e++)a[e]+=D[q][e]*.9/l.length;return a[0]**2+a[1]**2+a[2]**2>v[0]**2+v[1]**2+v[2]**2?a:v});of.forEach((o,k)=>{for(const i of o){const p=TP.get(i);for(let e=0;e<3;e++)pos[i*3+e]=p[e]+D[k][e]}})}
 '''+y)
 open('drape_j.js','w').write(d)
+# the arm that carries the slingshot swings freely forward; its backswing ends softly in front of the bag. A pure limit on the angle, no spring, so no lag and no overshoot
+s=open('jopay.js').read()
+def J(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]);s=s.replace(a,b)
+J("this.st=this.st||{l:[0,0,0,0,0,0]","""{const a=X.upperarm_l,A=P[a].slice(),d=sub(P[X.hand_l],A),fd=d[0]*Math.sin(yw)-d[1]*Math.cos(yw),an=Math.atan2(fd,-d[2])/D2,free=this.sh?1-sm(this.sh.wl):1,mv_=sm(cl(Math.hypot(this.skirt.pv[0],this.skirt.pv[1])/120,0,1)),lo=sm(cl((-d[2]/len(d)+.1)/.4,0,1)),x=(BS.sm-an)/BS.sk,up=(x>30?x:Math.log(1+Math.exp(x)))*BS.sk*free*mv_*lo;this.aw=up;
+      if(up>.05){const Q=rot([-Math.cos(yw),-Math.sin(yw),0],up);for(let i=a;i<P.length;i++){if(!this.sub(i,a))continue;R[i]=mm(Q,R[i]);P[i]=add(A,mv(Q,sub(P[i],A)))}}}
+    this.st=this.st||{l:[0,0,0,0,0,0]""")
+open('jopay.js','w').write(s)
