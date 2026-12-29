@@ -1,118 +1,197 @@
 # The workflow for one hero
 
-This page decides the order. The user set the five main steps on 2026-12-29 [U]. The steps in `SKILL.md` and the sections of the guide say how to do each part.
+This page decides the order. The five main steps are the user's [U, 2026-12-29]. `SKILL.md` and the guide say how each part is done. Marks: [U] the user decided it, [E] read on a page, [G] our own judgment, not proved on a whole hero yet.
 
-**The idea:** first a complete, bald body that works alone. Then hair, then the face match. Then clothes and props as separate pieces on top. The body never depends on the clothes, and a piece of clothing can come off or change without touching the body.
+**The idea:** a complete bald body that works alone. Then hair, then the face match. Then clothes and props as separate pieces on top. A piece can change or come off without touching the body.
 
-| Step | Result | It is done when |
+| Step | Result | Picture for the user |
 |---|---|---|
-| 0 Prepare | Fault map, targets, a safe copy | Every fault has a cause |
-| 1 Body | Bald body: shape, net, rig, texture, collision | It bends in every move without a dent, a gap or a clip |
-| 2 Hair | Sculpted hair on a correct skull, with texture | No bald place, normal head from the side |
-| 3 Face | Silhouette match with the sheet | The overlay has no mismatch left that can be fixed |
-| 4 Clothes and props | Separate pieces, each with its own net, texture and collision | The user confirmed the list, and each piece passes alone and on the body |
-| 5 Test | All moves with everything on | No visible clip, same motion as the other heroes |
-| 6 Finish | Game files, git, lessons | The user says yes |
+| 0 Prepare | Fault map, targets, safe copy | The drawn side view beside the sheet, only if something is unclear |
+| 1 Body | Bald body: shape, net, rig, skin, collision | Front, side, back and one bent pose, in a plain gray shirt and shorts |
+| 2 Hair | Sculpted hair with texture | Front, side, back, three quarter |
+| 3 Face | Silhouette match | The overlay map, then the face from the front and the side |
+| 4 Clothes and props | Separate pieces with net, texture, collision | First the list with questions, later the dressed hero from all sides |
+| 5 Test | All moves, fully dressed | Run, jump, crouch, aim, reload, beside the finished heroes |
+| 6 Finish | Game files, git, lessons | The finished hero |
 
-Each step ends with one picture for the user. Go on after the user agrees. A step that is accepted is locked.
+One picture ends each step. Go on after the user agrees. If the user corrects something, only that part goes back into its loop. The bare body is a work view and is never sent: the heroes are children.
+
+## How a round runs
+
+**The loop for every part**
+1. **Recall** the user's corrections for this part, then our libraries. Search only for what is missing.
+2. **Target:** the sheet, the original surface, or real child measurements. Never a guess when one of these exists.
+3. **Trace** target and model on top of each other. Mark every mismatch.
+4. **Cause** before any fix. Name the thing that makes the fault: shape, weight, order, light or paint.
+5. **Fix** only that part, on a copy.
+6. **Score and repeat.** Quick rounds first: one pose, one picture, under a minute. The full check runs once, before the lock.
+7. **Look** from four angles, near and from the game camera, at stand, run and aim. Look as if somebody else made it.
+8. **Lock:** save the accepted file under its own name, write it on the progress card, push.
+
+**Rules that hold in every step**
+- **Three failed tries: change the method,** not the numbers. After two versions that the user rejects, go back to the accepted one first.
+- **Locked means locked.** After each change compare the locked parts with their accepted files. If one moved without a plan, stop and find out why.
+- **Fix the rule, not the spot.** A fault on one side is looked for on the other side, in every move and on every finished hero.
+- **The user's eye beats the score.** If the number is good and the picture looks wrong, the check is wrong. Repair the check, and prove with a planted fault that it can fail.
+- **No open list.** A known fault is fixed in the same step, or the user hears why not.
+- **Side work stays out.** A change of the workflow or the skill is writing. No tests or repairs on heroes for it unless the user asks.
 
 ## Step 0: Prepare
 
-- Read `user-direction.md`, the part of this hero in `heroes.md`, and the first-day list in `SKILL.md`.
-- Keep the original untouched. Work on copies. Connect the original to the shared motion to see it move.
-- Write a fault map: part, cause, how bad.
-- Set the targets: the sheet for the look, the original for the build and the height, real child measurements for the anatomy. No sheet has a side view, so draw one from `profile-study.md`.
-- Look for brand or TV art on the design and ask the user about it.
+1. Read `user-direction.md`, the part of this hero in `heroes.md`, and the first-day list in `SKILL.md`.
+2. Keep the original untouched. Connect a copy to the shared motion to see it move.
+3. Write the fault map: part, cause, how bad, and the step that will repair it.
+4. Set the targets. The sheet gives the look. The original gives build and height. Real child measurements give the anatomy. No sheet has a side view, so draw one from `profile-study.md`.
+5. Look at the whole sheet once: note every item, also those that touch the head or neck, because hair and collar must leave room for them.
+6. Look for brand or TV art. Ask the user about it, together with anything the sheet leaves open, in one message.
+7. Start the progress card.
+
+*Ready when:* every fault has a cause and a step, and every part has a target.
 
 ## Step 1: The body, bald and in gray
 
-Build a new body the way the first three got theirs: the shared net gives the rows, and **this hero's own surface and sheet give the shape**. The body of another hero is never pushed towards this one. Leave out hair, cloth, accessories and props.
+Built the way the first three got theirs: the shared net gives the rows, **this hero's own surface and sheet give the shape**. The body of another hero is never pushed towards this one. No hair, cloth, accessory or prop.
 
-1. **Big shapes.** Skull, neck, torso, pelvis, arms, hands, legs, feet. Child proportions. Compare front, side and back.
-2. **Anatomy.**
-   - Head: a normal skull, a child's side profile, no duck face, a soft jaw, ears in the right place.
-   - Neck slim and straight, small neck muscles, small shoulder muscles, no dip on top of the shoulder.
-   - Armpit 5 to 7 cm under the shoulder joint, no skin wing.
-   - Neck, arms and legs flow into the torso without a ring, a gap or a doll joint.
-   - Hands with right finger lengths, fist, grip and open hand. Feet with toes or a clean foot for the shoe.
-   - One closed body. The pelvis is a smooth doll shape with plain painted undershorts.
-3. **Retopology.** Quads, closed rings at eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles. Dense where it bends or shows on the outline, light where it is flat. No long thin triangles, no poles in a joint, no loose points, no hidden double faces. The shape does not change. Gates: `meshq.py`, `loops.py`.
-4. **Rig,** from big to small: pelvis, spine, clavicle, shoulder, upper arm, elbow, forearm, wrist, palm, then each finger joint. The same for hip, knee, ankle and toes, then neck, head, jaw and eyes. Bone names and order stay. Check each pivot in the middle of its joint, twist bones with weight, no point without weight, at most 4 bones for each point.
-5. **Bend it in gray.** Raise the arm, twist the forearm, squat, run, aim, close each finger. Volume stays, nothing dents or bulges. Paint starts only after this passes.
-6. **UV and texture.** Skin, eyes, lids, brows, lips, nails, soft painted shades. Skin tone measured beside the other heroes. No stray marks, no dark armpit lines.
-7. **Collision of the body.** Simple shapes on the bones: head, neck, chest, belly, pelvis, upper arms, forearms, hands, thighs, calves, feet, and small ones for the fingers. They do three jobs:
-   - The body does not go into itself: arm and ribs, thigh and belly, calf and thigh, fingers and palm. Joint limits do most of this, the shapes catch the rest.
-   - Clothes, hair and props are pushed out of them.
-   - The game gets the outer capsule and these shapes for walls, floors, stairs and props.
+1. **Big shapes:** skull, neck, torso, pelvis, arms, hands, legs, feet. Child proportions, from the front, the side and the back.
+2. **The frame of the head.** Skull, face outline, side profile, ears, hairline, and the places of eyes, nose and mouth. Hair needs these, so they are locked here. Step 3 only works on the small features inside this frame. No duck face, a soft round jaw.
+3. **Anatomy.** Slim straight neck, small neck and shoulder muscles, no dip on top of the shoulder. Armpit 5 to 7 cm under the shoulder joint, no skin wing. Neck, arms and legs flow into the torso without a ring, a gap or a doll joint. Right finger lengths. One closed body, the pelvis a smooth doll shape with plain painted undershorts.
+4. **Retopology.** Quads. Closed rings at eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles, at least three rows over every bend. Dense where it bends or shows on the outline, light where it is flat. No long thin faces, no star of edges in a joint, no loose points, no double faces. The shape stays the same.
+5. **Rig,** from big to small: pelvis, spine, clavicle, shoulder, upper arm, elbow, forearm, wrist, palm, each finger joint. Then hip, knee, ankle, toes, then neck, head and eyes. Bone names and order never change. Each pivot sits in the middle of its joint. Twist bones carry weight. At most 4 bones for each point, no point without weight.
+6. **Bend it in gray, before any paint.** Arm up, front and side. Forearm twist. Squat, run, aim. Fist, grip, open hand, each finger alone. Volume stays, nothing dents or bulges. Where good weights are not enough, add a small shape that corrects the joint in that pose.
+7. **UV, then skin.** One even base skin, eyes, lids, brows, lips, nails. Tone measured beside the other heroes. No stray marks, no dark armpit lines. The fine shading of the face waits for step 3.
+8. **Collision of the body.** Only spheres and capsules, also cones between two spheres. Unity cloth accepts nothing else [E]. Head, neck, chest, belly, pelvis, upper arms, forearms, hands, thighs, calves, feet. Small ones for the fingers are only for our own checks.
+   - Body against itself: joint limits first, shapes for the rest (arm and ribs, thigh and belly, fingers and palm).
+   - Clothes, hair and props are pushed out of these shapes.
+   - The game gets the outer capsule for walls, floors, stairs and props.
 
-The bare body is a work view only. The user sees it with a plain gray shirt and shorts on, head, neck, hands and lower legs visible.
+*Ready when:* the table of gates below passes and the body does every move alone.
 
 ## Step 2: The hair
 
-1. Check the skull first (`headtrace.py`). The top and the back of the head are anatomically right before any hair goes on, or the hair looks too high or too long.
-2. Trace the sheet, front and back. Plan where the hair starts and the 3 to 7 big masses.
-3. Sculpt one solid in gray (`hair-cloth-library.md`, part 1b). Hair grows from crown, parting and hairline, over and behind the ears, and ends naturally at the nape.
-4. Hair also grows where a band or goggles will sit later. Leave the room for them, never a bald place.
-5. Net, UV, texture, color. Color the skin under the hair.
-6. Long hair gets motion, body collision and self-collision. Short hair stays stiff.
+1. Check the skull once more (`headtrace.py`). A wrong top or back of the head makes good hair look too high or too long.
+2. Trace the sheet, front and back. Plan where it starts, the 3 to 7 big masses, and what moves.
+3. Sculpt one solid in gray (`hair-cloth-library.md`, part 1b). It grows from crown, parting and hairline, over and behind the ears, and ends naturally at the nape. No scales.
+4. Hair also grows under the later band or goggles. A stand-in of that item, right size and place, keeps the room for it.
+5. Net, UV, texture, color. Then the color of the skin under the hair.
+6. Long hair gets motion and collides with head, neck, shoulders and back. Short hair stays stiff.
+
+*Ready when:* no bald place from any side, a normal head from the side, tips on their place on the sheet, no hair in skin or shoulder in the run.
 
 ## Step 3: The face match
 
-1. Same camera and size as the sheet. Turn each part of both faces into a flat silhouette: face outline, ears, brows, eyes, iris, nose, lips.
-2. Lay them on top of each other and mark every mismatch, small ones too.
+1. Same camera and size as the sheet. Each part becomes a flat silhouette: outline, ears, brows, eyes, iris, nose, lips.
+2. Lay both on top of each other. Mark every mismatch, small ones too.
 3. Fix, score, repeat (`facematch.sh`, `score.py`) until a round no longer makes it better. Keep the best version, not the last one.
-4. After each round look at 30, 60 and 90 degrees. The match from the front must not bring back a duck face or a sharp jaw.
-5. Face expression of the sheet, blink, eyes that turn, the left eye that shuts and the crunch at the aim.
-6. If the match moves the hairline or the ears, fit the hair again.
+4. Look at 30, 60 and 90 degrees after each round. The front match must not bring back a duck face or a sharp jaw.
+5. If the frame of the head itself is wrong, go back to step 1, part 2, and fit the hair again. Do not bend the features to hide it.
+6. The face alive: expression of the sheet, blink, eyes that turn, left eye shut at the aim with the crunch beside it.
+7. Shades that follow the form, on one level with the other heroes. No smudges that make the face look pasted on. Look also in game light.
+
+*Ready when:* the overlay shows no mismatch that can be repaired, all angles look right, blink and aim work.
 
 ## Step 4: Clothes and props, as separate pieces
 
-1. **Scan the sheet.** Enlarge each item, front and back. Write for each one: what it is, the material, how it is made, what holds it, how thick it is, which layer it is, what moves, and how sure you are.
-2. **Ask before you build.** Send the user the list with your best guess for each item, in one message. Name what the sheet does not show. Build after the answer.
-3. **Make each piece with `kalyeah-prop-craft`:** references, shape in gray, net, UV, texture, check.
-4. **Modular.** Each piece is its own object with its own net, texture and name, on the shared skeleton. It fits the locked body, and it can come off without a hole in the body or in another piece. The hidden skin under it is a switch, never a cut in the body.
-5. **Enough rows to move like cloth.** Close rows at the armpit, elbow, waist, seat, knee, hems and openings. Few rows on flat parts. Loose cloth gets an even fine net, because it folds everywhere. More rows only where a move shows the need. Stiff things such as wood, glass and metal do not bend at all.
-6. **Collision** with the nine rules below. Tight clothes follow the skin, loose clothes collide with the body and with themselves.
-7. Dress from the inside to the outside: bottom, shirt, belt or cord, towel or bag, band, glasses or goggles, wrist items, shoes, pouch, slingshot. Check each layer before the next one goes on.
+1. **Scan the sheet.** Enlarge each item, front and back.
+2. **Ask before you build [U].** One message with this table, best guess first, the least sure ones on top. Wait for the answer.
+
+| Item | My best guess | Material and how it is made | What holds it | What I can not see | How sure |
+|---|---|---|---|---|---|
+
+3. **Make each piece with `kalyeah-prop-craft`:** references, plan, gray shape, net, UV, texture, look.
+4. **Modular.** Each piece is an own object with own net, texture and name, on the shared skeleton. It fits the locked body. It comes off without a hole in the body or in another piece.
+5. **Skin under clothes.** The body stays whole. Each piece brings a list of the skin areas that it always covers. The game may switch those off: less to draw, and nothing can poke through. Skin that a player can see through an opening is never on the list.
+6. **Rows for movement.** Close rows at armpit, elbow, waist, seat, knee, hems and openings. Few on flat parts. Loose cloth gets an even net, because it folds everywhere. More rows only where a move shows the need. Wood, glass and metal do not bend.
+7. **How it moves:** tight pieces follow the skin, half loose pieces get one or two extra bones or a fold shape, only really loose pieces are simulated. Take the cheapest one that looks right.
+8. **Dress from the inside to the outside:** bottom, shirt, belt or cord, towel or bag, band, glasses or goggles, wrist items, shoes, pouch, slingshot. Bend the hero after each layer, before the next one goes on.
+9. **Final shade** where clothes touch skin: soft, never dirty.
+
+*Ready when:* each piece passes alone, on the body, and beside its neighbors.
 
 ## Step 5: Test every move, fully dressed
 
-- Stand, jog, run, sudden stop, turns, back step, crouch, crouch walk, slide, jumps, aim, shot and reload. A shot in every move, and the skills of the hero when they exist.
-- Look for: clipping of body, hair, clothes and props, dents at the joints, cloth that shakes or flips, feet that slide, a slingshot too near to the face, hands that miss the pouch.
-- Speed, jump and timing are the same as on every hero.
-- One set of pictures, the same for all heroes, beside the finished ones, near and from the game camera.
-- A fault goes back to the step that made it. Repair the cause there, then test again from that step on.
-- Walls, floors, stairs and the camera are tested in the game. The hero brings the capsule, the shapes and a pose that pulls the slingshot in near a wall.
+- Stand, jog, run, sudden stop, turns, back step, crouch, crouch walk, slide, jumps, aim, shot, reload. A shot in every move. The skills of the hero when they exist.
+- Look for: clipping, dents at joints, cloth that shakes or flips, feet that slide, a slingshot too near to the face, a hand that misses the pouch.
+- Speed, jump and timing equal the other heroes.
+- The same set of pictures for every hero, near and from the game camera, beside the finished ones.
+- A fault goes back to the step that made it. Then test again from that step on.
+
+*Ready when:* no visible clip in any move, and each point of the first-day list is looked at.
 
 ## Step 6: Finish
 
-- Game files: simpler versions for far away, texture sizes for the phone, few materials. Only after the user accepts the look.
-- Push to git. Write each new correction into `user-direction.md` and the first-day list. Look for the same fault on the finished heroes.
+- Game files after the user accepts the look: simpler versions for far away, small textures for the phone, few materials, the collision shapes, the capsule, and a pose that pulls the slingshot in near a wall.
+- Walls, floors, stairs and the camera are tested in the game, not here.
+- Push. Write each new correction into `user-direction.md`, the first-day list, and the table of faults below. A solved part that others can use goes into the kit. Look for the same fault on the finished heroes.
 - A video only when the user asks.
 
-## The loop for every part
+## Gates
 
-1. **Recall:** the user's corrections for this part, then our libraries. Search only for what is missing.
-2. **Target:** the sheet, the original surface, or real child measurements.
-3. **Trace:** target and model on top of each other. Mark every mismatch.
-4. **Cause:** find what makes the fault before anything moves.
-5. **Fix** only that part, on a copy.
-6. **Score and repeat.** After three failed tries change the method, not the numbers.
-7. **Look:** four angles, near and far, at stand, run and aim. A picture that looks wrong beats a good number.
-8. **Lock:** keep the accepted file under its own name and write it on the progress card.
+Each gate needs the number and the eye. "By eye" means that no tool exists yet.
+
+| Step | Number | Tool |
+|---|---|---|
+| 1 Shape | Under 0.45 cm mean from the own surface, or a stated reason | `like.py`, `sil.py` |
+| 1 Side view | Angles of a real child | `sidenum.py` |
+| 1 Armpit | 5 to 7 cm under the joint in every move | `pitsec.py`, `pitcorner.py` |
+| 1 Joined parts | No ring where neck, arms, legs start | `seam.py`, `seam.js` |
+| 1 Closed body | No hole inside the clothes | `open.js` |
+| 1 Net | Quads, closed rings | `meshq.py`, `loops.py` |
+| 1 Rig | Shoulder, elbow and wrist inside human limits, twist bones used | `shoulder_check.js`, `twist.py`, fingers by eye |
+| 1 Skin | No stray marks, right tone order | `skinview.py`, `skintone.py` |
+| 1 Collision | Body does not enter itself | by eye |
+| 2 Hair | Normal head under it, no hair in skin | `headtrace.py`, `wcheck.py` |
+| 3 Face | Best score of all rounds | `facematch.sh`, `score.py`, `blink.py`, `crunch.py check` |
+| 4 Clothes | Clean hems, no skin through cloth | `hemjag.py`, `cloth_check.js`, `poke_shirt.js`, `skin_out.js` |
+| 5 Loose parts | No cut, no flip | `towel_check.js`, `rib.js` |
+| 5 Slingshot | 2 cm or more from the face | `slingshot_gap.js` |
+| 5 Same motion | Equal speed and pose, feet stay | `real_speed.js`, `same_moves.js`, `feet.js` |
+
+Some of these scripts were written for one hero. Set the names of the parts for the new one first, and make sure that the check can fail.
+
+## If this changes, look at that again
+
+| Changed | Look again at |
+|---|---|
+| Skull, ears, hairline | hair, band, goggles, face match |
+| Depth of the face | glasses, hair in front, side view, distance to the slingshot |
+| Neck or shoulder | collar, straps, necklace, long hair, armpit, aim |
+| Armpit or arm | sleeve or armhole, shirt weights, aim |
+| Hip or leg | waistband, shorts or skirt, slide, crouch |
+| Weights or pivots | every piece above that joint, in all moves |
+| Net of a part | its UV, its texture, its blink or aim shapes |
+| Skin texture | crunch at the aim (always baked last), skin tone beside the others |
+| Motion of one hero | all heroes, and tell the user before it goes in |
+| Any cloth step | hems, tied down last |
+
+## Which step makes which fault
+
+| The user sees | Look for the cause in |
+|---|---|
+| Duck face, ape look, sharp jaw | 1, frame of the head: depth of the face, neck posture |
+| Face looks hit or squeezed | 3, features moved without the frame |
+| Face looks pasted on, dirty or flat | 3, paint and shades |
+| Head too long or too high | 1 skull, then 2 bulk of the hair |
+| Hair like scales or a hat | 2, too many equal pieces, no crown |
+| Wine glass neck, bulky child | 1, muscles |
+| Skin wing, pressed shoulder | 1, armpit place and weights |
+| Doll joints | 1, net and paint across the joint |
+| Skin through a shirt | 4, different weights, no gap, skin not set back |
+| Cloth folds into itself | 4, no self-collision, not the weight of the cloth |
+| Frayed hem | 4, a later step moved it |
+| One hero is faster | 5, size numbers of the motion |
 
 ## Anti-clipping, a rule of the build
 
 Clipping means that one part goes through another. Do these while a part is built, not after the user sees it.
 
 **Tight clothes (shirt, sando, pants, skirt at the waist)**
-1. **Same bones.** The cloth takes the weights of the skin right below it. Different weights are the first cause of clipping at shoulder, armpit, hip and knee.
+1. **Same bones.** The cloth takes the weights of the skin right below it. Different weights are the first cause at shoulder, armpit, hip and knee.
 2. **A gap.** The cloth keeps a small distance to the skin, and more where a joint folds.
-3. **Hidden skin sits deeper.** The body stays complete. Just under a cloth edge the skin goes in by 0.4 to 0.65 cm (`collarskin.py`, `strapskin.py`). Never lift the cloth instead. This small shift is saved with the piece of clothing, not in the locked body, and it goes away when the piece comes off.
+3. **Hidden skin sits deeper.** Just under a cloth edge the skin goes in by 0.4 to 0.65 cm (`collarskin.py`, `strapskin.py`). Never lift the cloth instead. This shift is saved with the piece of clothing, not in the locked body.
 
 **Loose parts (towel, ribbon, long hair, bag, hanging cord)**
 4. **Body collision.** The part is pushed out of the shapes from step 1 in every frame.
-5. **Self-collision.** Two places of one cloth never come nearer than the thickness of the cloth. This rule ended the fold in Jumong's towel. Tuning weight and stiffness only moved it.
+5. **Self-collision.** Two places of one cloth never come nearer than its thickness. This rule ended the fold in Jumong's towel. It costs much time in a phone game [E], so give it only to parts that really fold onto themselves, and keep its distance smaller than the gap between two points of the net, or the cloth shakes [E].
 6. **A limit** for how far the part lifts, so a jump or a dash cannot throw it over.
 
 **Cloth on cloth**
@@ -122,33 +201,32 @@ Clipping means that one part goes through another. Do these while a part is buil
 **Props**
 9. The slingshot stays 2 cm or more from the face, also in the reload. Only the hands touch it. The pouch rests on the clothes.
 
-**When a clip is found:** name the two parts, the move and the moment. Find which of the nine rules is broken and repair the rule, not the spot. Then look at the same place in every move and on the other heroes. A visible clip means the hero does not pass.
+**When a clip is found:** name the two parts, the move and the moment. Find which of the nine rules is broken and repair the rule. Then look at the same place in every move and on the other heroes. A visible clip means the hero does not pass.
 
-**Where to look:** collar, armpit, sleeve or armhole, waist, seat, leg opening, back of the knee, ears, shoulder under hair or ribbon. At stand, run, stop, turn, crouch, slide, jump, aim and reload. The stand alone hides most of it. The checks that exist are separate ones: `cloth_check.js`, `poke_shirt.js`, `skin_out.js`, `towel_check.js`, `slingshot_gap.js`, `rib.js` in the work folder of Inggo. Run all that fit the hero.
+**Where to look:** collar, armpit, sleeve or armhole, waist, seat, leg opening, back of the knee, ears, shoulder under hair or ribbon. The stand alone hides most of it.
 
-## Three fixed rules
+## Files and progress
 
-1. **One build order.** The hero is built from the original in the same order each time, so no fix gets lost.
-2. **Locked means locked.** After each change compare the locked parts with their accepted files. If one moved, stop and find out why.
-3. **The user's eye beats the score.**
+- Work folder of a hero: `0_original`, `1_body`, `2_hair`, `3_face`, `4_pieces/NAME`, `5_test`. The accepted file of each part has the word `locked` in its name and is never written over: a better one gets a new number.
+- One build script runs the parts in the order of this page from the original to the finished hero. A repair by hand that is not in the script gets lost.
+- Push after every lock. The container disappears, and other conversations work on the same branch: fetch and merge before the push.
+- Copy the card into the work folder as `PROGRESS.md` and keep it true. A new conversation reads this page and the card, then goes on at the first part that is not locked.
 
-**Stay on the request.** A change of the workflow or the skill is writing. Do not start tests or repairs on the heroes for it unless the user asks.
+| Part | State (open, in loop, locked) | Tries | Number | Accepted file | Seen by the user |
+|---|---|---|---|---|---|
+| 0 Fault map and targets | | | | | |
+| 1 Shape and frame of the head | | | | | |
+| 1 Net | | | | | |
+| 1 Rig, big parts to fingers | | | | | |
+| 1 Skin | | | | | |
+| 1 Collision shapes | | | | | |
+| 2 Hair | | | | | |
+| 3 Face match, blink, aim | | | | | |
+| 4 List of items, confirmed | | | | | |
+| 4 One row for each piece | | | | | |
+| 5 All moves, fully dressed | | | | | |
+| 6 Game files, git, lessons | | | | | |
 
-## Progress card
+## Sources of 2026-12-29
 
-Copy this into the work folder of the hero as `PROGRESS.md` and keep it true. Any conversation can go on from it.
-
-| Part | State (open, in loop, locked) | Score | Accepted file | Seen by the user |
-|---|---|---|---|---|
-| 0 Fault map and targets | | | | |
-| 1 Body: shape and side profile | | | | |
-| 1 Body: net | | | | |
-| 1 Body: rig, big parts to fingers | | | | |
-| 1 Body: texture | | | | |
-| 1 Body: collision shapes | | | | |
-| 2 Hair | | | | |
-| 3 Face match | | | | |
-| 4 List of items, confirmed by the user | | | | |
-| 4 One row for each piece | | | | |
-| 5 All moves, fully dressed | | | | |
-| 6 Game files, git, lessons | | | | |
+Unity manual, page Cloth (shapes, one-way contact, cost and distance of self-collision): https://docs.unity3d.com/Manual/class-Cloth.html. Epic forum, hiding covered skin by parts or by a mask: https://forums.unrealengine.com/t/do-video-games-hide-the-player-model-underneath-the-clothing/33335. The rest comes from our own rounds, see the change log of the guide.
