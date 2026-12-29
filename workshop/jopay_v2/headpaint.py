@@ -13,16 +13,21 @@ def skin(P,N):
     warm=np.exp(-(((np.abs(x)-9)/4)**2+((z-148)/4)**2))*(y<0);c*=1+warm[...,None]*np.array([.02,-.05,-.03])
     ear=sm((np.abs(x)-13.8)/1.5)*(z>149)*(z<163);c=c*(1-.55*ear[...,None])+.55*ear[...,None]*np.array([176,112,72.])
     return c
+from scipy.spatial import cKDTree
 def face(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];b=skin(P,N);f=samp(FP,x,z)
     ho=np.interp(z,OZ,OX);w=sm((ho-.9-np.abs(x))/2.6)*sm((z-141.3)/1.6)*sm((-N[...,1]-.12)/.35)*sm((166.2-z)/2.2)*(y<-3)
     # the middle of the forehead is hidden by hair on the sheet: plain skin
     hid=np.maximum(sm((z-161.2)/2.)*sm((4.0-np.abs(x))/2.4),sm((z-163.9)/1.5));w=w*(1-hid)
-    return b*(1-w[...,None])+f*w[...,None]
+    c=b*(1-w[...,None])+f*w[...,None]
+    # the lash line of the sheet: thin at the nose, thick to the outside, ends in a small point
+    L=np.array([(602,569),(609,556),(618,545),(630,534),(645,526),(660,522.5),(675,522.5),(688,526),(700,532),(712,535),(723,531)],float);L=np.c_[(L[:,0]-547)/15.1,156.3-(L[:,1]-570)/15.1];q=np.linspace(0,1,120);s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))];s_/=s_[-1];Q=np.c_[np.interp(q,s_,L[:,0]),np.interp(q,s_,L[:,1])+.10]
+    d,i=cKDTree(Q).query(np.stack([np.abs(x),z],-1));wd=np.interp(q[i],[0,.1,.4,.75,.9,1],[.03,.10,.20,.30,.24,.02]);k=sm((wd-d)/.10+.5)*(y<-6)*.88
+    return c*(1-k[...,None])+np.array([44,24,16.])*k[...,None]
 E_=dict(R=1.92)
 def eye(P,C,R,s):      # white, iris, pupil and one light of the sheet, seen straight from the front
     d=nz(P-C);dx=d[...,0]*s*R;dz=d[...,2]*R;r=np.hypot(dx,dz);r=np.where(d[...,1]>0,9,r);aa=lambda e,w=.045:sm((e-r)/w+.5)
-    c=np.ones(P.shape)*np.array([226,206,196.]);c*=(1-.10*sm((r-2.2)/1.4))[...,None];c*=(1-.30*sm((dz-.35)/1.5))[...,None]
+    c=np.ones(P.shape)*np.array([212,190,180.]);c*=(1-.10*sm((r-2.2)/1.4))[...,None];c*=(1-.45*sm((dz-.25)/1.4))[...,None]
     t=np.clip(r/E_['R'],0,1);iris=np.array([74,42,16.])+(np.array([146,86,26.])-np.array([74,42,16.]))*sm((-dz+.35)/1.6)[...,None]*sm((1.02-t)/.3)[...,None];iris*=(1-.45*sm((dz+.1)/1.3))[...,None]
     ang=np.arctan2(dz,dx);iris*=(1+.05*np.sin(ang*17+3*np.sin(ang*5))*sm((t-.45)/.2)*sm((1-t)/.2))[...,None];iris*=(1-.45*sm((t-.86)/.12))[...,None]
     c=c*(1-aa(E_['R'],.07)[...,None])+iris*aa(E_['R'],.07)[...,None];p=aa(.93,.09)[...,None];c=c*(1-p)+np.array([38,23,14.])*p
