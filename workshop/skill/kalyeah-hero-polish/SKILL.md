@@ -16,6 +16,7 @@ Polish means the same child, made well. It is not a redesign.
 | When | File |
 |---|---|
 | Always, before any work | `references/user-direction.md`: what the user decided and what they hate |
+| Always, before any work | `references/workflow.md`: the order of the work, the loop for each part, anti-clipping, the progress card |
 | Always | `references/heroes.md`: the section of this hero |
 | Before hair or clothes | `references/hair-cloth-library.md`: how VALORANT builds hair, how hair grows, folds, sewing, colors, what failed |
 | Before head, body, clothes, hair, props | `references/match-original.md`: how to stay 1 to 1 with the original and the sheet |
@@ -38,7 +39,7 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 2. The body is complete and closed inside the clothes, before any cloth.
 3. The top of the shoulder is not pressed down, and no skin bulges below the armpit.
 4. Sewn parts that a player sees (pockets, cuffs, straps) are modeled with thickness and a real opening.
-5. Loose parts (ribbon, strap, bag) never cut into face, ear, clothes, shoulder, arm or slingshot. Count real cuts, not only distances.
+5. Nothing clips, in any move. Anti-clipping is built in from the start with the nine rules in `references/workflow.md`: same bones, a gap, hidden skin deeper, body collision, self-collision, hems last. Loose parts (ribbon, strap, bag) never cut into face, ear, clothes, shoulder, arm or slingshot. Count real cuts, not only distances.
 6. Glass is a solid clear body without any tint (`scripts/mesh/glass.js`).
 7. The slingshot stays 2 cm or more from the face in guard, in every move and in the reload (`slingshot_gap.js`). `K.sl.num.il` moves the guard arm, `K.sl.num.fl` opens the elbow in a reload on the move.
 8. The movement is the same as Narda's (step 10), checked before the first film.
@@ -56,6 +57,8 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 20. A change that touches how a hero moves, or that gives one hero something the others do not have, is told to the user before it goes in, with the reason.
 
 ## The order of work
+
+**`references/workflow.md` decides the order:** scan, inherit the solved fixes, rough whole hero in gray, fine work in three groups, try to break it, teach. Each part runs through its loop and gets locked. The user approves three times: side view, gray hero, finished hero. The numbered steps below say how each part is done. Where their order differs, the workflow wins.
 
 Each step ends with a look at pictures and a check with numbers. Go on only when both agree.
 

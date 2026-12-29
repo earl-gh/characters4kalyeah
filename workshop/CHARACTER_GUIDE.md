@@ -1428,6 +1428,8 @@ Each gate has a machine part and an eye part. Both must pass. Numbers with [G] a
 
 ## 18. Order of work
 
+The current order is in the hero skill, `references/workflow.md`. Where this section differs, the workflow wins.
+
 ### For one hero
 
 1. Measure, look, write the ten scores and the model sheet.
@@ -1736,6 +1738,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 45 | 2026-12-29 | Jumong and Inggo: stray paint marks taken off ears, jaw, neck and strap skin |
 | 46 | 2026-12-29 | Both skills: every correction of the first three heroes in the first-day list, retopology as an own step, the old rule for short hair replaced |
 | 47 | 2026-12-29 | The head from the side: study in `references/profile-study.md`, face depth and neck posture, trial on copies |
+| 48 | 2026-12-29 | The hero skill gets one workflow page, `references/workflow.md`: six steps, a loop for each part, nine rules against clipping, a progress card. It decides the order of work |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 
