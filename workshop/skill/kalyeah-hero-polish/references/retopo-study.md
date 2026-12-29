@@ -1,6 +1,6 @@
 # Narda: retopology study and plan
 
-2026-12-23. Her model is not changed. The user approved a pilot on the right arm, see section 8. The rest of the plan waits for approval.
+2026-12-23, the study before the work. Numbers in it describe the old Narda. The finished heroes and the rules of today are in the guide, section 8 and 18.2. Read this file for the reasons and the sources.
 **Priority, set by the user: animation-ready and game-ready come first. A clean quad mesh is the way to get there, not the goal by itself.** Section 5 starts with the tests she must pass.
 Sizes are at game scale, 1.30 m tall. The scripts are `work/topo*.py`. They only read her model.
 

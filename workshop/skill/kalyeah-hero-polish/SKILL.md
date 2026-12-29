@@ -20,6 +20,7 @@ Polish means the same child, made well. It is not a redesign.
 | Before hair or clothes | `references/hair-cloth-library.md`: how VALORANT builds hair, how hair grows, folds, sewing, colors, what failed |
 | Before head, body, clothes, hair, props | `references/match-original.md`: how to stay 1 to 1 with the original and the sheet |
 | Before mesh, weights, UV, texture | `references/guide.md`: use its contents list, read the sections you need |
+| Before retopology of any part | guide section 8 (rings at joints 8.3, cloth 8.5, hair 8.6, face 8.7, closed rings 8.12) and `references/retopo-study.md`: how shipped games lay their rows, and why |
 | Before any hand or grip | `references/hand-study.md` |
 | Before touching bends or joints | `references/body-study.md`, and guide sections 9 and 10 |
 | Before new moves or skill animation | `references/motion-study.md` |
@@ -29,9 +30,9 @@ Polish means the same child, made well. It is not a redesign.
 
 Skill names, damage, ranges and times come only from the Kalyeah design doc (link in `user-direction.md`). Read it, never edit it. If it does not open, tell the user and do not fill the gap from memory.
 
-One hero, one conversation: the user wants each next hero in a separate conversation, one at a time. State on 2026-12-26: Narda (1), Jumong (2) and Inggo (3) are polished and in review, Jopay (4) is next.
+One hero, one conversation: the user wants each next hero in a separate conversation, one at a time. State on 2026-12-29: Narda (1), Jumong (2) and Inggo (3) are polished, Jopay (4) and Oriang (5) have their own conversations.
 
-**Do these from the first day. Each one cost a round of correction on Inggo:**
+**Do these from the first day. Each one cost a round of correction on the first three heroes:**
 1. The face is traced: sheet and model on top of each other (`trace.py`), never judged side by side. One clean jaw line from the front and from the side.
 2. The body is complete and closed inside the clothes, before any cloth.
 3. The top of the shoulder is not pressed down, and no skin bulges below the armpit.
@@ -41,7 +42,17 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 7. The slingshot stays 2 cm or more from the face in guard, in every move and in the reload (`slingshot_gap.js`). `K.sl.num.il` moves the guard arm, `K.sl.num.fl` opens the elbow in a reload on the move.
 8. The movement is the same as Narda's (step 10), checked before the first film.
 9. The film shows all finished heroes side by side with the column of close cameras. One output, nothing else.
-10. A change that touches how a hero moves, or that gives one hero something the others do not have, is told to the user before it goes in, with the reason.
+10. The face passes silhouette matching (`facematch.sh`, guide 18.2) from the front, then the side view: no duck face, no flat or skewed face.
+11. Retopology comes after the shape and before UV and paint. Build in quads, with closed rings around eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles, and cut to triangles once at the end. Take the rows of the artist back first, never thin a mesh with rows by an automatic tool. The gate is `scripts/mesh/meshq.py` for quads and `scripts/measure/loops.py` for closed rings. The sculpted hair is the one exception: it does not bend at joints, so `reduce` makes an even net of triangles that keeps every tip.
+12. The head has the shape of a normal person under the hair (`headtrace.py`). Judge the bulk of the hair from the side.
+13. The hair is one sculpted solid that grows from crown, parting or hairline, with no scales and no bald place (`references/hair-cloth-library.md`, part 1b).
+14. The neck is a slim straight column with small child muscles, never a ramp and never a wine glass (`trap.py`, `outl.py`; `kidtraps.py`, then `neckcol.py`).
+15. The shoulder muscle is small, compared with the sheet every 2 cm of height, at rest and with the arm raised (`sil.py`, `deltoid.py`).
+16. The armpit sits 5 to 7 cm under the shoulder joint in every move, so no skin wing grows between arm and ribs (`pitsec.py`, `pitcorner.py`; `pitup.py`, `pitweight.py`, `pitgirdle.py`).
+17. Neck, arms and legs join the torso without a gap, a step in the paint or a ring (`seam.py`, `seam.js`).
+18. Clothes get the care of a prop: references, shape, clean net, an own texture sheet (`wearsheet.py`), clean turned hems (`drape.js`, check `hemjag.py`), folds only with a cause. Worn and carried items use the skill `kalyeah-prop-craft`.
+19. The skin has no stray marks at ears, jaw, neck and straps (`skinview.py`, `skinmarks.py`, `marks.sh`, `ears.sh`).
+20. A change that touches how a hero moves, or that gives one hero something the others do not have, is told to the user before it goes in, with the reason.
 
 ## The order of work
 
@@ -58,7 +69,7 @@ Each step ends with a look at pictures and a check with numbers. Go on only when
 5. **Weights and bends** on a plain gray mesh. Check the top of the shoulder and the skin below the armpit with the arm hanging, at 90 degrees and at full pull: no pressed step beside the strap, no lump under the arm. The fix is the step `web` in `inggo.js`. No UV before the bends pass. All 16 twist bones need weight, they are empty on every old hero.
 6. **Head, against the sheet:** same camera, same scale, sheet, original and new side by side (`ov.py`). Eye corners, lids, brows, nose, mouth and chin within 2 mm, then the sheet's own colors laid on through that camera (`refface.py`). Then rings round eyes and mouth, a blink that closes, eyes that turn, a left eye that shuts and brows that fold while aiming.
 7. **Hands:** fist, grip and open hand on this child's own skin. This is where the user looks first.
-8. **Clothes and hair** with one general rule each, never fixed case by case. Short hair is kept: clean the original hair to quads, no rebuild, no motion. Only long hair gets Narda's kind of motion. Reuse the live cloth and the hair from `scripts/motion/narda.js`.
+8. **Clothes and hair** with one general rule each, never fixed case by case. All hair, short or long, is rebuilt as one sculpted solid on the outline of the sheet (part "Hair and cloth" below). Short hair has no motion. Only long hair gets Narda's kind of motion. Reuse the live cloth and the hair from `scripts/motion/narda.js`.
 9. **UV and texture** in the order of guide 13.9.
 10. **Motion and shooting:** the shared moves stay the same. Give the hero a personality in the idle, in head and spine, and in the hand shape. Set the shooting numbers for this body, then check every move with a shot in it.
    **Same movement for every hero [the user decided this].** Every hero is 1.30 m tall in the game, but the motion code draws each one larger, and each one by a different amount. So a hero gets `K.speed=1.075`, `K.tempo=1.07` like Narda, and `K.size` = S / 149.6817, how much larger than Narda the code draws the hero. `core.js` scales every distance, speed and push with `K.size`: run, jump, gravity, slide and dash. All heroes then cover the same ground, jump the same height and step in the same rhythm. `make_hero.py` and `asm.py` set the three numbers. This is a correction of size, never a bonus for one hero. Never correct speed through the tempo of one hero: the heroes then drift out of step. Prove it with `node scripts/measure/real_speed.js core.js HERO.json ...`, `same_moves.js` (hips, spine and head 0 degrees apart) and `feet.js` (planted feet slip under 0.5 cm), all in `scripts/measure`. After a change of `core.js`, `samecore.js old new` must print 0 for Narda. Run the cloth and hand checks after it.
@@ -106,7 +117,7 @@ Hair that the user accepted is not rebuilt unless the user asks.
 ## How to work with this user
 
 - They read on a phone, in English, sometimes writing Tagalog. Answer in short, plain English. Lead with the result.
-- They want a video, not a page to play with. No slow motion, no montage at the end, a label on every part.
+- They want a video, not a page to play with. No slow motion, no montage at the end, a label on every part. Since 2026-12-28 make a video only when they ask; until then send still pictures.
 - **Fix a weak thing you know about. Do not list it for later.** A list of known faults at the end annoys them, and they are right: they then have to ask twice. Say honestly what is not checked.
 - The newest message wins over older ones. Before every step, compare it with `user-direction.md`.
 - When they criticise one part, look for the same fault in every other part and every other move, and fix the rule behind it.
@@ -138,7 +149,7 @@ Hair that the user accepted is not rebuilt unless the user asks.
 - Props (slingshot, pouch, berry, goggles): the skill `kalyeah-prop-craft`.
 - `scripts/look`: the look of face, skin and light for a finished hero, and the goggles. `go.sh` runs all from the clean source: `profile.py` (depth of the face), `skin.py` (one even skin), `tone.js` (three soft tones of light), `shoulder.py`, `goggles.py` with `goggles.js` (carved wood and tied rubber, the example for every small prop on a hero). Run it after the face lines, then `crunch.py` check, then look at 0, 30, 60 and 90 degrees and in the close cameras of the film. A picture that is fine only in the measuring camera is not fine.
 - `scripts/film`: the page with all heroes in one world and the film of it. It only reads the pages of the heroes.
-- `inggo/work` in the characters folder: the third worked example: one net for the upper body, hair lock by lock with a scalp, goggles, sando, folded denim pants, slippers. `scripts/mesh/meshq.py` is the mesh gate for every hero: run it before the paint. Read guide section 18.2 first.
+- `inggo/work` in the characters folder: the third worked example: one net for the upper body, goggles, sando, folded denim pants, slippers. `scripts/mesh/meshq.py` is the mesh gate for every hero: run it before the paint. Read guide section 18.2 first.
 - `scripts/motion`: the motion code `core.js`, Narda's live parts `narda.js`, film and all checks.
 - `scripts/motion/drape.js`: real cloth for hems and openings. Call `.fine('jum')` or `.fine('nar')` on the hero before the first step and give a new hero its own entry in `SET`. The newest version, with stiff denim and a rolled cuff, is `inggo/work/drape.js`: start a new hero from that one. `berry.js` is the ammo of every hero.
 - `scripts/measure/shoulder_check.js` (summary) with `shoulder_measure.js` (frame by frame): both arms against human limits. `reload_start.js`: does the reload begin at the real hand, out of eleven moves. Run all three on every new hero, his arms are longer or shorter. `towel_check.js`: free cloth against the shirt, stretch and jerk.
@@ -147,6 +158,8 @@ Hair that the user accepted is not rebuilt unless the user asks.
 - `scripts/match/faceall.sh` with `lines.py`, `facefit.py`, `facepaint.py` and `look.sh`: a new face for a hero that is already finished, only from his page data. `lines.py` holds the traced numbers of Narda and Jumong. For a new hero: crop the sheet, trace the lines with `grid.py`, add an entry in `lines.py`, run, look at 0, 45 and 90 degrees, then half shut and shut (`LID=.5`, `LID=1`), then the full pull (`AIM=20`).
 - `scripts/match/facejum.sh` with `roots.py` and `see.sh`: the same for a hero whose body and clothes changed since. Only head, blink, eyes and paint go into the page data of today. Keep the accepted face in an own folder first. `see.sh` puts sheet, model, both on top of each other and two side views in one picture.
 - `scripts/match/facematch.sh N 0.8` with `score.py`, `rest.js`, `headbone.py` and `two.sh`: silhouette matching. One round fits, paints, builds, renders and scores 20 parts of the face against the sheet, then writes the correction for the next round. Repeat until the overlay is green, then do the side, blink and aim views. Guide 18.2 has the causes that are not in the lines. Do this for every hero before the user sees the face.
+- `scripts/look`, body of a child: `kidtraps.py`, `neckcol.py`, `shoulderback.py`, `deltoid.py`, `pitup.py`, `pitweight.py` and `pitgirdle.py` correct. `trap.py`, `outl.py`, `sil.py`, `pitsec.py`, `pitcorner.py`, `drift.py` and `why.js` measure. The numbers in them belong to Jumong and Inggo: measure the new hero first. Guide 18.2 gives the order.
+- `scripts/look`, clothes: `wearlib.py` and `wearsheet.py` give the clothes their own sheet with moving folds. `collarskin.py` and `strapskin.py` move hidden skin back under an edge. `toweltuck.py`, `tuckmin.js` and `towcorner.js` are the worked example of a tucked towel.
 - `scripts/match/trace.py` with `hcam.js` and `hcmp.sh`: the sheet traced in dots, the face moved and painted onto the lines, and the picture of both on top of each other. Do this for every hero before the user sees the face.
 - `scripts/measure/rib.js`: how far a ribbon goes into the head, and how much it swings. `ribx.js` and `ribs.js`: real cuts of a ribbon through clothes, body, slingshot and hand. `ribj.js`: stretch and jumps of the ribbon. `scripts/match/jaw.py` and `gray.sh`: jaw line in cuts and without paint. `facesl.js`: slingshot against the face.
 - `scripts/mesh/hips.py` and `scripts/mesh/pocket.py`: the closed body inside the clothes, and pockets as their own cloth.
