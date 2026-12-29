@@ -6,7 +6,7 @@ const rod=(u,a)=>{const c=Math.cos(a),s=Math.sin(a),k=1-c,[x,y,z]=u;return[c+x*x
 // ribbons: steps, passes, weight, wind of his own speed, share of the bounce, its limit, whirls, brake, bend, distance to the body and to the head
 const RT={n:3,it:5,g:980,wd:.78,in:.34,ic:2600,wh:.30,wb:.42,tw:16,dm:4.6,bd:.05,gap:.95,rb:1.3,lw:1.8,lr:7,ls:.55,lb:1.1,hg:.45};
 const JT={chin:4,bpk:.45,hf:25,hg:.9,hx:11,cg:.7,ug:.35,sf:1.3,wz:8,w0:5,w1:7,wa:52,wb:45,wi:14,cdp:5,cc:-.2,f00:.05,fv:520,fz:420,fw:.56,ff:.95,fa:.00022,fo:9.5,fq:.36,fu:.40,fr0:6,tgap:.75,sgap:.95,tac:.55,tgr:900,tdm:.93,tst:.985,tmx:1.8,sac:.30,sgr:300,sdm:.88,smx:1.6,hw:15,hz:.5,hac:.0032,hgr:3.0,hmx:4.5,bw:10,bz:.32,bac:.010,bgr:4.5,bmx:7,it:7,hr:0,hd:0,hs:14,hm:14,rf:11.9,rb:9.6,rw:11.8,pz:78.5,bn:2.6,fm:2.1,f0:96,f1:.65,pk:6,rgap:1.3,d0:3,d1:5,lr:2,lf:9,rl:15.5,prs:.9,ps:3,pl:8.5,rr:10.5,rs:3,up:120,dw:16,ss:4,sk:.8,hb:0};
-const DELT={a:2.55,e0:52,e1:46,t0:5.5,t1:7.5,t2:.5,t3:17,s0:1.5,s1:5.5};
+const DELT={a:2,e0:52,e1:46,t0:5.5,t1:7.5,t2:.5,t3:17,s0:1.5,s1:5.5};
 class Inggo extends PH{
   constructor(N){super(N);this.V=dec(N.v,Float32Array);this.hair={reset:()=>{this.ho=this.bo=null}};
     const O=[...Array(8).keys()].map(i=>[Math.sin(i*Math.PI/4),-Math.cos(i*Math.PI/4),0]),z4=()=>O.map(()=>[0,0,0,0]);
