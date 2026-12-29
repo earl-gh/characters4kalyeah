@@ -20,7 +20,7 @@ r("this.bones(B,dt,gz);this.chin(dt);","this.bones(B,dt,gz);this.sway(dt);")
 r("r<1004","r<D_NT",2);r("row[a]<1004&&row[b]<1004","row[a]<D_NT&&row[b]<D_NT");r("if(!T.lp){","if(!T.lp){const D_NT=this.D.nt;")
 cut("    // the towel rides on the shirt","    C.G=A=>new")
 cut("    for(const[i,k,w]of C.rope)","    // soft floor")
-r("this.swing(dt)}\n","this.seat();this.band(dt);this.lock(dt)}\n")
+r("this.swing(dt)}\n","this.collar();this.seat();this.band(dt);this.lock(dt)}\n")
 cut("  // the ribbons: two chains","  // how far head, ear and neck reach","")
 cut("  // how far head, ear and neck reach","  // what a ribbon can touch","")
 r("// what a ribbon can touch below the head","// what the hair can touch below the head")
@@ -78,10 +78,21 @@ s=s[:i]+r"""  // the creature bag hangs from its strap at the left hip. It swing
     let u=E;for(let it=0;it<3;it++)u=u.map((x,i)=>{const nb=K.nb[i],m=mul(x,.5);for(const j of nb)for(let c=0;c<3;c++)m[c]+=u[j][c]*.5/nb.length;return len(m)>len(x)?m:x});
     // the spread way may still end inside: the last bit of the way out counts in full
     u=u.map((x,i)=>{const p=add(J[i],x);if(!len(x)||!all.length)return x;this.NT=all.filter((_,k)=>{const c=ce[k];return Math.abs(c[0]-p[0])<5&&Math.abs(c[1]-p[1])<5&&Math.abs(c[2]-p[2])<5});const z=this.NT.length?this.push(p,HT.gap*.8):0;return z?add(x,z):x});this.NT=all;
+    // a lock stays one smooth piece: what one place does more than its neighbours is evened out
+    for(let it=0;it<5;it++)u=u.map((x,i)=>{const nb=K.nb[i];if(!nb.length)return x;const m=[0,0,0];let r=0;for(const j of nb){for(let c=0;c<3;c++)m[c]+=u[j][c]/nb.length}r=len(sub(x,m));const k=sm(cl((r-.7)/1.6,0,1))*.8;return add(mul(x,1-k),mul(m,k))});
     const b_=S.pu;S.pu=u=b_&&b_.length==nC?u.map((x,j)=>add(b_[j],mul(sub(x,b_[j]),1-Math.exp(-dt*(len(x)>len(b_[j])?45:14))))):u;
     const{i4,w4,at:A,f:F}=L,o0=K.o;for(let k=0;k<K.n;k++){const g=A[k*2],q=A[k*2+1],f=F[k*3],t=F[k*3+1],rr=F[k*3+2],g2=(g+1)%NG,a1=q?S.d[g][q-1]:D0,a2=q?S.d[g2][q-1]:D0,b1=S.d[g][q],b2=S.d[g2][q],y=(o0+k)*3,h=HT.lv[q+1]-HT.lv[q];let o0_=0,o1=0,o2=0,s=0;
       for(let c=0;c<3;c++){const a=a1[c]*(1-f)+a2[c]*f,b=b1[c]*(1-f)+b2[c]*f;let o=a*rr*(1-t)+b*t;s+=(b-a)*nor[y+c];for(let e=0;e<4;e++){const w=w4[k*4+e];if(w)o+=w*u[i4[k*4+e]][c]}if(c==0)o0_=o;else if(c==1)o1=o;else o2=o}
       s=s/h*rr;const n0=nor[y]+lift[0]*s,n1=nor[y+1]+lift[1]*s,n2=nor[y+2]+lift[2]*s,L_=Math.hypot(n0,n1,n2)||1;nor[y]=n0/L_;nor[y+1]=n1/L_;nor[y+2]=n2/L_;const down=(o0_*o0_+o1*o1)/40;pos[y]+=o0_;pos[y+1]+=o1;pos[y+2]+=o2+Math.min(down,3)*.6}}
+  // the collar and the cloth beside it stay even: a point that leaves the shape of its neighbours goes back to it. The turned edge is laid in again last
+  collar(){const D=this.D,T=this.CL.tank,{pos,nor}=this;if(!this.CO){const p=T.p0,row=T.of.map(i=>this.src[i]),f0=Math.min(...row),E=new Map,nb=new Map;for(let t=0;t<T.tri.length;t+=3)if([0,1,2].every(k=>row[T.tri[t+k]]-f0<D.nt))for(let k=0;k<3;k++){const a=T.tri[t+k],b=T.tri[t+(k+1)%3],e=Math.min(a,b)*65536+Math.max(a,b);E.set(e,(E.get(e)||0)+1)}
+      const rim=new Set,ln=new Map,put=(m,a,b)=>(m.get(a)||m.set(a,[]).get(a)).push(b);for(const[e,c]of E){const a=Math.floor(e/65536),b=e%65536;put(nb,a,b);put(nb,b,a);if(c==1&&p[a*3+2]>110&&p[b*3+2]>110&&Math.abs(p[a*3])<18.6&&Math.abs(p[b*3])<18.6){rim.add(a);rim.add(b);put(ln,a,b);put(ln,b,a)}}
+      const I=[],W=[],NB=[];for(const a of nb.keys()){let d=99;for(const r of rim)d=Math.min(d,Math.hypot(p[a*3]-p[r*3],p[a*3+1]-p[r*3+1],p[a*3+2]-p[r*3+2]));const w=1-sm(cl((d-3)/3,0,1));if(w<.02)continue;const l=rim.has(a)?ln.get(a):nb.get(a);if(l.length<2)continue;I.push(a);W.push(w);NB.push(l)}
+      const at=new Map(I.map((a,i)=>[a,i])),r=I.map((a,i)=>{const l=NB[i];return[0,1,2].map(k=>p[a*3+k]-l.reduce((s,b)=>s+p[b*3+k],0)/l.length)}),V=this.V0||this.V,q=[];D.part.forEach((n,i)=>{if(n!='tank')return;let b=1e9,k=-1;for(let j=0;j<T.n;j++){const e=(p[j*3]-V[i*3])**2+(p[j*3+1]-V[i*3+1])**2+(p[j*3+2]-V[i*3+2])**2;if(e<b){b=e;k=j}}if(b<1e-3)q.push([i,k])});this.edge(T);this.CO={I,W,NB,r,at,q:q.filter(a=>at.has(a[1])),li:q.map(([i,k])=>[i,T.lp.find(l=>l[0]==k)]).filter(a=>a[1]&&at.has(a[1][1]))}}
+    const{I,W,NB,r,at,q,li}=this.CO,R=this.R[this.ix.spine_05],n=I.length,g=a=>[0,1,2].map(k=>pos[T.of[a]*3+k]),X0=I.map(g),rr=r.map(v=>mv(R,v)),nb_=NB.map(l=>l.map(a=>at.has(a)?at.get(a):-1)),fx=NB.map(l=>l.map(a=>at.has(a)?null:g(a)));let X=X0;
+    for(let it=0;it<12;it++)X=X.map((x,i)=>{const l=nb_[i],t=[0,0,0];for(let j=0;j<l.length;j++){const y=l[j]<0?fx[i][j]:X[l[j]];t[0]+=y[0];t[1]+=y[1];t[2]+=y[2]}const d=[0,1,2].map(k=>t[k]/l.length+rr[i][k]-x[k]),w=.75*W[i]*sm(cl((len(d)-.06)/.25,0,1));return add(x,mul(d,w))});
+    for(const[i,k]of q){const a=at.get(k);for(let c=0;c<3;c++)pos[i*3+c]=X[a][c]}
+    for(const[i,[,k,u,a,b]]of li){const o=T.of[k]*3,y=T.of[u]*3,N=nz([nor[o],nor[o+1],nor[o+2]]),v=[pos[y]-pos[o],pos[y+1]-pos[o+1],pos[y+2]-pos[o+2]],w=nz(sub(v,mul(N,dot(v,N))));for(let c=0;c<3;c++)pos[i*3+c]=pos[o+c]+N[c]*Math.min(a,-.1)+w[c]*b}}
   // the turned edge of the shirt always lies behind the cloth it belongs to
   seat(){const D=this.D,{pos,nor}=this,V=this.V0||this.V;if(!this.ST){const I=[],b0=Math.min(...D.part.map((p,i)=>p=='tank'&&this.src[i]>=0?this.src[i]:1e9)),o=[];for(let i=0;i<D.part.length;i++)if(D.part[i]=='tank'){const s=this.src[i];if(s<0)continue;if(s-b0<D.nt)o.push(i);else I.push(i)}
       this.ST=I.map(i=>[i,o.map(k=>[(V[k*3]-V[i*3])**2+(V[k*3+1]-V[i*3+1])**2+(V[k*3+2]-V[i*3+2])**2,k]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(e=>e[1])])}
