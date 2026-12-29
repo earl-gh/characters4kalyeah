@@ -1741,6 +1741,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 48 | 2026-12-29 | The hero skill gets one workflow page, `references/workflow.md`: six steps, a loop for each part, nine rules against clipping, a progress card. It decides the order of work |
 | 49 | 2026-12-29 | The workflow page follows the five steps of the user: bald body, hair, face match, separate clothes and props, test of all moves |
 | 50 | 2026-12-29 | Workflow page improved: frame of the head locked before the hair, gates with tools, what to check again after a change, which step makes which fault, covered skin that can be switched off, rules for files |
+| 51 | 2026-12-29 | Workflow: the user approves a beauty board before the work and the gray shape before net, rig and paint |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 

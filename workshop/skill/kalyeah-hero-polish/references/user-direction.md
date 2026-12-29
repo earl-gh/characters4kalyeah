@@ -142,6 +142,7 @@ All of this was said by the user while Narda was made. The newest decision stand
 - Pictures for the user show everything the hero carries.
 - From the side the face does not look pushed to the front like a duck or an ape, and the jaw is never sharp: a round, soft child jaw.
 - The order of work for a hero: bald body first, complete and working alone, then hair, then the face match, then clothes and props as separate pieces, then all moves. Scan the sheet, guess what each item is, and ask the user before building clothes and props.
+- Two early approvals: a small beauty board (expression, vibe, appeal, skin, shading) before the work, and the gray shape of head and body before net, rig and paint.
 - Nothing clips: not cloth into the body, not cloth into itself, not in any move. It is built in from the start and not repaired after a complaint.
 - When the user asks for a better workflow or skill, write that. No tests or repairs on the heroes unless they ask.
 - No known fault is left for later. Fix it in the same round.

@@ -58,7 +58,7 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 
 ## The order of work, and how each part is done
 
-**`references/workflow.md` decides the order:** prepare, then (1) the bald body with net, rig, texture and collision, (2) hair, (3) the face match, (4) clothes and props as separate pieces after the user confirmed the list, (5) every move fully dressed, then finish. Each part runs through its loop and gets locked. The user sees one picture at the end of each step. The numbered points below are the how-to for its parts. They are not an order: the note in front of each one names the step of the workflow where it belongs.
+**`references/workflow.md` decides the order:** prepare with a beauty board, then (1) the bald body: gray shape first, and after the yes of the user net, rig, texture and collision, (2) hair, (3) the face match, (4) clothes and props as separate pieces after the user confirmed the list, (5) every move fully dressed, then finish. Each part runs through its loop and gets locked. The user sees one picture at the end of each step, and two more early: the beauty board before any work, and the gray shape before net, rig and paint. Both need a yes. The numbered points below are the how-to for its parts. They are not an order: the note in front of each one names the step of the workflow where it belongs.
 
 Each part ends with a look at pictures and a check with numbers. Go on only when both agree.
 

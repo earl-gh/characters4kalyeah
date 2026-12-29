@@ -6,15 +6,16 @@ This page decides the order. The five main steps are the user's [U, 2026-12-29].
 
 | Step | Result | Picture for the user |
 |---|---|---|
-| 0 Prepare | Fault map, targets, safe copy | The drawn side view beside the sheet, only if something is unclear |
-| 1 Body | Bald body: shape, net, rig, skin, collision | Front, side, back and one bent pose, in a plain gray shirt and shorts |
+| 0 Prepare | Fault map, targets, beauty board, safe copy | **The beauty board**, with the drawn side view |
+| 1 Body, first half | Gray shape of head and body | **The gray shape, before net, rig and paint:** front, side, back, three quarter, and the head close |
+| 1 Body, second half | Net, rig, skin, collision | Front, side, back and one bent pose, in a plain gray shirt and shorts |
 | 2 Hair | Sculpted hair with texture | Front, side, back, three quarter |
 | 3 Face | Silhouette match | The overlay map, then the face from the front and the side |
 | 4 Clothes and props | Separate pieces with net, texture, collision | First the list with questions, later the dressed hero from all sides |
 | 5 Test | All moves, fully dressed | Run, jump, crouch, aim, reload, beside the finished heroes |
 | 6 Finish | Game files, git, lessons | The finished hero |
 
-One picture ends each step. Go on after the user agrees. If the user corrects something, only that part goes back into its loop. The bare body is a work view and is never sent: the heroes are children.
+Each row ends with one picture. Go on after the user agrees. If the user corrects something, only that part goes back into its loop. The bare body is a work view and is never sent: the heroes are children.
 
 ## How a round runs
 
@@ -44,9 +45,17 @@ One picture ends each step. Go on after the user agrees. If the user corrects so
 4. Set the targets. The sheet gives the look. The original gives build and height. Real child measurements give the anatomy. No sheet has a side view, so draw one from `profile-study.md`.
 5. Look at the whole sheet once: note every item, also those that touch the head or neck, because hair and collar must leave room for them.
 6. Look for brand or TV art. Ask the user about it, together with anything the sheet leaves open, in one message.
-7. Start the progress card.
+7. **Make the beauty board [U].** Silhouettes measure place, not appeal: a face can match the sheet and still look ugly. One picture, few parts, and one short line under each that says what we take from it:
+   - **Expression:** the face of the sheet enlarged, and the feeling in three words, for example calm, kind, a little proud.
+   - **Vibe:** what the player should feel about this child, and what the hero must never look like.
+   - **Appeal of the face:** which two or three features make this face good looking, and which proportions keep it so from the front and the side.
+   - **Skin:** the tone beside the finished heroes, as color patches.
+   - **Shading:** the finished heroes that the user accepted come first. Official VALORANT pictures show the craft: big calm shapes, soft shades, clear edges. Take the craft, copy no design.
+   Real people are only a general vibe. Their names and photos, and private pictures from the user, never go into the repository, and neither do pictures of others: keep the board private and write only the short lines into `heroes.md`.
+   **The user approves the board before step 1.** From then on it is a target like the sheet: the sheet decides place and design, the board decides mood, appeal and shading.
+8. Start the progress card.
 
-*Ready when:* every fault has a cause and a step, and every part has a target.
+*Ready when:* every fault has a cause and a step, every part has a target, and the user approved the board.
 
 ## Step 1: The body, bald and in gray
 
@@ -55,6 +64,7 @@ Built the way the first three got theirs: the shared net gives the rows, **this 
 1. **Big shapes:** skull, neck, torso, pelvis, arms, hands, legs, feet. Child proportions, from the front, the side and the back.
 2. **The frame of the head.** Skull, face outline, side profile, ears, hairline, and the places of eyes, nose and mouth. Hair needs these, so they are locked here. Step 3 only works on the small features inside this frame. No duck face, a soft round jaw.
 3. **Anatomy.** Slim straight neck, small neck and shoulder muscles, no dip on top of the shoulder. Armpit 5 to 7 cm under the shoulder joint, no skin wing. Neck, arms and legs flow into the torso without a ring, a gap or a doll joint. Right finger lengths. One closed body, the pelvis a smooth doll shape with plain painted undershorts.
+   **Stop: the user approves the gray shape here [U].** Head and body in gray, a plain gray shirt and shorts on, eyes as simple gray balls. Ask for shape only: head from the side, neck, shoulders, armpits, hands, build. No net, rig, UV or paint before the yes, because each of them is done again when the shape changes. A quick rough bend shows first that the shape can move. After the yes the shape is locked, and the next points may not change it.
 4. **Retopology.** Quads. Closed rings at eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles, at least three rows over every bend. Dense where it bends or shows on the outline, light where it is flat. No long thin faces, no star of edges in a joint, no loose points, no double faces. The shape stays the same.
 5. **Rig,** from big to small: pelvis, spine, clavicle, shoulder, upper arm, elbow, forearm, wrist, palm, each finger joint. Then hip, knee, ankle, toes, then neck, head and eyes. Bone names and order never change. Each pivot sits in the middle of its joint. Twist bones carry weight. At most 4 bones for each point, no point without weight.
 6. **Bend it in gray, before any paint.** Arm up, front and side. Forearm twist. Squat, run, aim. Fist, grip, open hand, each finger alone. Volume stays, nothing dents or bulges. Where good weights are not enough, add a small shape that corrects the joint in that pose.
@@ -85,9 +95,10 @@ Built the way the first three got theirs: the shared net gives the rows, **this 
 4. Look at 30, 60 and 90 degrees after each round. The front match must not bring back a duck face or a sharp jaw.
 5. If the frame of the head itself is wrong, go back to step 1, part 2, and fit the hair again. Do not bend the features to hide it.
 6. The face alive: expression of the sheet, blink, eyes that turn, left eye shut at the aim with the crunch beside it.
-7. Shades that follow the form, on one level with the other heroes. No smudges that make the face look pasted on. Look also in game light.
+7. Lay the face beside the beauty board: same expression, same mood, still good looking? If the score is good and the face is not, the board wins. Change the smallest thing that brings the mood back, mostly brows, lids or the corners of the mouth.
+8. Shades that follow the form, on one level with the other heroes. No smudges that make the face look pasted on. Look also in game light.
 
-*Ready when:* the overlay shows no mismatch that can be repaired, all angles look right, blink and aim work.
+*Ready when:* the overlay shows no mismatch that can be repaired, the face fits the board, all angles look right, blink and aim work.
 
 ## Step 4: Clothes and props, as separate pieces
 
@@ -112,7 +123,7 @@ Built the way the first three got theirs: the shared net gives the rows, **this 
 - Stand, jog, run, sudden stop, turns, back step, crouch, crouch walk, slide, jumps, aim, shot, reload. A shot in every move. The skills of the hero when they exist.
 - Look for: clipping, dents at joints, cloth that shakes or flips, feet that slide, a slingshot too near to the face, a hand that misses the pouch.
 - Speed, jump and timing equal the other heroes.
-- The same set of pictures for every hero, near and from the game camera, beside the finished ones.
+- The same set of pictures for every hero, near and from the game camera, beside the finished ones and the beauty board.
 - A fault goes back to the step that made it. Then test again from that step on.
 
 *Ready when:* no visible clip in any move, and each point of the first-day list is looked at.
@@ -130,7 +141,8 @@ Each gate needs the number and the eye. "By eye" means that no tool exists yet.
 
 | Step | Number | Tool |
 |---|---|---|
-| 1 Shape | Under 0.45 cm mean from the own surface, or a stated reason | `like.py`, `sil.py` |
+| 0 Beauty board | The user said yes | by eye |
+| 1 Shape | The user said yes to the gray shape. Under 0.45 cm mean from the own surface, or a stated reason | `like.py`, `sil.py` |
 | 1 Side view | Angles of a real child | `sidenum.py` |
 | 1 Armpit | 5 to 7 cm under the joint in every move | `pitsec.py`, `pitcorner.py` |
 | 1 Joined parts | No ring where neck, arms, legs start | `seam.py`, `seam.js` |
@@ -168,6 +180,7 @@ Some of these scripts were written for one hero. Set the names of the parts for 
 | The user sees | Look for the cause in |
 |---|---|
 | Duck face, ape look, sharp jaw | 1, frame of the head: depth of the face, neck posture |
+| Right on the sheet but ugly or without mood | 0, the board is missing or unclear, then 3, expression |
 | Face looks hit or squeezed | 3, features moved without the frame |
 | Face looks pasted on, dirty or flat | 3, paint and shades |
 | Head too long or too high | 1 skull, then 2 bulk of the hair |
@@ -215,7 +228,8 @@ Clipping means that one part goes through another. Do these while a part is buil
 | Part | State (open, in loop, locked) | Tries | Number | Accepted file | Seen by the user |
 |---|---|---|---|---|---|
 | 0 Fault map and targets | | | | | |
-| 1 Shape and frame of the head | | | | | |
+| 0 Beauty board, approved | | | | | |
+| 1 Gray shape and frame of the head, approved | | | | | |
 | 1 Net | | | | | |
 | 1 Rig, big parts to fingers | | | | | |
 | 1 Skin | | | | | |
