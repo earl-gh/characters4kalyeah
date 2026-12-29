@@ -89,7 +89,7 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - Measure hem, band and thread rows from the open edge, along the cloth. Hem 2.1 cm, rib 1.7 cm, two thread rows about 0.3 cm apart.
 - The inside of light cloth is a soft warm shade, never gray or black.
 
-## Fluffy bag (Jopay), judged by the user
+## Fluffy bag (Jopay): the wishes are from the user, the build is not approved and did not go through the steps of this skill yet
 
 - What the user wants: a round soft cube, long wool like the sheet, a tall mouth, a chubby chin, small rounded horns that are just growing. It hangs on her side and looks ahead.
 - Wool is one closed body with 11 thin layers over it (2.7 cm deep). Every layer keeps only the faces where locks still stand, so the outer layers have open edges on purpose. The body, mouth, horns, ears, feet and teeth are closed quads.
