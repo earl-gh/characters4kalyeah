@@ -7,12 +7,11 @@ Restarted on 2026-12-29 with `references/workflow.md`. The first version stays a
 | 0 Fault map and targets | done | 1 | side view: ear to nose angle 25 in the old version, target 28.8 | this page, `work/prof.py` | in the board |
 | 0 Beauty board, approved | done | 1 | | private, not in the repo | sent |
 | 1a Gray head, side view first | done, the user said continue | 1 | forehead to nose base to chin 169.3 (target 168.8), over the nose 146.9 (147.8), nose root 148 (144, held back because a deeper root gives a frown), ears 0.3 cm closer to the head on each side | `work/1_body/sculpt.py` | sent |
-| 1a Gray body in a plain shirt and shorts | waits for the user | 1 | forearm 7.1, 6.4, wrist 4.9 and neck 10.1 cm wide on the sheet; armpit 6.8 cm below the joint (rule 5 to 7) | `work/1_body/bodyg.py` | sent |
-| 1 Gray shape and frame of the head, approved | open | | | | |
-| 1 Net | open | | | | |
-| 1 Rig, big parts to fingers | open | | | | |
+| 1a Gray body in a plain shirt and shorts | done, the user said continue | 1 | forearm 7.1, 6.4, wrist 4.9 and neck 10.1 cm wide on the sheet; armpit 6.8 cm below the joint (rule 5 to 7) | `work/1_body/bodyg_locked.py` | sent |
+| 1 Net | waits for the user | 1 | 5495 faces, 98.3 percent quads, one closed skin, open only at eyes and mouth; bent faces only at the soles | `work/1_body/net1.py` | sent |
+| 1 Rig, big parts to fingers | waits for the user | 2 | same bones and order; volume kept: arms up 1.02, arms forward .99, elbows 1.00, squat .95, head turn 1.00 | `work/1_body/weights1.py` | sent |
 | 1 Skin | open | | | | |
-| 1 Collision shapes | open | | | | |
+| 1 Collision shapes | done | 1 | 24 shapes, middle distance to the skin .6 cm | `work/1_body/collide.py` | numbers only |
 | 2 Hair | open | | | | |
 | 3 Face match, blink, aim | open | | | | |
 | 4 List of items, confirmed | open | | | | |
