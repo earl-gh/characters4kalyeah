@@ -1626,6 +1626,15 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 - A cloth on the back gets a limit: it lifts toward level, more limit for every cm down, and never past it. Without the limit the jump and the dash still flip it.
 - Measure the corners of a cloth, not its middle. The middle hangs well while a corner folds over. Tool: `towcorner.js`, all eight moves.
 - Cloth that lies on cloth steps off the faces under it at the end of each frame (`towelOff`). Without it the shirt shows through the towel when an arm lifts.
+
+**Turned hems, the thigh under shorts, and the tucked towel (Jumong). [T]**
+- A turned hem frays when each layer of work (cloth motion, then the split into finer cloth) moves the turned part on its own. Tie it down as the very last step, on the finished cloth: even out the edge along itself, then lay the turned rows flat inside the finished outside, 0.24 to 0.36 cm deep (`hem` in `drape.js`). A fix earlier in the chain does not last.
+- New points without a source number (`src` -1) need a key of their own by place. With one shared key they collapse into one point.
+- The edge is pushed out of the real leg before it is evened, and the push is shared with the rows beside it.
+- The leg skin above the knee and the hidden thigh lie on one common round surface and follow the thigh bone alone. Two surfaces that cross, or a share of the hip bone, leave shards of skin inside the leg opening when the knee comes up. Never flatten the whole thigh to keep it under the belly: only its end at the hip.
+- **A small towel on the back of a child is tucked, not worn as a cape.** This is how parents in the Philippines keep sweat off a child: one end goes down inside the back of the collar, the cloth folds over the back neckline and hangs outside. The shoulder straps stay bare. It is gathered at the neckline and gets wider below. `toweltuck.py` lays it; the part that is seen keeps its length (25.3 cm for Jumong). The hidden end follows the collar right beside it, and the hidden skin gives way about half a centimeter.
+- Terry is thick. Two places some fingers apart may not come nearer than 0.84 of their distance (`fs`, `fk`). This rule ends the fold in the jump; tuning weight and stiffness only moved it.
+- Look near before you call it done: `zoom.js` with a place on the hero, at stand, run, jump, dash and aim, then `pose.js` with nothing hidden. A fault that is seen is fixed in the same round, not listed as open.
 - A fault seen during a check gets fixed in the same round, or the user hears why not. A list of open faults is not a result.
 - Pictures for the user show everything the hero carries. Hide the slingshot or the pouch only in work checks. Tool: `pose.js`.
 
@@ -1712,6 +1721,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 40 | 2026-12-29 | All three: armpit lifted under the shoulder joint, ribs no longer follow the arm |
 | 41 | 2026-12-29 | All three: clothes get their own sheet with sewn edges, folds with a cause and soft inside shade |
 | 42 | 2026-12-29 | Armpit of the boys rides on the collar bone; towel of Jumong no longer folds over or lets the shirt through |
+| 43 | 2026-12-29 | Jumong: towel tucked into the back of the collar, hems tied down last, one round thigh under the shorts |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 

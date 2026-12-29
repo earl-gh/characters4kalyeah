@@ -1,0 +1,3 @@
+// node lieon.js SITEdir hero.json net.json out.json : lays the visible towel on a new net, gives its points and normals
+const d=require('path').resolve(process.argv[2])+'/',fs=require('fs');for(const f of['core','narda','jumong','drape'].filter(f=>fs.existsSync(d+f+'.js')))require(d+f+'.js');require(d+'armpit.js');
+const N=JSON.parse(fs.readFileSync(process.argv[3])),n=JSON.parse(fs.readFileSync(process.argv[4])),H=new JumongHero(N);H.pos.set((H.V0||H.V).slice(0,H.pos.length));H.build();const W=H.CL.towel;n.forEach((q,i)=>{const k=W.loc.get(N.tow.o+i)*3;for(let c=0;c<3;c++)W.x[k+c]=q[c]});H.towelOff=W=>W.x;H.towelLie();const o=N.towb.o*3,e=o+N.towb.n*3;fs.writeFileSync(process.argv[5],JSON.stringify({p:Array.from(H.pos.slice(o,e)),n:Array.from(H.nor.slice(o,e))}))
