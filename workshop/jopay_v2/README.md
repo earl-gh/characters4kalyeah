@@ -37,7 +37,7 @@ The bag hangs where the slingshot arm swings back. Springs that push the arm awa
 
 A stiffer arm spring (`la` 55) breaks at 60 frames a second. Leave it at 28.
 
-Open: a far version of the bag is missing.
+
 
 Cheeks: the soft shade of the sheet became a gray patch on her right cheek. `headpaint.py` uses plain skin on cheeks and jaw. A faint light line that stays there is sun between two locks of hair, it is gone with cast shadows off.
 
@@ -54,3 +54,11 @@ Lips: the sheet draws them almost in skin color. `headpaint.py` puts a natural r
 Arms: `armprof.py` measures all four heroes from shoulder to fingertip in arm lengths, `armpic.py` draws the bare arm mesh side by side. The upper arm was a quarter too thin inside the sleeve and the elbow thinner than the arm over it. `armshape()` in `fitj.py` rounds the rings and sets width and depth between the three finished heroes, forearm fullest right below the elbow, narrower wrist. Hand and fingers are not changed.
 
 Shirt at the armpit: some triangles beside the armhole had almost no room in the picture, which smeared into streaks and ticks on the seam. `arap()` in `asmj.py` flattens the four shirt pieces with least stretch.
+
+Hair on the shoulder: the contact test took the skin of the shoulder as an endless plane, so hair that swung free beside the body counted as deep inside and folded up like a lid while the arm was raised. `over_()` now drops points that lie far to the side of the nearest skin. A lock moves only outward from the head and up, never across the neck. The older push on single points (`drape`) is off for Jopay, it flipped a lock from one side of the shoulder to the other. Deepest point in the measured moves 0.7 cm (`hairdeep.js`), `locktrack.js` follows one lock.
+
+Skin through the shirt: `peek.js` draws part numbers from 24 views and lists small patches of skin with shirt or hair all round. The shoulder came through a fold of the shirt with the arm raised; `under2()` pushes skin in wherever a shirt point sinks into a triangle of it. What is left in the list lies 8 cm or more behind the shirt, a look into sleeve or collar.
+
+Skin at temple and ear under the side locks has the colour of the hair roots. The lining of the shorts is blue like the denim.
+
+Time: `ftime.js`, 299 ms for a step in node against 239 on Inggo.

@@ -31,10 +31,12 @@ k=sm((PO_[:,2]-138.5)/3.)[:,None];C[m]=C[m]*(1-k)+c*k;tag=np.array([str(t) for t
 at=lambda A:pv(np.r_[np.zeros(h0),A,np.zeros(len(B['V'])-h0-len(A))])
 for q,s_ in(('l',1),('r',-1)):
     e=at((tag=='ball'+q)*1.)[m]>.98;C[m[e]]=FM.want(HPT.eye(PO_[e][None],HD['CJ']*[s_,1,1],float(HD['RJ']),s_)[0]*1.06,LI);RO[m[e]]=.25;ao[m[e]]=1
+# skin at temple and ear lies under the side locks: root colour there, strictly behind the face, so nothing bright looks out between two locks
+m=np.where(is_('head'))[0];k=.94*(sm((np.abs(V[m,0])-np.interp(V[m,1],[-5,0],[9.3,5.]))/1.6)*sm((V[m,1]+5.)/2.2)*sm((V[m,2]-141.)/2.5))[:,None];C[m]=C[m]*(1-k)+np.array([36,30,28.])*k;RO[m]=np.where(k[:,0]>.5,.8,RO[m])
 m=is_('scalp');nn_=T[m]-of['scalp'];lv=((nn_//37)*w[m]).sum(1);az_=np.degrees(np.abs(np.arctan2(V[m,0],-(V[m,1]-2.5))));k=sm((lv-np.interp(az_,[0,60,125,150,180],[3.2,3.2,2.4,.4,.2]))/.8)[:,None];C[m]=SK*(1-k)+np.array([36,30,28.])*k;RO[m]=.8;ao[m]=np.maximum(ao[m],.7)
 A=np.arctan2(V[:,0],-(V[:,1]-1.0))
-# plain undershorts on the body inside the pants
-m=is_('hips','leg');z=V[m,2];k=(sm((z-66)/.25)*sm((93-z)/.25))[:,None];C[m]=C[m]*(1-k)+np.array([44,47,56.])*k;RO[m]=np.where(k[:,0]>.5,.92,RO[m])
+# plain undershorts on the body inside the pants, blue like the inside of the denim, so an open cuff shows no black spot
+m=is_('hips','leg');z=V[m,2];k=(sm((z-66)/.25)*sm((93-z)/.25))[:,None];C[m]=C[m]*(1-k)+np.array([38,66,98.])*k;RO[m]=np.where(k[:,0]>.5,.92,RO[m])
 # ---- tee: purple cotton, my own fat block letters in three lines, each line taller than the last
 def print_():
     Q=60;X0,Z1=-12.4,128.2;Wd,Hd=int(24.8*Q),int(36.4*Q);im=Image.new('L',(Wd,Hd),0);d=ImageDraw.Draw(im)

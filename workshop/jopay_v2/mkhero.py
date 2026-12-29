@@ -70,6 +70,17 @@ def J(a,b):
 J("this.st=this.st||{l:[0,0,0,0,0,0]","""{const a=X.upperarm_l,A=P[a].slice(),d=sub(P[X.hand_l],A),fd=d[0]*Math.sin(yw)-d[1]*Math.cos(yw),an=Math.atan2(fd,-d[2])/D2,free=this.sh?sm(cl((1-this.sh.wl)*BS.sf,0,1)):1,mv_=sm(cl(Math.hypot(this.skirt.pv[0],this.skirt.pv[1])/120,0,1)),lo=sm(cl((-d[2]/len(d)+.1)/.4,0,1)),x=(BS.sm-an)/BS.sk,up=(x>30?x:Math.log(1+Math.exp(x)))*BS.sk*free*mv_*lo;this.aw=up;
       if(up>.05){const Q=rot([-Math.cos(yw),-Math.sin(yw),0],up);for(let i=a;i<P.length;i++){if(!this.sub(i,a))continue;R[i]=mm(Q,R[i]);P[i]=add(A,mv(Q,sub(P[i],A)))}}}
     this.st=this.st||{l:[0,0,0,0,0,0]""")
+# where the shirt folds inward between two points of the skin, the skin under the fold goes in too: every shirt point is tested against the triangles of skin that lie under it at rest
+R("this.tuck();this.layhair()","this.tuck();this.under2();this.tuck();this.layhair()")
+R("  layhair(){","""  under2(){const{pos,nor,V,D,T}=this;let U=this.U2;if(!U){U=this.U2={t:[],p:[],g:[],w:[],M:null};const tw=new Map(this.TU.map(e=>[e[0],e[2]])),id=new Map,gi=i=>{const k=[0,1,2].map(c=>Math.round(V[i*3+c]*50)).join();let g=id.get(k);if(g===undefined){g=U.g.length;id.set(k,g);U.g.push([]);U.w.push(1)}return g},of=new Map;for(const i of tw.keys()){const g=gi(i);U.g[g].push(i);U.w[g]=Math.min(U.w[g],tw.get(i));of.set(i,g)}
+      const tr=[];for(let t=0;t<T.length;t+=3){const e=[T[t],T[t+1],T[t+2]];if(e.every(i=>of.has(i)&&V[i*3+2]>112))tr.push([...e.map(i=>of.get(i)),...[0,1,2].map(c=>(V[e[0]*3+c]+V[e[1]*3+c]+V[e[2]*3+c])/3)])}
+      const seen=new Set;for(let i=0;i<this.n;i++){if(D.part[i]!='tank'||V[i*3+2]<113)continue;const k=[0,1,2].map(c=>Math.round(V[i*3+c]*50)).join();if(seen.has(k))continue;seen.add(k);const r=tr.map((t,n)=>[(t[3]-V[i*3])**2+(t[4]-V[i*3+1])**2+(t[5]-V[i*3+2])**2,n]).sort((a,b)=>a[0]-b[0]).slice(0,22).filter(a=>a[0]<64);if(r.length)U.p.push([i,r.map(a=>a[1])])}U.t=tr;U.M=new Float32Array(U.g.length*3)}
+    const M=U.M;for(let it=0;it<3;it++){M.fill(0);let any=0;for(const[i,l]of U.p){const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];for(const n of l){const t=U.t[n],a=U.g[t[0]][0]*3,b=U.g[t[1]][0]*3,c=U.g[t[2]][0]*3,ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz_=ux*vy-uy*vx,A=nx*nx+ny*ny+nz_*nz_;if(A<1e-6)continue;const sx=x-pos[a],sy=y-pos[a+1],sz=z-pos[a+2],r=Math.sqrt(A),h=(sx*nx+sy*ny+sz*nz_)/r;if(h>BS.u2||h<-1.4||nx*nor[i*3]+ny*nor[i*3+1]+nz_*nor[i*3+2]<.45*r)continue;
+        const g=((sy*vz-sz*vy)*nx+(sz*vx-sx*vz)*ny+(sx*vy-sy*vx)*nz_)/A,q=((uy*sz-uz*sy)*nx+(uz*sx-ux*sz)*ny+(ux*sy-uy*sx)*nz_)/A;if(g<-.1||q<-.1||g+q>1.1)continue;const f=BS.u2-h;any=1;for(let e=0;e<3;e++){const m=t[e],o=m*3;if(f>Math.hypot(M[o],M[o+1],M[o+2])){M[o]=-nx/r*f;M[o+1]=-ny/r*f;M[o+2]=-nz_/r*f}}}}
+      if(!any)break;for(let m=0;m<U.g.length;m++){const w=U.w[m];if(M[m*3]||M[m*3+1]||M[m*3+2])for(const i of U.g[m])for(let c=0;c<3;c++)pos[i*3+c]+=M[m*3+c]*w}}}
+  layhair(){""")
+# the older push on single hair points chose a side of the shoulder for every point and flipped; the hair is laid by layhair() alone. drape() only builds the net of the hair
+R("this.G2=new Float32Array(n*3)}","this.G2=new Float32Array(n*3)}return;")
 open('jopay.js','w').write(s)
 # the arm on the bag side makes room faster after a shot
 s=open('jopay.js').read()
