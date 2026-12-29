@@ -34,7 +34,7 @@ for q,s_ in(('l',1),('r',-1)):
 m=is_('scalp');nn_=T[m]-of['scalp'];lv=((nn_//37)*w[m]).sum(1);az_=np.degrees(np.abs(np.arctan2(V[m,0],-(V[m,1]-2.5))));k=sm((lv-np.interp(az_,[0,60,125,150,180],[3.2,3.2,2.4,.4,.2]))/.8)[:,None];C[m]=SK*(1-k)+np.array([36,30,28.])*k;RO[m]=.8;ao[m]=np.maximum(ao[m],.7)
 A=np.arctan2(V[:,0],-(V[:,1]-1.0))
 # plain undershorts on the body inside the pants
-m=is_('hips','leg');z=V[m,2];k=(sm((z-63.5)/.25)*sm((93-z)/.25))[:,None];C[m]=C[m]*(1-k)+np.array([44,47,56.])*k;RO[m]=np.where(k[:,0]>.5,.92,RO[m])
+m=is_('hips','leg');z=V[m,2];k=(sm((z-66)/.25)*sm((93-z)/.25))[:,None];C[m]=C[m]*(1-k)+np.array([44,47,56.])*k;RO[m]=np.where(k[:,0]>.5,.92,RO[m])
 # ---- tee: purple cotton, my own fat block letters in three lines, each line taller than the last
 def print_():
     Q=60;X0,Z1=-12.4,128.2;Wd,Hd=int(24.8*Q),int(36.4*Q);im=Image.new('L',(Wd,Hd),0);d=ImageDraw.Draw(im)

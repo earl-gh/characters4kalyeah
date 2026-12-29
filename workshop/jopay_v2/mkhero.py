@@ -23,8 +23,8 @@ R("V[i*3+2]<A[2]-24","V[i*3+2]<A[2]-22")
 R("this.delt();this.pit&&this.pit(dt);this.joint&&this.joint();this.swing(dt)}","this.delt()}")
 R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.dt_=dt;this.creature(dt);this.arms(dt);this.yield_(dt);")
 R("this.bones(B,dt,gz);","B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);")
-R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.strap();this.tuck();this.layhair()")
-R("pull:1};C.neck","pull:0};C.neck")
+R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.lining();this.strap();this.hipin();this.knee();this.tuck();this.layhair()")
+R("bpk:.45","bpk:.6");R("pull:1};C.neck","pull:0};C.neck")
 # methods still needed from the third hero and from the first
 chin=next(l for l in I if l.startswith('  chin(dt)'))
 a=next(i for i,l in enumerate(N) if l.startswith('  arms(dt)'));b=next(i for i,l in enumerate(N) if l.startswith('  // the berry pouch: one stiff'));arms='\n'.join(N[a:b])
@@ -45,5 +45,15 @@ open('jopay.js','w').write(out)
 d=open(W+'drape.js').read();x="const SET={";assert d.count(x)==1
 d=d.replace(x,x+"""
   // Jopay: a wide tee to the hip, denim that is stiff, and a rolled cuff that stays round
-  jop:[{p:'shorts',hard:3.2,z0:76.5,z1:60,N:4,A:.45,ax:s=>[s*12.5,1.2],legs:1,un:[],grip:.8,gap:.45,leg:[7.7,5.2,.45],cmp:.97,even:3,bend:.5,f:[1.1,4.2],top:0,lvl:2,zs:78.5,mx:2.5,ex:1.01},
-       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:.9,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],""");open('drape_j.js','w').write(d)
+  jop:[{p:'shorts',hard:3.2,z0:76.5,z1:60,N:4,A:.45,ax:s=>[s*12.5,1.2],legs:1,un:[],grip:.8,gap:.45,leg:[8.0,7.3,.45],cmp:.97,even:3,bend:.5,f:[1.1,4.2],top:0,lvl:2,zs:78.5,mx:2.5,ex:1.01},
+       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:.9,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],""");# Jopay's body is closed inside the clothes, so no second thigh is put on the top of the leg, and the skin starts to give way a little above the higher hem
+for x,y in(("lg=F.filter(f=>part[f[0]]=='leg'&&f[0]<n0)","lg=F.filter(f=>/^(leg|hips)$/.test(part[f[0]])&&f[0]<n0)"),("if(thigh.length)for(let i=0;i<n0;i++)if(part[i]=='leg'&&X[i][2]>50)this.th.push([i,sm(cl((X[i][2]-50)/4,0,1))])","for(let i=0;i<n0;i++)if(part[i]=='leg'&&X[i][2]>56)this.th.push([i,sm(cl((X[i][2]-56)/4,0,1))])"),("&&X[e[0]][2]>45&&","&&X[e[0]][2]>45&&X[e[0]][2]<90&&")):
+    assert d.count(x)==1,x;d=d.replace(x,y)
+# what is pushed under the denim takes its neighbours along, so the thigh stays round there
+x="      if(s.legs)for(const[i,tw]of this.th)for(let r=0;r<2;r++){";assert d.count(x)==1
+d=d.replace(x,'''      let TP=null;if(s.legs){if(!this.tn){const T=h.T,id=new Map,of=[],nb=[],g=i=>{const k=[0,1,2].map(e=>Math.round(X[i][e]*200)).join();if(!id.has(k)){id.set(k,of.length);of.push([]);nb.push(new Set)}return id.get(k)};this.tm=new Map;h.part=h.part||0;const pt=h.D.part;for(let t=0;t<T.length;t+=3)if(/^(leg|hips)$/.test(pt[T[t]])&&X[T[t]][2]>44){const q=[0,1,2].map(e=>{const i=T[t+e],k=g(i);of[k].includes(i)||of[k].push(i);this.tm.set(i,k);return k});for(let e=0;e<3;e++){nb[q[e]].add(q[(e+1)%3]);nb[q[e]].add(q[(e+2)%3])}}this.tn={of,nb:nb.map(q=>[...q])}}TP=new Map;for(const i of this.tm.keys())TP.set(i,[pos[i*3],pos[i*3+1],pos[i*3+2]])}
+'''+x)
+y="      if(s.p!='shorts'){if(!this.tail)";assert d.count(y)==1
+d=d.replace(y,'''      if(TP){const{of,nb}=this.tn,n=of.length;let D=of.map(o=>{const i=o[0],p=TP.get(i);return[pos[i*3]-p[0],pos[i*3+1]-p[1],pos[i*3+2]-p[2]]});for(let r=0;r<4;r++)D=D.map((v,k)=>{const l=nb[k];if(!l.length)return v;const a=[0,0,0];for(const q of l)for(let e=0;e<3;e++)a[e]+=D[q][e]*.9/l.length;return a[0]**2+a[1]**2+a[2]**2>v[0]**2+v[1]**2+v[2]**2?a:v});of.forEach((o,k)=>{for(const i of o){const p=TP.get(i);for(let e=0;e<3;e++)pos[i*3+e]=p[e]+D[k][e]}})}
+'''+y)
+open('drape_j.js','w').write(d)
