@@ -16,6 +16,10 @@ BROW=dict(l=BL_,r=tuple([(1430-x,y+24) for x,y in q] for q in BL_))
 # the sheet pulls one corner of the mouth up. The default face is calm: same lips, same middle, both corners equally high and a little over the middle
 LIPU=LIPL=[(486,791),(520,799),(580,806),(650,807),(720,804),(790,807),(850,806),(910,799),(944,791)]
 LIPT=[(486,793),(530,790),(590,778),(640,769),(680,765),(720,768),(760,765),(800,769),(850,778),(900,790),(944,793)];LIPB=[(486,801),(530,820),(590,840),(650,851),(720,855),(790,851),(850,840),(900,820),(944,801)]
+# half of the smile of the sheet: the corner at her left goes up. Both lips and the paint follow the same line
+UP=.55
+def smile(x):t=np.clip((np.asarray(x,float)-640)/304,0,1);return -46*UP*t**1.7
+LIPU,LIPL,LIPT,LIPB=[[(x,float(y+smile(x))) for x,y in q] for q in(LIPU,LIPL,LIPT,LIPB)]
 JAW=[(153,440),(155,500),(163,580),(172,640),(187,700),(208,760),(235,815),(268,860),(310,900),(360,940),(420,985),(480,1027),(560,1070),(640,1096),(720,1105),(800,1096),(880,1070),(960,1027),(1015,985),(1080,945),(1140,905),(1190,860),(1228,812),(1255,755),(1274,700),(1286,640),(1293,580),(1297,500),(1298,440)]
 NOSE=dict(tip=(716,575),wing=((582,612),(852,612)),low=(717,668))
 def curve(P,n=80):

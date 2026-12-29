@@ -87,8 +87,16 @@ W[g]=(W[g]+W[p[g]]*mir_)/2
 # round the nose the clean left half gives both sides
 for _ in range(25):W=np.where(bad_[:,None],W+.5*(G@W-W),W)
 HD=dict(V=W,F=F,wi=HI['wi'],ww=HI['ww'],bl=HI['bl']*[1.15,1.14,1.12],tag=HI['tag'],ids=HI['ids'],CJ=CJ,RJ=RJ);np.savez('head0.npz',**HD)
+def fair(X):
+    # the skin between lid and brow is one soft slope on both sides, without a fold; the tip of the nose is round and looks ahead, not up
+    X=X.copy();e=(X[:,1]>-4)&(X[:,2]>133)&(X[:,2]<149);X[:,0]=np.where(e&(np.abs(X[:,0])>12.6),np.sign(X[:,0])*(12.6+(np.abs(X[:,0])-12.6)*.5),X[:,0]);ax=np.abs(X[:,0]);      # the ears lie close to the head: the hair covers them on the sheet
+    t=lambda a,b,x:sm((x-a)/(b-a));fr=(X[:,1]<-3)&~ball&~eye;w=fr*t(2.4,3.6,ax)*(1-t(12.2,13.2,ax))*t(142.6,143.4,X[:,2])*(1-t(145.6,147.2,X[:,2]))
+    for _ in range(12):X=X+.5*w[:,None]*(G@X-X)
+    n0=np.array([0,-17.2,137.2]);e=(X-n0)/[2.9,3.2,2.5];k=np.exp(-(e**2).sum(1)*1.1)*(~ball&~eye&~mou);tip=X[np.abs(X[:,0])<.6][:,1].min()
+    for _ in range(7):X=X+.45*k[:,None]*(G@X-X)
+    X[:,1]+=k*(tip-X[np.abs(X[:,0])<.6][:,1].min())*1.05;X[:,2]-=.42*k*t(-14.2,-16.4,X[:,1]);return X
 if __name__=='__main__':
     P_=T.face(HD,verbose=0);V2=W+P_;HF=dict(HD);b=T.blink(HD,P_)
-    HF['V']=V2;HF['bl']=np.stack([b*(W[:,:1]>0),b*(W[:,:1]<=0)]) if HD['bl'].shape[0]==2 else b[None];np.savez('head.npz',**HF);print('traced step',np.abs(P_).max(0).round(2),'blink',np.abs(b).max(0).round(2));W=V2
+    V2=fair(V2);HF['V']=V2;HF['bl']=np.stack([b*(W[:,:1]>0),b*(W[:,:1]<=0)]) if HD['bl'].shape[0]==2 else b[None];np.savez('head.npz',**HF);print('traced step',np.abs(P_).max(0).round(2),'blink',np.abs(b).max(0).round(2));W=V2
     from like import gate
     m=(~ball&~eye);T1=TF[m[TF].all(1)];gate('face',W,T1,OV,SK,lambda p:(p[:,1]<4)&(p[:,2]>127)&(np.abs(p[:,0])<11.5));gate('neck',W,T1,OV,SK,lambda p:(p[:,2]<125)&(p[:,2]>116))

@@ -1,0 +1,2 @@
+# only head, paint and page (bag and hair stay). bash face.sh PICTURE
+set -e; python3 -W ignore headp.py | tail -3; python3 -W ignore clothp.py >/dev/null; python3 mkpaint.py; python3 mkasm.py; python3 -W ignore asmp.py | tail -1; python3 -W ignore rasp.py >/dev/null; python3 -W ignore paintp.py; python3 mkjs.py; python3 pagep.py; python3 dumpp.py >/dev/null;cd ..;python3 n43/crunch.py jop jop/facedump.json >/dev/null;python3 n43/crunch.py jop jop/facedump.json check

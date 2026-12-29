@@ -49,6 +49,10 @@ def M(P,w,h=None,n=2,**k):
 R_=np.random.default_rng(11);J=lambda q:R_.uniform(-q,q)
 K=lambda h=0.:B(4.4,160.3,h)      # the crown
 PA=lambda t,h=.1:F(np.interp(t,[0,1],[8.1,8.4]),np.interp(t,[0,1],[155.5,162.6]),h)        # the parting: 0 at the hairline, 1 on top
+_hd=v_[np.isin(q_,['head','scalp'])]
+def E_(a,z,o):
+    """a place o cm out of the skin of the head, by the way around and the height"""
+    b=np.degrees(np.arctan2(_hd[:,0],-(_hd[:,1]-1.5)));k=(abs((b-a+180)%360-180)<9)&(abs(_hd[:,2]-z)<1.8);r=np.hypot(_hd[k,0],_hd[k,1]-1.5).max();return V(0,1.5,z)+way(a,0)*(r+o)
 # ---- 1 the long layer: from crown and parting to the shoulders. It is even and closes every gap
 def fall(a,ze,w,th=1.1,h=.0,out=.0,az0=None,z0=161.,zr=(156,150,143,136,129),sw=0.,tail=11.,**k):
     """one mass from the top at the way around a down to the height ze. Over the last tail cm it swings out by out cm, softly"""
@@ -57,7 +61,7 @@ def fall(a,ze,w,th=1.1,h=.0,out=.0,az0=None,z0=161.,zr=(156,150,143,136,129),sw=
     return M(Q,w,th,**k)
 LAY=[]
 zend=lambda a:np.interp(abs(a-180),[0,25,50,80,110,135],[116.4,118.2,120.4,121.2,119.6,118.6])
-for i,a in enumerate((50,65,80,95,110,125,140,155,170,185,200,215,230,245,260,275,290,310)):LAY.append(fall(a,zend(a)+(.5,-.3,.3,-.5)[i%4],3.3,1.15,h=-1.2,out=.25,n=1,seed=100+i))
+for i,a in enumerate((71,84,97,110,125,140,155,170,185,200,215,230,245,258,271,286)):LAY.append(fall(a,zend(a)+(.5,-.3,.3,-.5)[i%4],3.3,1.15,h=-1.2,out=.25,n=1,seed=100+i))
 # ---- 2 the big masses that a player sees. Back, from the crown to the points on the shirt
 BIG=[M([K(-.5),B(7.6,157,.1),B(11.4,148,.2),B(12.6,138,.2),B(13.0,128.,.3),B(12.0,121,.3),B(10.2,117.2,.5)],3.6,1.2,n=1,seed=1),
  M([K(-.5),B(5.2,156,.1),B(6.4,147,.25),B(7.2,137,.25),B(7.2,127,.25),B(6.0,119.5,.3),B(4.4,115.2,.4)],3.6,1.2,n=1,seed=2),
@@ -74,14 +78,14 @@ SIDE_L=[M([F(8.4,163.,-.6),F(12.2,160.6,.3),A(64,154.5,.5)]+T3(80,141.2,3.4,.45)
  M([F(8.4,163.,-.5),A(62,160,.0),A(94,152,.2),A(100,146,.25)]+T3(97,132.2,3.2,.25),3.1,1.1,n=1,seed=22),
  M([K(-.5),A(118,157.5,.0),A(124,149,.1),A(121,141,.1)]+T3(108,125.4,3.5,.1),3.3,1.15,n=1,seed=23),
  M([F(8.4,163.,-.8),A(62,158,-.4),A(82,148,-.3),A(88,138,-.2)]+T3(84,122.6,3.6,-.1),3.0,1.05,n=1,seed=24),
- M([F(8.2,162.6,-.4),F(10.2,157.6,.15),F(12.6,150.8,.2),F(14.2,143.5,.1),F(14.6,134,.1),F(13.4,124,.2),V(8.4,-13.6,115.5)],2.6,.95,n=1,seed=25),
- M([F(8.2,161.5,-.3),F(9.2,157.,.35),F(10.9,151.4,.4),F(12.6,146.3,.2),F(13.6,140.,.0)],1.25,.6,n=0,seed=26),
- M([F(8.4,162.6,-.7),A(56,157,-.3),A(66,147,-.2),A(68,136,-.2),A(66,126,-.1),A(61,118.6,.3)],2.8,1.0,n=1,seed=27)]
+ M([F(8.2,162.6,-.4),F(10.4,157.6,.1),E_(64,151.5,.9),E_(68,146.5,.75),E_(70,142,.8),E_(70,137.5,1.0),V(14.2,-6.6,130.5),V(13.2,-8.5,122.5),V(8.9,-13.6,115.5)],2.35,.95,n=1,seed=25),
+ M([F(8.2,161.5,-.3),F(9.2,157.,.35),F(11.2,151.4,.3),F(13.4,146.3,.0),F(14.8,140.,-.3)],1.25,.6,n=0,seed=26),
+ M([F(8.4,162.6,-.7),A(56,157,-.3),A(70,147,-.3),A(74,136,-.3),A(71,126,-.1),A(63,118.6,.3)],2.8,1.0,n=1,seed=27)]
 SIDE_R=[M([F(8.,163.4,-.6),F(-2,165.0,.0),F(-10.6,161.,.35),A(-68,154.5,.5)]+T3(-82,136.0,3.3,.4),3.4,1.15,n=1,seed=31),
  M([F(8.1,163.2,-.4),F(-1,163.2,.2),F(-9,159.8,.25),F(-14.6,153.,.3),A(-66,145.,.2)]+T3(-72,127.4,2.9,.1),3.2,1.05,n=1,seed=32),
  M([K(-.5),A(-120,160,.0),A(-104,152,.1),A(-98,146,.15)]+T3(-96,130.2,4.0,.2),3.4,1.15,n=1,seed=33),
  M([K(-.5),A(-128,157.5,-.1),A(-122,148,.05),A(-118,138,.05)]+T3(-106,122.4,3.6,.0),3.3,1.15,n=1,seed=34),
- M([F(4.,164.2,-.8),F(-9,160.6,-.35),A(-62,152,-.3),A(-66,142,-.2),A(-64,132,-.1),A(-58,123,.1),V(-8.3,-13.7,115.4)],2.7,.95,n=1,seed=35),
+ M([F(4.,164.2,-.8),F(-9,160.6,-.35),E_(-64,151.5,.9),E_(-68,146.5,.75),E_(-70,142,.8),E_(-70,137.5,1.0),V(-14.2,-6.6,130.5),V(-13.2,-8.5,122.5),V(-8.8,-13.7,115.4)],2.35,.95,n=1,seed=35),
  M([F(0.,165.,-.8),A(-60,157,-.5),A(-78,146,-.4),A(-80,134,-.3),A(-78,125,.0),A(-72,118.3,.3)],2.9,1.0,n=1,seed=36)]
 # over the top: from the parting back over the head, on both sides of the crown
 _T=lambda x,y,h:s.at(nz(V(x,y,165.)-C0),h)
@@ -113,7 +117,7 @@ LOOK=[[i%3*600,i//3*600,600,600,a,7,235,141] for i,a in enumerate((0,40,90,150,1
 if __name__=='__main__':
     import trimesh;O=sys.argv[1]
     if len(sys.argv)<3:
-        S=Sculpt(s,ALL,trim=None if os.environ.get('NOTRIM') else trim,step=float(os.environ.get('STEP',.22)),line=line,base=.45);t=S.high();l=reduce(t,int(os.environ.get('TRIS',19000)),None);S.G=None;S.s=None
+        S=Sculpt(s,ALL,trim=None if os.environ.get('NOTRIM') else trim,step=float(os.environ.get('STEP',.22)),line=line,base=.45);S.skin=np.where((S.G[...,1]<1.5)&(abs(S.G[...,0])>10.5)&(S.G[...,2]<153),9.,S.skin);t=S.high();l=reduce(t,int(os.environ.get('TRIS',19000)),None);S.G=None;S.s=None
         for n,x in(('hi',(np.array(t.vertices),np.array(t.faces))),('lo',(np.array(l.vertices),np.array(l.faces))),('S',S)):pickle.dump(x,open(f'{O}_{n}.pkl','wb'))
     else:
         S=pickle.load(open(O+'_S.pkl','rb'));v,f=pickle.load(open(O+'_lo.pkl','rb'));SZ=int(os.environ.get('SIZE',2048));v,n,u,i=unwrap(trimesh.Trimesh(v,f,process=False),SZ);b=bake(S,v,n,u,i,SZ);paint(S,b,O,BLK,.3,(104,112,126),hairs=.06);np.savez(O+'_g.npz',v=v,n=n,u=u,i=i)

@@ -7,7 +7,7 @@ R=2048;Z=np.load('ras.npz');B=np.load('body.npz');nm=[str(x) for x in B['parts']
 rng=np.random.default_rng(7);noi=lambda s,q:(lambda a:(a-a.mean())/a.std())(sum(np.sin(q@(rng.normal(size=3)/s)+rng.uniform(0,6.3)) for _ in range(9)))
 D=json.load(open('site/jopay.json'));H=dict(zip(D['names'],np.array(D['H'],float)))
 T=Z['T'][Z['t']];w=Z['w'].astype(float);bas=np.c_[w];pv=lambda A:(A[T]*w).sum(1)
-C=np.zeros((n,3));hh=np.zeros(n);RO=np.full(n,.85);SK=np.array([168,117,72.])
+C=np.zeros((n,3));hh=np.zeros(n);RO=np.full(n,.85);SK=np.array([156,110,71.])
 # ---- skin: one warm brown, redder where blood is near, calm noise. Nothing of the painted light of the old picture
 sk=is_('head','arm_l','arm_r','leg','chest','hips','leg_cap');v=V[sk];C[sk]=SK*(1+.020*noi(6,v)+.006*noi(1.6,v))[:,None];RO[sk]=.60
 cb=is_('chest','head');q_=V[cb]-[0,0,1.9];X_=np.abs(q_[:,0]);zc_=np.interp(X_,[1.2,3,5.5,8,11],[114.4,114.8,116.,117.6,118.6]);m_=sm((X_-1.0)/1.2)*sm((11.5-X_)/3)*sm((-q_[:,1]-1.0)/2.);d_=q_[:,2]-zc_
@@ -39,7 +39,7 @@ for q in 'lr':
 # ---- face
 W=HD['V'];tag=np.array([str(t) for t in HD['tag']]);ht=[str(t) for t in np.load('../n43/base.npz')['htag']];row=np.array([int(t.split(',')[1]) if ',' in t else -1 for t in ht]);hm=is_('head');h0=of['head'];CJ=np.array(HD['CJ'],float)
 at=lambda A:pv(np.r_[np.zeros(h0),A,np.zeros(len(B['V'])-h0-len(A))]);ax=np.abs(V[:,0]);fr=hm&(V[:,1]<-6);Zf=137.5+(V[:,2]-142.2)/np.where(V[:,2]<142.2,1.13,1.10);axf=ax/1.16
-blush=np.exp(-(((axf-6.7)/2.9)**2+((Zf-133.4)/1.9)**2))*fr*.55+np.exp(-((axf/2.0)**2+((Zf-133.9)/1.5)**2))*fr*.5+hm*sm((ax-12.2)/1.8)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.6)*.75*(V[:,1]>-4)
+blush=np.exp(-(((axf-6.7)/2.9)**2+((Zf-133.4)/1.9)**2))*fr*.55+np.exp(-((axf/2.0)**2+((Zf-133.9)/1.5)**2))*fr*.5+hm*sm((ax-12.2)/1.8)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.6)*.42*sm((V[:,1]+5.5)/3)
 red+=blush;C[sk]*=1-np.clip(red[sk],0,1)[:,None]*np.array([0,.09,.10])
 # scalp: skin at the forehead and the temples, then the dark of the hair roots
 m=is_('scalp');nn_=T[m]-of['scalp'];RN=37;lv=((nn_//RN)*w[m]).sum(1);az_=np.degrees(np.abs(np.arctan2(V[m,0],-(V[m,1]-2.5))));k=sm((lv-np.interp(az_,[0,60,125,150,180],[2.0,1.6,1.2,.4,.2]))/.8)[:,None];C[m]=SK*(1-k)+np.array([34,30,29.])*k;RO[m]=.8;hs_=np.where(hm&(V[:,2]>130))[0][::9];d_,i_=cKDTree(V[hs_]).query(V[m],k=30);g_=1/(d_+.4);ao[m]=(np.clip(ao[hs_],0,1)[i_]*g_).sum(1)/g_.sum(1)
@@ -47,7 +47,7 @@ import tracep as TR
 MV=V+np.stack([pv(B['PF'][:,k]) for k in range(3)],1);PX=TR.pj(MV)
 import reffacep as RFF
 xz=np.where(hm&(V[:,1]<-3)&(V[:,2]>125)&(V[:,2]<150))[0];mid=sm((7.6-np.abs(V[xz,0]))/1.7);w_=np.maximum(sm((-nr[xz,1]+.05)/.42),mid)*sm((RFF.outline(MV[xz,2])-.3-np.abs(MV[xz,0]))/3.4)*sm((V[xz,2]-126.6)/2.8)*sm((145.6-V[xz,2])/2.);cs=RFF.sample(MV[xz,0],MV[xz,2]);lum=cs.mean(1)
-w_=w_*.86;C[xz]=C[xz]*(1-w_[:,None])+cs*w_[:,None];RFW=np.zeros(n);RFW[xz]=w_
+ao[xz]=np.maximum(ao[xz],ao[xz]+(.8-.8*ao[xz])*sm((-V[xz,1]-3)/6));cs=SK*(np.clip(lum/118.,.3,1.8)**.42)[:,None]*(cs/np.maximum(lum,1)[:,None]/(SK/SK.mean()))**.35;C[xz]=C[xz]*(1-w_[:,None])+cs*w_[:,None];RFW=np.zeros(n);RFW[xz]=w_
 # lips, brows and lashes: painted from the traced lines of the sheet, in the place where the face is in the end
 def shape(o,i_):return TR.field(np.r_[TR.curve(o),TR.curve(i_)[::-1]])
 fc=np.where(fr&(V[:,1]<-6.5)&(np.abs(PX[:,0]-720)<600)&(PX[:,1]>40)&(PX[:,1]<960))[0];p_=PX[fc]
@@ -55,22 +55,22 @@ lx,lu,ll=TR.lips();UE=np.c_[lx,lu];LE=np.c_[lx,ll]
 def lay(d,soft,col,am,off=0.):
     k=(sm((d+off)/soft+.5)*am)[:,None];C[fc]=C[fc]*(1-k)+np.array(col,float)*k;return k[:,0]
 nf_=nr[fc,1]<.25
-q=lay(shape(TR.LIPT,UE)(p_),7,(136,76,46),.85);q2=lay(shape(LE,TR.LIPB)(p_),8,(140,76,44),.80);RO[fc[(q>.3)|(q2>.3)]]=.5
+q=lay(shape(TR.LIPT,UE)(p_),12,(122,72,48),.72);q2=lay(shape(LE,TR.LIPB)(p_),16,(156,96,66),.62);RO[fc[(q>.3)|(q2>.3)]]=.5
 du=np.abs(p_[:,1]-np.interp(p_[:,0],lx,lu));q=lay(shape(UE,LE)(p_),4,(84,42,28),.9)      # the rim behind the lips
 rim=sm((at(((tag=='mouth')&(row==4))*1.)[fc]-.30)/.3)[:,None]*.92;C[fc]=C[fc]*(1-rim)+np.array([80,40,28.])*rim
-for (x_,y_,a_,b_,g_) in((474,790,24,18,.34),(956,790,24,18,.34),(488,793,15,8,.72),(942,793,15,8,.72)):k=(np.exp(-((p_[:,0]-x_)/a_)**2-((p_[:,1]-y_)/b_)**2)*g_)[:,None];C[fc]=C[fc]*(1-k)+np.array([112,58,36.])*k
+for (x_,y_,a_,b_,g_) in((474,790,26,20,.22),(958,790+TR.smile(958),26,22,.26),(488,793,15,8,.5),(942,793+TR.smile(942),15,8,.5)):k=(np.exp(-((p_[:,0]-x_)/a_)**2-((p_[:,1]-y_)/b_)**2)*g_)[:,None];C[fc]=C[fc]*(1-k)+np.array([112,58,36.])*k
 no=np.sqrt(((ax-1.25)/.68)**2+((V[:,2]-136.0)/.36)**2);k=((1-sm((no-.4)/.8))*sm((-nr[:,2]+.10)/.3)*fr*(V[:,1]<-12))[:,None];C=C*(1-.7*k)+np.array([104,56,34.])*.7*k
 # brows: thick and level, a soft arch, thin at the end. Hairs along the brow
 for q_ in 'lr':
-    f_=TR.field(np.r_[TR.curve(TR.BROW[q_][0]),TR.curve(TR.BROW[q_][1])[::-1]]);s_=1 if q_=='l' else -1;u_=(p_[:,0]-715)*s_;hair=.5+.5*np.sin(p_[:,1]*.17-u_*.10+1.1*np.sin(u_*.045));dt=f_(p_);lay(dt,10+8*sm((135-u_)/40),(62,38,27),.94,off=(hair-.5)*1.2);k=fc[dt>0];C[k]*=(.97+.06*hair[dt>0])[:,None];RO[k]=.8
+    f_=TR.field(np.r_[TR.curve(TR.BROW[q_][0]),TR.curve(TR.BROW[q_][1])[::-1]]);s_=1 if q_=='l' else -1;u_=(p_[:,0]-715)*s_;hair=.5+.5*np.sin(p_[:,1]*.17-u_*.10+1.1*np.sin(u_*.045));dt=f_(p_);lay(dt,17+12*sm((135-u_)/40),(58,38,29),.92,off=(hair-.5)*3-3);k=fc[dt>0];C[k]*=(.97+.06*hair[dt>0])[:,None];RO[k]=.8
 for sx,q in((1,'l'),(-1,'r')):
     m=np.where(tag=='eye'+q)[0];ed=m[row[m]==3];c0=CJ*[sx,1,1];an=np.arctan2(W[ed,2]-c0[2],(W[ed,0]-c0[0])*sx);o=np.argsort(an);E=W[ed][o];E=np.r_[E,E[:1]];S=np.concatenate([E[i]+(E[i+1]-E[i])*np.linspace(0,1,12,False)[:,None] for i in range(len(E)-1)]);j=np.where(fr&(V[:,0]*sx>1.5)&(ax<12.6)&(np.abs(V[:,2]-c0[2])<4.0))[0];dd,ii=cKDTree(S).query(V[j]);s=S[ii];lnz=136.34+(s[:,0]*sx-2.86)*.22;upp=sm((s[:,2]-lnz-.10)/.35);xo=np.clip((s[:,0]*sx-5.7)/2.85,-1,1)
     ball=at(((tag=='ball'+q)*1.))[j]>.5;jj=j[~ball];p2=PX[jj];up_=TR.curve(TR.EYE[q]['up']);lo_e=TR.curve(TR.EYE[q]['lo']);da=TR.field(np.r_[TR.curve(TR.LASH[q]),up_[::-1]])(p2);op=TR.field(np.r_[up_,lo_e[::-1]])(p2);mid_=np.interp(p2[:,0],*(up_[np.argsort(up_[:,0])].T))
     lw_=np.interp(p2[:,0],*(lo_e[np.argsort(lo_e[:,0])].T));tp=sm(((mid_+lw_)/2-p2[:,1])/8+.5);k=np.maximum(sm(da/5+.5),sm(op/4+.8)*tp)[:,None]*.95;C[jj]=C[jj]*(1-k)+np.array([62,32,20.])*k;RO[jj[k[:,0]>.4]]=.7;ri=at(((tag=='eye'+q)&(row==4))*1.)[jj];k=np.maximum(np.exp(-(np.clip(-op,0,99)/7)**2)*(1-tp)*(1-k[:,0])*.42,sm((ri-.15)/.3)*.85)[:,None];C[jj]=C[jj]*(1-k)+np.array([112,62,40.])*k
-    e=j[ball];r=nz(V[e]-c0);RR=float(HD['RJ'])/1.14;x_,zz=r[:,0]*RR,r[:,2]*RR-(142.36-c0[2])/1.14;ro=np.where(r[:,1]<0,np.hypot(x_,zz),3);an=np.arctan2(zz,x_);ec=np.array([176,160,148.])*np.ones((len(e),1));ec*=(1-.50*sm((zz-.10)/1.05)-.30*sm((ro-1.65)/1.3))[:,None]*np.array([1,.985,.97]);IR=1.60;fib=.5+.5*np.sin(an*25+2.1*np.sin(an*7));g=np.clip((zz+IR)/(2*IR),0,1)[:,None];ic=np.array([128,78,18.])*(1-g)+np.array([64,38,16.])*g;ic*=(.92+.14*fib*np.clip(ro/IR,0,1))[:,None];ic*=1-.42*sm((ro-1.34)/.30)[:,None];ic=ic+(np.array([46,25,14.])-ic)*(.90*sm((.95-ro)/.22))[:,None];ec=ec+(np.array([160,96,70.])-ec)*(.75*sm((-x_*np.sign(c0[0])-2.05)/.45))[:,None];k=sm((IR-ro)/.16)[:,None];ec=ec*(1-k)+ic*k
+    e=j[ball];r=nz(V[e]-c0);RR=float(HD['RJ'])/1.14;x_,zz=r[:,0]*RR,r[:,2]*RR-(142.36-c0[2])/1.14;ro=np.where(r[:,1]<0,np.hypot(x_,zz),3);an=np.arctan2(zz,x_);ec=np.array([176,160,148.])*np.ones((len(e),1));ec*=(1-.50*sm((zz-.10)/1.05)-.30*sm((ro-1.65)/1.3))[:,None]*np.array([1,.985,.97]);IR=1.60;fib=.5+.5*np.sin(an*25+2.1*np.sin(an*7));g=np.clip((zz+IR)/(2*IR),0,1)[:,None];ic=np.array([98,58,22.])*(1-g)+np.array([50,30,16.])*g;fib=.5+(fib-.5)*.45;ic*=(.92+.14*fib*np.clip(ro/IR,0,1))[:,None];ic*=1-.42*sm((ro-1.34)/.30)[:,None];ic=ic+(np.array([46,25,14.])-ic)*(.90*sm((.95-ro)/.22))[:,None];ec=ec+(np.array([160,96,70.])-ec)*(.75*sm((-x_*np.sign(c0[0])-2.05)/.45))[:,None];k=sm((IR-ro)/.16)[:,None];ec=ec*(1-k)+ic*k
     for hx,hz,hr,am in((-.62,.40,.21,.94),(.55,-.60,.10,.10)):k=sm((hr-np.hypot(x_-hx,zz-hz))/.07)[:,None]*am;ec=ec*(1-k)+np.array([246,238,226.])*k
     C[e]=ec;RO[e]=.25;ao[e]=1
-for (x_,y_,a_,b_,g_,c_) in((486,792,9,6,.95,(78,42,28)),(944,792,9,6,.95,(78,42,28))):k=(sm(1.5-np.sqrt(((p_[:,0]-x_)/a_)**2+((p_[:,1]-y_)/b_)**2))*g_*(at(np.char.startswith(tag,'ball')*1.)[fc]<.5))[:,None];C[fc]=C[fc]*(1-k)+np.array(c_,float)*k
+for (x_,y_,a_,b_,g_,c_) in((486,792,7,5,.7,(78,42,28)),(944,792+TR.smile(944),7,5,.7,(78,42,28))):k=(sm(1.5-np.sqrt(((p_[:,0]-x_)/a_)**2+((p_[:,1]-y_)/b_)**2))*g_*(at(np.char.startswith(tag,'ball')*1.)[fc]<.5))[:,None];C[fc]=C[fc]*(1-k)+np.array(c_,float)*k
 te=np.where(is_('teeth'))[0];p3=PX[te];xx=(p3[:,0]-715)/215;u3,l3=np.interp(p3[:,0],lx,lu),np.interp(p3[:,0],lx,ll);k=np.clip(1-np.abs(xx*1.08)**1.8,0,1)*sm((p3[:,1]-u3+2)/26);C[te]=np.array([104,58,46.])+(np.array([190,160,144.])-np.array([104,58,46.]))*k[:,None];RO[te]=.35;ao[te]=1
 # the underside of the jaw lies in shadow, as on the sheet, so there is one jaw line and no second one
 k=hm*sm((-nr[:,2]-.22)/.55)*sm((130.4-V[:,2])/2.)*sm((V[:,2]-121.5)/2.5)*sm((11-np.abs(V[:,0]))/2)*.30;C*=1-k[:,None]*np.array([.85,1.,1.05])
@@ -186,7 +186,7 @@ acc[:,0]+=.5*acc[:,8];acc*=(~cu)[:,None];F9[m]=acc;F9=np.clip(F9,-.6,.6)
 # ---- to the sheet
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
-er=hm*sm((ax-12.3)/1.6)*(V[:,1]>-4)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.8);C*=1-(er*.45*sm((.86-np.clip(ao,0,1))/.45))[:,None]*np.array([.75,1,1.05]);AOs=np.clip(ao,0,1);sd_=hm*sm((V[:,2]-138)/3)*sm((V[:,1]+7)/2)*(1-er);AOs=np.maximum(AOs,.74*sd_);AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);soft=hm*sm((-V[:,1]+1)/8.5);ey=soft*np.exp(-(((ax-6.3)/4.0)**2+((V[:,2]-142.9)/3.0)**2)**2);AOs=AOs+(1-AOs)*.45*soft;AOs=AOs+(1-AOs)*np.maximum(.72*ey,.85*RFW);AOs=np.where(is_('strap_b'),.35+.65*AOs,np.where(is_('band_w','band_r'),1.,AOs));sh=(.62+.38*np.clip(AOs/.92,0,1))
+er=hm*sm((ax-12.3)/1.6)*(V[:,1]>-4)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.8);C*=1-(er*.16*sm((.86-np.clip(ao,0,1))/.45))[:,None]*np.array([.75,1,1.05]);AOs=np.clip(ao,0,1);sd_=hm*sm((V[:,2]-138)/3)*sm((V[:,1]+7)/2)*(1-er);AOs=np.maximum(AOs,.74*sd_);AOs=np.where(is_('scalp'),np.maximum(AOs,.90),np.where(is_('head')&(V[:,2]>147),np.maximum(AOs,.86),np.maximum(AOs,.62*er)));soft=hm*sm((-V[:,1]+1)/8.5);ey=soft*np.exp(-(((ax-6.3)/4.0)**2+((V[:,2]-142.9)/3.0)**2)**2);AOs=AOs+(1-AOs)*.45*soft;AOs=AOs+(1-AOs)*np.maximum(.72*ey,.85*RFW);AOs=np.where(is_('strap_b'),.35+.65*AOs,np.where(is_('band_w','band_r'),1.,AOs));sh=(.62+.38*np.clip(AOs/.92,0,1))
 cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.18*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
 Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
