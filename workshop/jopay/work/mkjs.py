@@ -1,5 +1,5 @@
 """writes jopay.js: the cloth of shirt and shorts is the one of hero 3; new are hair, creature bag and strap"""
-s=open('../ing/inggo.js').read()
+s=open('../fin/ing/inggo.js').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:100]);s=s.replace(a,b)
@@ -20,7 +20,7 @@ r("this.bones(B,dt,gz);this.chin(dt);","this.bones(B,dt,gz);this.sway(dt);")
 r("r<1004","r<D_NT",2);r("row[a]<1004&&row[b]<1004","row[a]<D_NT&&row[b]<D_NT");r("if(!T.lp){","if(!T.lp){const D_NT=this.D.nt;")
 cut("    // the towel rides on the shirt","    C.G=A=>new")
 cut("    for(const[i,k,w]of C.rope)","    // soft floor")
-r("    this.swing(dt)}\n","    this.band(dt);this.lock(dt)}\n")
+r("this.swing(dt)}\n","this.band(dt);this.lock(dt)}\n")
 cut("  // the ribbons: two chains","  // how far head, ear and neck reach","")
 cut("  // how far head, ear and neck reach","  // what a ribbon can touch","")
 r("// what a ribbon can touch below the head","// what the hair can touch below the head")
