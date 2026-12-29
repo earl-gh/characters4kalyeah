@@ -56,7 +56,8 @@ def face(v):
     q-=.13*np.exp(-((ax-4.15)/.6)**2-((z+7.92)/.5)**2);q+=.13*np.exp(-((ax-5.1)/1.1)**2-((z+7.4)/1.4)**2)                       # corner of the mouth
     q-=.13*np.exp(-(ax/2.4)**2-((z+10.5)/.7)**2);q+=.14*np.exp(-(ax/2.6)**2-((z+12.0)/1.8)**2)           # under the lip, chin
     q+=.62*np.exp(-((ax-5.6)/2.6)**2-((z+5.4)/2.5)**2)                        # cheek
-    q+=.20*np.exp(-((ax-4.2)/2.9)**2-((z-3.0)/1.1)**2)*(1-g(ax,1.2)*.6)          # brow
+    q+=.11*np.exp(-((ax-4.6)/3.0)**2-((z-3.3)/1.7)**2)*(1-g(ax,1.2)*.6)          # brow
+    q+=.12*np.exp(-(ax/4.5)**2-((z-4.8)/2.8)**2);q-=.05*np.exp(-(ax/1.8)**2-((z-.1)/1.7)**2)      # brow a touch forward, root of the nose a touch back
     y2=y-q*fr
     # eyes: lids lie on the ball, a soft fold above, a small step at the edge
     e=eye(ax,z);near=(ax>1.4)&(ax<10.4)&(y<7);k=np.where(near,sm((e+2.3)/2.05),0)*sm((ax-1.5)/1.6)*(1-sm((ax-8.3)/2.0));lid=1.25*np.maximum(ax-8.2,0)+ball(np.clip(ax,2.9,8.2),np.clip(z,dn(np.clip(ax,2.75,8.4))-.35,up(np.clip(ax,2.75,8.4))+.45),ER+.24);y3=y2+(lid-y2)*k
@@ -71,10 +72,10 @@ def ears():
     for _ in range(3):M=M.subdivide_loop(1)
     return np.array(M.vertices),np.array(M.faces)
 def build():
-    v,t=base();v=smooth(v,t,6);v=face(v);jz=np.interp(v[:,1],[1,7,16],[-14.,-12.6,-10.5]);w=(g(v[:,2]-jz,1.5)*sm((v[:,1]-2)/3));w=np.maximum(w,1-sm((v[:,2]+13.3)/1.5));w=np.maximum(w,sm((v[:,2]-14.6)/1))[:,None];v=v+(smooth(v,t,250)-v)*sm((v[:,2]-15.2)/.6)[:,None];v=v+(smooth(v,t,90)-v)*w;v=smooth(v,t,5);ev,et=ears();c=ev.mean(0);ev[:,0]=np.where(ev[:,0]>10.6,10.6+(ev[:,0]-10.6)*.84,ev[:,0]);ev=ev+[-.1,.25,-.75];ev[:,2]=np.where(ev[:,2]<-3,-3+(ev[:,2]+3)*1.08,ev[:,2]);ev[:,0]-=1.1*sm((10.75-ev[:,0])/.8)
+    v,t=base();v=smooth(v,t,6);v=face(v);jz=np.interp(v[:,1],[1,7,16],[-14.,-12.6,-10.5]);w=(g(v[:,2]-jz,1.5)*sm((v[:,1]-2)/3));w=np.maximum(w,1-sm((v[:,2]+13.3)/1.5));w=np.maximum(w,sm((v[:,2]-14.6)/1))[:,None];v=v+(smooth(v,t,250)-v)*sm((v[:,2]-15.2)/.6)[:,None];v=v+(smooth(v,t,90)-v)*w;v=smooth(v,t,5);ev,et=ears();c=ev.mean(0);ev[:,0]=np.where(ev[:,0]>10.6,10.6+(ev[:,0]-10.6)*.76,ev[:,0]);ev=ev+[-.1,.25,-.75];ev[:,2]=np.where(ev[:,2]<-3,-3+(ev[:,2]+3)*1.08,ev[:,2]);ev[:,0]-=1.1*sm((10.75-ev[:,0])/.8)
     # rim of the ear melts into the head
     from scipy.spatial import cKDTree
-    e=np.sort(np.r_[et[:,[0,1]],et[:,[1,2]],et[:,[2,0]]],1);uq,ct=np.unique(e,axis=0,return_counts=True);rim=np.unique(uq[ct==1]);k=cKDTree(v);d,_=cKDTree(ev[rim]).query(ev);ds,ix=k.query(ev);w=(1-sm(d/1.3))[:,None];ev=ev+(v[ix]-[.10,0,0]-ev)*w;ev=smooth(ev,et,3);e2=smooth(ev,et,40);w=np.maximum(1-sm((d-.5)/1.0),0)[:,None];ev=ev+(e2-ev)*w;pass
+    e=np.sort(np.r_[et[:,[0,1]],et[:,[1,2]],et[:,[2,0]]],1);uq,ct=np.unique(e,axis=0,return_counts=True);rim=np.unique(uq[ct==1]);k=cKDTree(v);d,_=cKDTree(ev[rim]).query(ev);ds,ix=k.query(ev);w=(1-sm(d/1.3))[:,None];ev=ev+(v[ix]-[.10,0,0]-ev)*w;ev=smooth(ev,et,3);e2=smooth(ev,et,40);nn=np.zeros_like(ev);fc=np.cross(ev[et[:,1]]-ev[et[:,0]],ev[et[:,2]]-ev[et[:,0]]);[np.add.at(nn,et[:,a],fc) for a in range(3)];nn/=np.linalg.norm(nn,axis=1)[:,None]+1e-9;sg=np.sign((nn[:,0]*(ev[:,0]-ev[:,0].mean())).sum());w=(1-sm((d-.5)/1.0))[:,None];bk=(sm((nn[:,1]*sg-.1)/.4)*sm((ev[:,1]-11)/.8));bk=smooth(np.c_[bk,bk,bk],et,6,.5,True)[:,:1]*sm((d-.25)/.9)[:,None];ev=ev+(e2-ev)*w;ev=ev+(smooth(ev,et,120,.5,True)-ev)*bk*.85;pass
     v=v+(smooth(v,t,130,.5,True)-v)*np.maximum((1-sm((v[:,2]+12.7)/1.2))*(1-sm((v[:,1]-4)/3)),sm((v[:,2]-13.5)/1.5))[:,None]
     V=np.r_[v,ev,ev*[-1,1,1]];T=np.r_[t,et+len(v),et[:,::-1]+len(v)+len(ev)];return V,T,len(v)
 if __name__=='__main__':
