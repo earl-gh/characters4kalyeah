@@ -1,0 +1,44 @@
+# Oriang, progress card
+
+Restarted on 2026-12-29 with `references/workflow.md`. The first version stays as the old version, to compare and to take solved parts from. The user found it clearly worse than the first three heroes.
+
+| Part | State | Tries | Number | Accepted file | Seen by the user |
+|---|---|---|---|---|---|
+| 0 Fault map and targets | done | 1 | side view: ear to nose angle 25 in the old version, target 28.8 | this page, `work/prof.py` | in the board |
+| 0 Beauty board, approved | waits for the user | 1 | | private, not in the repo | sent |
+| 1 Gray shape and frame of the head, approved | open | | | | |
+| 1 Net | open | | | | |
+| 1 Rig, big parts to fingers | open | | | | |
+| 1 Skin | open | | | | |
+| 1 Collision shapes | open | | | | |
+| 2 Hair | open | | | | |
+| 3 Face match, blink, aim | open | | | | |
+| 4 List of items, confirmed | open | | | | |
+| 5 All moves, fully dressed | open | | | | |
+| 6 Game files, git, lessons | open | | | | |
+
+## Fault map of the old version
+
+| Part | Fault | Cause | Step |
+|---|---|---|---|
+| Face, side | Pushed forward, no nose base, chin falls away | Depth was guessed, only the front was traced | 1 |
+| Face, front | Puffy, sleepy eyes, flat | Lids too low, almost no painted shade, no score rounds | 1 and 3 |
+| Neck, shoulder, armpit | Never measured against the sheet | Steps of the skill were left out | 1 |
+| Body net | Gate ran after the paint | Wrong order | 1 |
+| Hair | Blunt blocks in the fringe, ends like ropes | Many equal thin locks instead of few full waves | 2 |
+| Skirts | Too bright, print looks like clip art, few gathers | Flat vector shapes, no gathers in the shape | 4 |
+| Shirt | Almost empty | Folds without a cause left out, none with a cause put in | 4 |
+| Sash | Looks like gray noise | Weave too strong, plaid too weak | 4 |
+
+## Targets
+
+- Look: the character sheet. Mood, appeal, skin and shade: the beauty board.
+- Expression: calm, warm, sure. Vibe: a steady protector. Never sleepy, puffy, doll-like, angry or adult.
+- Skin: one small step deeper than Jumong and Inggo.
+- Side view: `work/prof.py`, heights from the sheet, depth from `profile-study.md`.
+
+## Solved parts to take over after a new check
+
+- The layer order of clothes and the strap under the sash, front and back (`LAYERS.md`). The black bag hangs a little behind the hip, decided by the user.
+- Skirts, sash, strap and bag in motion. Equal speed and jump. Slingshot clear of the face with `il`, `fl` and the new number `fr` (`work/corep.py`), which leaves the other heroes as they are.
+- Black bag and its texture.
