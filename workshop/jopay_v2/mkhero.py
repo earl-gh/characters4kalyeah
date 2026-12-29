@@ -25,6 +25,11 @@ R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B
 R("this.bones(B,dt,gz);","B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);")
 R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.lining();this.strap();this.hipin();this.tuck();this.layhair()")
 R("bpk:.45","bpk:.6");R("pull:1};C.neck","pull:0};C.neck")
+# her shorts are short: when the thigh comes up the front has slack and goes along toward the knee, so the cuff shows in front of the tee
+R("*sm(cl((82-z)/10,0,1))}}","*sm(cl((82-z)/10,0,1))+t[c]*fk2*sm(cl((4-S.p0[j+1])/9,0,1))*sm(cl((82-z)/13,0,1))}}")
+R("bk=mv(this.R[X['thigh_'+q]],[0,1,0]);","bk=mv(this.R[X['thigh_'+q]],[0,1,0]),fk2=sm(cl((Math.atan2(-tp[1],-tp[2])/D2-35)/50,0,1))*4.6+sm(cl((Math.atan2(-tp[1],-tp[2])/D2-75)/40,0,1))*5.5;")
+# she wears sleeves: like the first hero, no web of skin at the armpit (it blew the upper arm up by 42 percent)
+R("wi:14,cdp","wi:0,cdp")
 # methods still needed from the third hero and from the first
 chin=next(l for l in I if l.startswith('  chin(dt)'))
 a=next(i for i,l in enumerate(N) if l.startswith('  arms(dt)'));b=next(i for i,l in enumerate(N) if l.startswith('  // the berry pouch: one stiff'));arms='\n'.join(N[a:b])

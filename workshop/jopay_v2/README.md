@@ -18,4 +18,17 @@ Decided by the user: the bag hangs beside her, and because the strap pulls, its 
 
 `all.sh` runs everything after a change: `rask.py` (rays), `mkpaint.py` (writes `paintk.py`, the paint), `mkhero.py` (writes `jopay.js`, the motion class, from the class of the third hero, the hair of the first and `bagswing.js`), `pagek.py` (the page). `film.py` turns the film light round: it finds the paint that looks like the sheet under that light. `see.js` takes pictures of any moment of any clip.
 
-Open: moves are not checked yet, a far version of the bag is missing.
+## Body: use what the first three heroes solved
+
+Shoulder, elbow, wrist, knee and ankle, armpit, light and head shape were solved on Narda, Jumong and Inggo. Do not invent new steps for them. What was wrong here, and how it was found:
+
+- The page was built from an old copy without `tone.js` and `armpit.js`. Hard light made every fold look carved. `pagek.py` now takes both.
+- `legprof.py` compares the leg ring by ring: her calf began too wide right under the knee.
+- The elbow of the original sits too high (forearm 1.12 of the upper arm, the others 0.77 to 0.91). `fitj.py` sets 0.86.
+- Extra smoothing of the legs took kneecap and shin away. It is out.
+- The armpit web of the bare shoulder class blew the upper arm up by 42 percent. She wears sleeves, so there is none, as on Narda.
+- `jelly.js` tests if a limb is firm in a move. Forearm and shin must read 1.00.
+- `headsil.py` lays head and hair of all four over each other. `hairfit.py` brings the hair to 3 cm off the skull behind, closes it at the nape and gives it the width of the sheet. `scalpj.py` makes the skull full and round.
+- Hair shadow of the sheet is not skin. `headpaint.py` takes over the brow only, not the gray around it.
+
+Open: the cuff slips under the tee in the knee slide, a far version of the bag is missing.

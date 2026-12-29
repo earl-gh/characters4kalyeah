@@ -15,6 +15,9 @@ for n in names:
     if n.endswith('_l'):
         r=n[:-1]+'r';p=((Ho[n]-[X0,0,0])+(Ho[r]-[X0,0,0])*mir)/2;H[n]=p;H[r]=p*mir
     elif not n.endswith('_r'):H[n]=Ho[n]-[X0,0,0]*np.array([1,0,0]);H[n][0]=0 if n!='pouch_swing' else H[n][0]
+# the elbow of the original sits too high: forearm 1.12 of the upper arm, on the first three heroes 0.77 to 0.91. Shoulder and wrist stay, the elbow goes to 0.86
+for q,s_ in(('l',1),('r',-1)):
+    U_,E_,W_=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));d_=W_-U_;T_=np.linalg.norm(d_);d_=d_/T_;b_=E_-U_;b_=b_-d_*(b_@d_);H['lowerarm_'+q]=U_+d_*T_*.5376+b_*.95
 fr=lambda d,n:(lambda d,n:np.c_[d,n,np.cross(d,n)])(*(lambda d,n:(nz(d),nz(n-nz(d)*(n@nz(d)))))(np.asarray(d,float),np.asarray(n,float)))
 RH={};MP={};FW,FL,FZ=1.40,1.24,1.0;FA=.485;FO=np.zeros(3);SC=np.array([25.7,-2.2]);SN=np.array([16.9,-3.2])      # foot: across, along, up, direction and place, found on his own feet and soles
 KH=1.40      # his hands are larger than hers, everything of the hand grows together
@@ -86,10 +89,9 @@ def body():
         old=np.array([mr(OV,leg(s),z,'far') if z<62 else np.nan for z in zz]);new=np.array([mr(V,Tn,z,'far') for z in zz]);g=np.interp(zz,zz[np.isfinite(old)],old[np.isfinite(old)]);
         if q=='l':print('leg radius old',old.round(1).tolist(),'new',new.round(1).tolist())
         from scipy.interpolate import PchipInterpolator as PC
-        tg=np.where(np.isfinite(old),old,new);k_=tg/new;k_=np.convolve(np.pad(k_,1,'edge'),[.25,.5,.25],'valid');k_=np.where(zz>66,k_[np.argmin(np.abs(zz-64))],k_);k_=k_*(1-.085*np.exp(-((zz-25)/10)**2)+.07*sm((zz-46)/8));m=(V[:,0]*s>0)&(V[:,2]>15)&(V[:,2]<67);f=np.interp(V[m,2],zz,k_);c=ax(V[m,2]);V[m]=c+(V[m]-c)*np.c_[f,f,np.ones(len(f))]
+        tg=np.where(np.isfinite(old),old,new);k_=tg/new;k_=np.convolve(np.pad(k_,1,'edge'),[.25,.5,.25],'valid');k_=np.where(zz>66,k_[np.argmin(np.abs(zz-64))],k_);k_=k_*(1-.06*np.exp(-((zz-25)/10)**2)+.07*sm((zz-46)/8));m=(V[:,0]*s>0)&(V[:,2]>15)&(V[:,2]<67);f=np.interp(V[m,2],zz,k_);c=ax(V[m,2]);V[m]=c+(V[m]-c)*np.c_[f,f,np.ones(len(f))]
     zk=np.exp(-((V[:,2]-43.5)/5)**2)[:,None]
     for _ in range(8):V=V+.45*zk*(G@V-V)
-    for _ in range(16):V=V+.5*sm((V[:,2]-15)/4)[:,None]*sm((46-V[:,2])/6)[:,None]*(G@V-V);V=V-.51*sm((V[:,2]-15)/4)[:,None]*sm((46-V[:,2])/6)[:,None]*(G@V-V)
     # both legs exactly the same: the mean of a point and its partner
     k=cKDTree(V*mir).query(V);p=k[1];ok=k[0]<1.2;V=np.where(ok[:,None],(V+V[p]*mir)/2,V);
     # her shorts are short: the fork of the legs goes up under them
