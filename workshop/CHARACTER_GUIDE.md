@@ -1512,7 +1512,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 
 - **One net for the upper body [U] [M].** Chest, neck and shoulders are one net of quads, laid on the original surface. The arms join it at a closed ring under the shirt. Both sides of that ring use one rule for how the skin moves under the cloth. With two rules the ring opens 2.7 cm when the arm lifts, with one rule it stays at 0.
 - **A mesh gate before the paint [U] [M].** `meshq.py` prints for each part the share of quads, thin faces, corner angles, bent faces, poles, loose points and edges with three faces. A part goes to the paint only after it passes, or with a written reason. Narrow turned in edges and the tips of hair locks stay thin on purpose.
-- **Spiky hair, lock by lock [M].** A remesh of the whole hair rounds the tips off. Each lock gets its own clean tube of quads along its middle line, on a smooth cap. A scalp part goes from the open ring of the skin up under the hair, so no gap shows above the ear or at the temple.
+- **Spiky hair, lock by lock [M]. Old way, replaced by the sculpted solid in `hair-cloth-library.md`, part 1b.** A remesh of the whole hair rounds the tips off. Each lock gets its own clean tube of quads along its middle line, on a smooth cap. A scalp part goes from the open ring of the skin up under the hair, so no gap shows above the ear or at the temple.
 - **His pants [U].** Long denim pants, folded up to above the knee. They are not shorts with a cuff. The band shows two folds on top of each other, the pale inside of the denim, the open side seams and the old hem with two rows of thread at the top.
 - **A folded band rides on the leg cloth [M].** Band and leg cloth as two free layers pass through each other in a knee slide. Each point of the band hangs on the 10 nearest places of the leg cloth. With one place per point the edge looks torn.
 - **A knee that comes down in two frames [M].** Points of the cloth stay behind on the wrong side of the leg and one edge stretches to 18 cm. The setting `hard` in `drape.js` takes them back to the guide before the last rounds, and the stretch stays under 4 cm.
@@ -1734,6 +1734,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 43 | 2026-12-29 | Jumong: towel tucked into the back of the collar, hems tied down last, one round thigh under the shorts |
 | 44 | 2026-12-29 | Jumong: towel folds over the real collar top and goes inside, tucked as wide as the part that hangs out |
 | 45 | 2026-12-29 | Jumong and Inggo: stray paint marks taken off ears, jaw, neck and strap skin |
+| 46 | 2026-12-29 | Both skills: every correction of the first three heroes in the first-day list, retopology as an own step, the old rule for short hair replaced |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 
