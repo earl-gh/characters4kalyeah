@@ -20,3 +20,11 @@ open('site/film.html','w').write(s)
 for f in('drape.js','jopay.js'):shutil.copy(f,'site/'+f)
 
 s=open('site/core.js').read();a='c=j==2?X(v[21],0,8)';assert s.count(a)==1;s=s.replace(a,'c=D.stiff?0:j==2?X(v[21],0,8)');a='((this.sh.s==5?1:0)-(this.fE||0))';assert s.count(a)==1;open('site/core.js','w').write(s.replace(a,'((this.sh.s==5?1:this.K.sl.num.fj||0)-(this.fE||0))'))      # her palm is one stiff plate; her guard elbow stays more open on the move, so the slingshot keeps off the face (num.fl degrees, num.fj how much of it)
+# the loose shirt is light: it lifts the berry pouch only a little (JopaySet.pc degrees), the rest of the way the pouch presses the shirt
+s=open('site/narda.js').read()
+def Q(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
+Q("tryp=(x,y,w)=>{const u=x*o[0]","tryp=(x,y,w,sh)=>{const u=x*o[0]");Q("d=an-b+.18/r/D3;if(d>need)need=d}","d_=an-b+.18/r/D3,cp=G.cap||99,d=sh&&d_>cp*.5?cp*.5+cp*.5*(1-Math.exp((cp*.5-d_)/(cp*.5))):d_;if(d>need)need=d}")
+Q("pos[i*3+2]-c[2]);for(let e=0;e<g.q.length;e+=3)","pos[i*3+2]-c[2],D.part[i]=='tank');for(let e=0;e<g.q.length;e+=3)");Q("(pos[a+2]+pos[b+2]+pos[d+2])/3-c[2])}","(pos[a+2]+pos[b+2]+pos[d+2])/3-c[2],D.part[g.q[e]]=='tank')}")
+open('site/narda.js','w').write(s)
