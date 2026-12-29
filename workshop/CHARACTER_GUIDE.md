@@ -1735,6 +1735,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 44 | 2026-12-29 | Jumong: towel folds over the real collar top and goes inside, tucked as wide as the part that hangs out |
 | 45 | 2026-12-29 | Jumong and Inggo: stray paint marks taken off ears, jaw, neck and strap skin |
 | 46 | 2026-12-29 | Both skills: every correction of the first three heroes in the first-day list, retopology as an own step, the old rule for short hair replaced |
+| 47 | 2026-12-29 | The head from the side: study in `references/profile-study.md`, face depth and neck posture, trial on copies |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 
