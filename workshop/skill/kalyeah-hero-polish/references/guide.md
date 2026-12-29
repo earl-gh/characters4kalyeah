@@ -1608,6 +1608,17 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 - `facefix_inggo.py` moves nose, nostrils and lips to the sheet with one smooth field, and paints iris, pupil and eye shine at the place of the sheet. A second big shine on the eye that nobody painted is the light on a glossy eyeball: set its roughness to 232 of 255. Move a nostril whole and press it only a little, a hard press smears the paint. After you paint a part at a set place, measure it again from the picture: a score from the set numbers always says 100.
 - The iris of the sheet is brown, lighter below, with a small soft pupil. A hard gold ring, a big black pupil or a wide white shine from the light are not on it. Paint one small oval glint and keep the eyeball rough, so the light adds no second one.
 
+**Clothes on their own sheet (rounds 1 to 5, all three heroes).**
+
+- Clothes that share the sheet of the body get about a third of the dots they need. Give them an own material group, `wear`, with an own color, normal, roughness and moving fold maps. 16 dots per cm or more keeps thread rows and letters crisp. Tool: `scripts/look/wearsheet.py HERO`.
+- Measure every band and thread row as true distance from the open edge of the cloth, not as height. A band by height gets wide on a slope and thin on a curve.
+- Measure that distance along the cloth. With straight distance through the air, the hem of a sleeve prints a second hem on the shirt beside it. The picture that shows it is the raised arm from the side.
+- A fold needs a cause: armpit, rope, bent hip. Vary length, width and strength between left and right. Many short equal dents look like damage.
+- The red shirt of Inggo has white trim on the neck and the armholes only. The bottom hem is red cloth with two thread rows. The user asks for this.
+- The inside of a light sleeve is lit cloth, not a dark hole. Use a warm shade that starts near the color of the cloth at the edge and falls to about 0.74, 0.66, 0.60 deep inside. Gray inside a white shirt looks dirty.
+- Skin comes through a collar or an armhole when the neck or the arm moves. Do not lift the cloth. Move the hidden skin back 0.4 to 0.65 cm just under the edge (`collarskin.py`, `strapskin.py`), then look at the aim and the run again.
+- Check clothes at stand, run and aim, front, side and back. The stand picture alone hides the sleeve print and the skin at the edge.
+
 ## 19. Open questions and tests to run
 
 | Question | Test |
@@ -1689,6 +1700,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 38 | 2026-12-29 | Straight neck, no step from the shirt code, joined neck edge |
 | 39 | 2026-12-29 | Inggo: shoulder muscle follows the sheet |
 | 40 | 2026-12-29 | All three: armpit lifted under the shoulder joint, ribs no longer follow the arm |
+| 41 | 2026-12-29 | All three: clothes get their own sheet with sewn edges, folds with a cause and soft inside shade |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 

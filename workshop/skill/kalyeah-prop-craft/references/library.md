@@ -83,3 +83,8 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - **A strip twists where it turns over:** the outside direction lies along the line. Give one direction per point.
 - **A tie looks like claws:** the tails are too long and curl. 1 to 1.5 cm, nearly flat.
 - **Tint that is too pale on the hero:** the hero light is stronger than the gray page. Judge the color on the hero.
+
+## Sewn edges on cloth props
+
+- Measure hem, band and thread rows from the open edge, along the cloth. Hem 2.1 cm, rib 1.7 cm, two thread rows about 0.3 cm apart.
+- The inside of light cloth is a soft warm shade, never gray or black.
