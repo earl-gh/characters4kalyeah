@@ -21,9 +21,9 @@ R("V[i*3+2]<83","V[i*3+2]<89");R("V[i*3+2]>61)","V[i*3+2]>73)");R("-76.2)/2.2","
 R("z>68||S.p0","z>80||S.p0");R("(68-z)/15","(80-z)/15");R("(70-z)/10","(82-z)/10")
 R("V[i*3+2]<A[2]-24","V[i*3+2]<A[2]-22")
 R("this.delt();this.pit&&this.pit(dt);this.joint&&this.joint();this.swing(dt)}","this.delt()}")
-R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.creature(dt);this.arms(dt);")
+R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.dt_=dt;this.creature(dt);this.arms(dt);this.yield_(dt);")
 R("this.bones(B,dt,gz);","B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);")
-R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.strap()")
+R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.strap();this.tuck();this.layhair()")
 R("pull:1};C.neck","pull:0};C.neck")
 # methods still needed from the third hero and from the first
 chin=next(l for l in I if l.startswith('  chin(dt)'))
@@ -31,7 +31,7 @@ a=next(i for i,l in enumerate(N) if l.startswith('  arms(dt)'));b=next(i for i,l
 def A_(x,y):
     global arms
     assert arms.count(x)==1,x;arms=arms.replace(x,y)
-A_("r+T.pp-pd(x),","r+T.pp-pd(x),q=='l'?r+1.6-this.offBag(x):0,");A_("o<=T.arm+.1;o+=T.arm/5||99","o<=AM(q)+.1;o+=AM(q)/7");A_("const c=o+f*T.fw","const c=o+(q=='l'?1.1:1)*f*T.fw")
+A_("r+T.pp-pd(x),","r+T.pp-pd(x),q=='l'?r+BS.ar-this.offBag(x):0,");A_("p0*=1-sm(q=='l'?S.wl:S.wr)}","p0*=1-sm(q=='l'?S.wl:S.wr)}let pB=0;if(q=='l')for(const[p,r]of pt)pB=Math.max(pB,r+BS.ar-this.offBag(p));p0=Math.max(p0,pB);Z.g=Z.g||0;Z.g+=(sm(cl(pB/1.2,0,1))-Z.g)*(1-Math.exp(-dt*(pB>.1?30:7)));");A_("const fr0=this.sh?1-sm(q=='l'?this.sh.wl:this.sh.wr):1,","const fr0=Math.max(Z.g,this.sh?1-sm(q=='l'?this.sh.wl:this.sh.wr):1),");A_("o<=T.arm+.1;o+=T.arm/5||99","o<=AM(q)+.1;o+=AM(q)/7");A_("const c=o+f*T.fw","const c=o+(q=='l'?1.1:1)*f*T.fw")
 h0=next(i for i,l in enumerate(N) if l.startswith('class Hair{'));h1=next(i for i,l in enumerate(N) if l.startswith('const mixv3'));hair='\n'.join(N[h0:h1])
 def H_(x,y,n=1):
     global hair
