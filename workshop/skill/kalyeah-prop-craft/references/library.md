@@ -93,9 +93,10 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 
 - **[U]** The wool is stylized, not realistic, made of big parts, soft and fluffy, and white. It must not look like scales, and it must not turn gray. The bag hangs exactly beside her, not in front.
 - **[M]** Tried and rejected: single rounded locks in rows (scales), many slim locks (feathers), 15 thin layers with fine hairs (realistic and gray).
-- **[M]** What works: about 160 fat strands in tufts of two or three, 7 to 8 cm long on a body of 22 cm, sculpted as one volume so that the roots melt together. Tips blunt, every tuft with its own size, lean and bend. The normals come from the volume, so the light is soft.
+- **[U]** Tufts of 7 to 8 cm were too big. The locks have the size of the first version, only soft and fluffy.
+- **[M]** What works: about 210 round locks, 3.5 cm wide and 4 cm long on a body of 22 cm, in even rows that cover everything, sculpted as one volume so that the roots melt together. Tips blunt and a little lifted, every lock with its own size, lean and bend. The normals come from the softened volume.
 - **[M]** White reads as white when the lit parts are 247, 247, 253 and only the folds go to a light lavender. Judge it under the filmic toning of the hero page: a plain viewer burns it out.
-- **[M]** Face, mouth, horns, ears and hoofs are clean grids from `propkit.py` (8,088 triangles). The wool is a reduced sculpt (14,000 triangles), closed, without clean quad rows. A far version is still to be made.
+- **[M]** Face, mouth, horns, ears and hoofs are clean grids from `propkit.py` (8,088 triangles). The wool is a reduced sculpt (18,000 triangles), closed, without clean quad rows. A far version is still to be made.
 - Scripts: `workshop/jopay_v2/bagk.py` (creature) and `woolk.py` (wool).
 
 ## Fluffy bag (Jopay), older attempt: the wishes are from the user, the build is not approved and did not go through the steps of this skill yet
