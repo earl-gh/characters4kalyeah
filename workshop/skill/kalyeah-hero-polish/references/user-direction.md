@@ -140,5 +140,6 @@ All of this was said by the user while Narda was made. The newest decision stand
 - The inside of a sleeve has a subtle, realistic shade.
 - The towel of Jumong is tucked over the back collar and down inside, as wide as the part that hangs out, like parents in the Philippines do it. It is not a cape on the straps. The length of the part that is seen stays.
 - Pictures for the user show everything the hero carries.
+- From the side the face does not look pushed to the front like a duck or an ape, and the jaw is never sharp: a round, soft child jaw.
 - No known fault is left for later. Fix it in the same round.
 - No video until the user asks for one.
