@@ -19,7 +19,7 @@ import hipsj as hips;P['hips']=hips.hips(P,SHN,NT);P['leg_cap']=hips.caps(P);P['
 PFA=np.zeros_like(HD['V'])
 sv_,sf_,su_,SG_=GR['strap_b'];P['strap_b']=(sv_,sf_,*torsoW(sv_,.0,0.))
 for k_ in('band_w','band_r'):P[k_]=GR['bands'][k_][:4]
-import pocket;pocket.CU,pocket.CZ=8.6,75.4;pv_,pf_,pu_=pocket.pockets(P,SHN);P['pocket']=(pv_,pf_,np.tile([names.index('pelvis'),0,0,0],(len(pv_),1)),np.tile([1.,0,0,0],(len(pv_),1)))
+import pocket;pocket.CU,pocket.CZ=7.9,75.4;pv_,pf_,pu_=pocket.pockets(P,SHN);P['pocket']=(pv_,pf_,np.tile([names.index('pelvis'),0,0,0],(len(pv_),1)),np.tile([1.,0,0,0],(len(pv_),1)))
 import slip;SL_=slip.build(P)
 FI_={66:'foot_r',67:'ball_r',74:'foot_l',75:'ball_l'}      # the slippers still count bones as in the original file
 def f4_(i,w):

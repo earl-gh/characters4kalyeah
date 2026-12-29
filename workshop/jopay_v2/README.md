@@ -37,8 +37,16 @@ The bag hangs where the slingshot arm swings back. Springs that push the arm awa
 
 A stiffer arm spring (`la` 55) breaks at 60 frames a second. Leave it at 28.
 
-Open: for about 0.1 s after a shot in the run the arm sinks up to 4 cm into the wool. A far version of the bag is missing.
+Open: a far version of the bag is missing.
 
 Cheeks: the soft shade of the sheet became a gray patch on her right cheek. `headpaint.py` uses plain skin on cheeks and jaw. A faint light line that stays there is sun between two locks of hair, it is gone with cast shadows off.
 
 Hair against shirt: `clipk.js` goes by the nearest point and overstates the depth at folds (2.1 cm). `hairdbg.js` measures to the surface at that worst moment: nothing is more than 1 cm over its rest depth.
+
+Hips: `hipprof.py` measures waist, hip, thigh and knee of all four heroes as parts of the thigh. The hip joints of the original sat 0.77 of a thigh apart, on the first three 0.44 to 0.53, so the legs hung off too wide a pelvis. `narrow()` in `clothj.py` moves both legs in by 2.3 cm as a whole, with sandals and joints, and pelvis and clothes follow up to the waist. Hip joints are now 0.57 of the shoulder joints, as on Narda and Jumong. The shape of the leg is not changed.
+
+Back pockets: over a raised leg the denim stretches to twice its length and pulled the pocket along. `stiff()` in the class keeps the pocket at its size and place. `pock.js` measures it. The inner layer of the pocket lies deeper now, it looked through the front.
+
+Arm after a shot: `clear()` runs after the bag has given way and turns the arm forward at the shoulder, only as far as needed. Deepest point in the measured moves 0.3 cm.
+
+Lips: the sheet draws them almost in skin color. `headpaint.py` puts a natural rose brown inside the outline of the sheet (`LIP`).

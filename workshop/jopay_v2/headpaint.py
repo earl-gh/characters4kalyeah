@@ -3,7 +3,7 @@ from bake import *
 from fit import BS,pn
 from PIL import Image
 sm=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1));nz=lambda v:v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-12)
-FP=np.load('facepic.npy');SKIN=np.array([168,120,75.]);LIFT=1.0
+FP=np.load('facepic.npy');SKIN=np.array([168,120,75.]);LIFT=1.0;LIP=([186,90,66.],.80)
 OZ=np.array([140.72,141.0,141.4,142.4,143.7,145.0,146.4,147.7,149.0,150.3,151.7,154.3,157.0,160,170]);OX=np.array([0,2.3,3.9,5.7,7.65,9.4,10.65,11.6,12.2,12.7,13.0,13.2,13.25,13.2,13.])
 def samp(img,x,z):
     sh=x.shape;n=x.size;k=-n%1024;f=lambda a:np.pad(a.ravel(),(0,k)).reshape(-1,1024).astype(np.float32)
@@ -27,6 +27,10 @@ def face(P,N):
     ed=np.interp(z,[142,146,148.4,151.5,154.5],[2.6,3.6,6.9,6.9,6.0]);w=w*(1-sm((u-ed)/1.5)*sm((155.2-z)/1.4))
     w=w*(1-.30*sm((z-158.9)/.8)*sm((bz-th-z)/.6)*(y<0))      # the lid is a little less red, the light of the page warms it already
     c=b*(1-w[...,None])+f*w[...,None]
+    # the lips: the sheet draws them almost in the color of the skin and in the light of the page they looked pale. Natural rose brown inside the outline of the sheet, its light and dark stay
+    lu=np.interp(x,[-5.2,-4.3,-3,-2,-1.2,0,1,2,3,4,4.7,5.5],[147.55,147.75,148.0,148.25,148.42,148.42,148.6,148.75,148.75,148.6,148.5,148.8]);ld=np.interp(x,[-5.2,-4.4,-3.5,-2,-.8,1,2.2,3.2,4.2,5.0,5.5],[147.5,147.1,146.85,146.55,146.45,146.5,146.75,147.05,147.55,148.2,148.75])
+    lp=sm((lu-z)/.22+.5)*sm((z-ld)/.30+.5)*sm((x+5.3)/.9)*sm((5.6-x)/.9)*(y<-5)*LIP[1];lm=(c@np.array([.3,.59,.11]))/(SKIN@np.array([.3,.59,.11]))
+    c=c*(1-lp[...,None])+lp[...,None]*np.array(LIP[0])*np.clip(.25+.75*lm,.3,1.12)[...,None]
     # the lash line of the sheet: thin at the nose, thick to the outside, ends in a small point
     L=np.array([(602,569),(609,556),(618,545),(630,534),(645,526),(660,522.5),(675,522.5),(688,526),(700,532),(712,535),(723,531)],float);L=np.c_[(L[:,0]-547)/15.1,156.3-(L[:,1]-570)/15.1];q=np.linspace(0,1,120);s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))];s_/=s_[-1];Q=np.c_[np.interp(q,s_,L[:,0]),np.interp(q,s_,L[:,1])+.10]
     d,i=cKDTree(Q).query(np.stack([np.abs(x),z],-1));wd=np.interp(q[i],[0,.1,.4,.75,.9,1],[.03,.10,.20,.30,.24,.02]);k=sm((wd-d)/.10+.5)*(y<-6)*.88

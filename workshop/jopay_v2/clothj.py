@@ -206,6 +206,16 @@ def show(P,fn):
     VV=[];FF=[];C=[];o=0
     for p,q in P.items():VV.append(q[0]);FF.append(np.where(q[1]>=0,q[1]+o,-1));C.append(np.tile(COLV.get(p,(.78,.58,.45)),(len(q[0]),1)));o+=len(q[0])
     out(fn,np.concatenate(VV),np.concatenate(FF),np.concatenate(C))
+HIP=(2.3,.94)
+def narrow(V):
+    """the hip joints of the original sit .77 of a thigh apart, on the first three heroes .44 to .53. Both legs go in as a whole, with sandals and joints, the pelvis and the clothes over it follow in one soft line up to the waist, and the seat is a little less deep"""
+    V=np.array(V,float);x,y,z=V.T;u=np.abs(x);A=1-np.log1p(np.exp((1-u/5.5)/.12))*.12;A=np.clip(A,0,1);B=sm((97-z)/23);k=sm((z-63)/8)*sm((97-z)/12)
+    return np.c_[x-np.sign(x)*HIP[0]*A*B,1.+(y-1.)*(1-(1-HIP[1])*k),z]
 if __name__=='__main__':
     import pickle
-    P=build();SEAMS=P.pop('_seam');pickle.dump(dict(P=P,FI=FI,LMAP=LMAP,ROPEUV=ROPEUV,H=H,RH=RH,KH=KH,names=names,MP=MP,SHN=SHN,NT=NT,RG=RG_,SEAMS=SEAMS,HV=HD['V']),open('parts.pkl','wb'));show(P,'c1.json');print({k:len(v[0]) for k,v in P.items()})
+    P=build();SEAMS=P.pop('_seam')
+    for k_ in P:P[k_]=(narrow(P[k_][0]),*P[k_][1:])
+    for k_ in H:H[k_]=narrow(np.array(H[k_],float)[None])[0] if k_.split('_')[0] in('thigh','calf','foot','ball','pelvis') else H[k_]
+    for k_ in MP:
+        if k_.split('_')[0] in('foot','ball','calf','thigh'):MP[k_]=(MP[k_][0],narrow(np.array(MP[k_][1],float)[None])[0],MP[k_][2])
+    pickle.dump(dict(P=P,FI=FI,LMAP=LMAP,ROPEUV=ROPEUV,H=H,RH=RH,KH=KH,names=names,MP=MP,SHN=SHN,NT=NT,RG=RG_,SEAMS=SEAMS,HV=HD['V']),open('parts.pkl','wb'));show(P,'c1.json');print({k:len(v[0]) for k,v in P.items()})

@@ -75,3 +75,28 @@ open('jopay.js','w').write(s)
 s=open('jopay.js').read()
 J("Z[k+1]+=((Z[k+2]-Z[k])*T.aw*T.aw-Z[k+1]*2*T.aw)*dt","const a_=q=='l'?BS.la:T.aw;Z[k+1]+=((Z[k+2]-Z[k])*a_*a_-Z[k+1]*2*a_)*dt")
 open('jopay.js','w').write(s)
+
+# right after a shot the arm comes down over the bag faster than the springs make room: what is still in the wool goes forward at the shoulder, only as far as needed. Runs after the bag has given way
+s=open('jopay.js').read()
+J("this.arms(dt);this.yield_(dt);","this.arms(dt);this.yield_(dt);this.clear(dt);")
+J("  stiff(Q){" if "  stiff(Q){" in s else "  yield_(dt){","""  clear(dt){const X=this.ix,{P,R}=this,A=P[X.upperarm_l].slice(),Rp=R[X.pelvis],yw=Math.atan2(Rp[3],Rp[0]),W=this.tp.l.map(([b,o])=>sub(add(P[X[b]],mv(R[X[b]],o)),A)),fx=[-Math.cos(yw),-Math.sin(yw),0],in_=g=>{const Q=rot(fx,g);let m=9;for(const w of W)m=Math.min(m,this.offBag(add(A,mv(Q,w))));return m<BS.cg};
+    let g=0;if(in_(0)){let a=0,b=0;while(b<BS.cm&&in_(b))b+=3;a=Math.max(b-3,0);for(let i=0;i<5;i++){const m=(a+b)/2;in_(m)?a=m:b=m}g=b}this.cg=Math.max(g,(this.cg||0)*Math.exp(-dt*BS.cr)-.05);if(this.cg<.05)return;const Q=rot(fx,this.cg);for(let i=X.upperarm_l;i<P.length;i++)if(this.sub(i,X.upperarm_l)){R[i]=mm(Q,R[i]);P[i]=add(A,mv(Q,sub(P[i],A)))}}
+  yield_(dt){""")
+# a back pocket is a stiff double layer: when the seat stretches over a raised leg it keeps its size and its place under the waist
+J("    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;","""    this.stiff(Q);
+    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;""")
+J("  // the pants under the shirt never look out through it","""  stiff(Q){const{pos,nor,V,T}=this,D=this.D,NX=9,NZ=20,ZT=BS.pz;if(!Q.st){const own=this.DP&&this.DP.own||[],TT=this.DP&&this.DP.T||T;Q.st=[];for(const s of[1,-1]){const k=[];let x0=1e9,x1=-1e9,z0=1e9;Q.v.forEach((i,n)=>{const x=V[i*3];if(x*s>0){k.push(n);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,V[i*3+2])}});x0-=.2;x1+=.2;z0-=.2;const g=[],S=[];
+        for(let e=0;e<TT.length;e+=3){const a=TT[e];if((D.part[a]=='shorts'||own[a]===0)&&V[a*3+1]>0&&V[a*3+2]>62&&V[a*3+2]<90&&V[a*3]*s>-3)S.push([a,TT[e+1],TT[e+2]])}
+        for(let u=0;u<NZ;u++)for(let v=0;v<NX;v++){const x=x0+(x1-x0)*v/(NX-1),z=z0+(ZT-z0)*u/(NZ-1);let B=1e9,b=0;for(const t of S){const ax=V[t[0]*3],az=V[t[0]*3+2],ux=V[t[1]*3]-ax,uz=V[t[1]*3+2]-az,vx=V[t[2]*3]-ax,vz=V[t[2]*3+2]-az,d=ux*vz-uz*vx;if(Math.abs(d)<1e-6)continue;let q=((x-ax)*vz-(z-az)*vx)/d,h=((z-az)*ux-(x-ax)*uz)/d;const o=Math.max(0,-q,-h,q+h-1);if(o>.6)continue;const y=V[t[0]*3+1]*(1-q-h)+V[t[1]*3+1]*q+V[t[2]*3+1]*h,e=o*50-y;if(e<B){B=e;b=[t,1-q-h,q,h]}}g.push(b)}
+        const rl=new Float64Array(NZ);for(let u=NZ-2;u>=0;u--){let l=0;for(let v=2;v<NX-2;v++){const p=n=>{const b=g[n];return[0,1,2].map(c=>V[b[0][0]*3+c]*b[1]+V[b[0][1]*3+c]*b[2]+V[b[0][2]*3+c]*b[3])},a=p(u*NX+v),b=p((u+1)*NX+v);l+=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}rl[u]=rl[u+1]+l/(NX-4)}
+        Q.st.push({s,k,x0,x1,z0,g,rl,ok:g.every(b=>b)})}}
+    this.sw=[];for(const o of Q.st){if(!o.ok)continue;const n=NX*NZ,G=new Float64Array(n*3),M=new Float64Array(n*3);for(let i=0;i<n;i++){const[t,a,b,d]=o.g[i];for(let c=0;c<3;c++){G[i*3+c]=pos[t[0]*3+c]*a+pos[t[1]*3+c]*b+pos[t[2]*3+c]*d;M[i*3+c]=nor[t[0]*3+c]*a+nor[t[1]*3+c]*b+nor[t[2]*3+c]*d}}
+      const L=new Float64Array(NZ);for(let u=NZ-2;u>=0;u--){let l=0;for(let v=2;v<NX-2;v++){const a=(u*NX+v)*3,b=a+NX*3;l+=Math.hypot(G[a]-G[b],G[a+1]-G[b+1],G[a+2]-G[b+2])}L[u]=L[u+1]+l/(NX-4)}
+      const st=L[0]/o.rl[0],w=sm(cl((st-1.12)/.3,0,1));this.sw.push([o.s,st,w]);if(w<.01)continue;const r=1+Math.min(st-1,BS.pr);
+      // folds under the pocket are bridged, it never goes below the pants
+      let A=G.slice();for(let q=0;q<4;q++){const E=A.slice();for(let u=0;u<NZ;u++)for(let v=0;v<NX;v++){let c0=0,x=0,y=0,z=0;for(const[a,b]of[[0,1],[0,-1],[1,0],[-1,0]]){const U=u+a,W=v+b;if(U<0||W<0||U>=NZ||W>=NX)continue;const j=(U*NX+W)*3;x+=E[j];y+=E[j+1];z+=E[j+2];c0++}if(c0<4)continue;const j=(u*NX+v)*3;A[j]=.5*E[j]+.5*x/4;A[j+1]=.5*E[j+1]+.5*y/4;A[j+2]=.5*E[j+2]+.5*z/4}}
+      for(let i=0;i<n;i++){const j=i*3,l=Math.hypot(M[j],M[j+1],M[j+2])||1,d=((G[j]-A[j])*M[j]+(G[j+1]-A[j+1])*M[j+1]+(G[j+2]-A[j+2])*M[j+2])/l;if(d>0)for(let c=0;c<3;c++)A[j+c]+=M[j+c]/l*d}
+      const at=z=>{const f=cl((z-o.z0)/(ZT-o.z0),0,1)*(NZ-1),u=Math.min(Math.floor(f),NZ-2),h=(o.rl[u]*(1-f+u)+o.rl[u+1]*(f-u))*r;let e=NZ-2;while(e>0&&L[e]<h)e--;return cl(e+(L[e]-h)/Math.max(L[e]-L[e+1],1e-6),0,NZ-1.001)};
+      const zu=o.zu=new Map;for(const k of o.k){const i=Q.v[k]*3,f=at(V[i+2]),u=Math.floor(f),a=f-u,X=cl((V[i]-o.x0)/(o.x1-o.x0),0,1)*(NX-1),v=Math.min(Math.floor(X),NX-2),b=X-v,j=(u*NX+v)*3,p=[0,0,0],m=[0,0,0];for(let c=0;c<3;c++){const S=F=>(F[j+c]*(1-b)+F[j+3+c]*b)*(1-a)+(F[j+NX*3+c]*(1-b)+F[j+NX*3+3+c]*b)*a;p[c]=S(A);m[c]=S(M)}const l=Math.hypot(...m)||1;for(let c=0;c<3;c++)pos[i+c]+=(p[c]+m[c]/l*(Q.h[k]+BS.pl)-pos[i+c])*w}}}
+  // the pants under the shirt never look out through it""")
+open('jopay.js','w').write(s)
