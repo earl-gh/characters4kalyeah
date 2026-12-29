@@ -50,3 +50,7 @@ Back pockets: over a raised leg the denim stretches to twice its length and pull
 Arm after a shot: `clear()` runs after the bag has given way and turns the arm forward at the shoulder, only as far as needed. Deepest point in the measured moves 0.3 cm.
 
 Lips: the sheet draws them almost in skin color. `headpaint.py` puts a natural rose brown inside the outline of the sheet (`LIP`).
+
+Arms: `armprof.py` measures all four heroes from shoulder to fingertip in arm lengths, `armpic.py` draws the bare arm mesh side by side. The upper arm was a quarter too thin inside the sleeve and the elbow thinner than the arm over it. `armshape()` in `fitj.py` rounds the rings and sets width and depth between the three finished heroes, forearm fullest right below the elbow, narrower wrist. Hand and fingers are not changed.
+
+Shirt at the armpit: some triangles beside the armhole had almost no room in the picture, which smeared into streaks and ticks on the seam. `arap()` in `asmj.py` flattens the four shirt pieces with least stretch.

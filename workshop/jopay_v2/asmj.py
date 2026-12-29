@@ -68,6 +68,20 @@ for i in o_:
 cc=CCs(sp.coo_matrix((np.ones(len(r)),(r,c)),(len(F),len(F))),directed=False)[1];big=collections.Counter(cc[o_]).most_common(3);print('tee pieces',big);m_=V[F].mean(1);lay=np.full(len(F),-1);lay[cc==big[0][0]]=0
 for k_,_ in big[1:]:lay[cc==k_]=2 if m_[cc==k_][:,0].mean()>0 else 3
 ys_=np.interp(m_[:,2],[108,114,134],[CYV,2.2,3.2]);lay[(lay==0)&(m_[:,1]>ys_)]=1
+def arap(V,F,U,it=60):
+    """flat cloth with least stretch: every triangle keeps its true size and shape as well as it can. Starts from U (per face corner), keeps place and turn"""
+    k=np.unique(np.c_[F.ravel(),np.round(U.reshape(-1,2)*1e4)].astype(np.int64),axis=0,return_index=True,return_inverse=True);ix=k[2].reshape(F.shape);W=U.reshape(-1,2)[k[1]].copy();f=np.r_[ix[:,:3],ix[:,[0,2,3]]];g=np.r_[F[:,:3],F[:,[0,2,3]]];P=V[g]
+    e1=P[:,1]-P[:,0];l=np.linalg.norm(e1,axis=1)+1e-9;x=e1/l[:,None];nn=np.cross(e1,P[:,2]-P[:,0]);A=np.linalg.norm(nn,axis=1);y=np.cross(nz(nn),x);R=np.stack([np.zeros((len(g),2)),np.c_[l,0*l],np.c_[((P[:,2]-P[:,0])*x).sum(1),((P[:,2]-P[:,0])*y).sum(1)]],1)
+    q=W[f];s0=np.sign(((q[:,1,0]-q[:,0,0])*(q[:,2,1]-q[:,0,1])-(q[:,2,0]-q[:,0,0])*(q[:,1,1]-q[:,0,1])).sum());R[...,1]*=s0;n=len(W);w=[];E=[(0,1,2),(1,2,0),(2,0,1)]
+    for i,j,o in E:a,b=R[:,i]-R[:,o],R[:,j]-R[:,o];w.append(np.clip((a*b).sum(1)/np.maximum(np.abs(a[:,0]*b[:,1]-a[:,1]*b[:,0]),1e-6),.05,8))
+    L=sp.csc_matrix((np.concatenate([np.r_[c,c,-c,-c] for c in w]),(np.concatenate([np.r_[f[:,i],f[:,j],f[:,i],f[:,j]] for i,j,o in E]),np.concatenate([np.r_[f[:,i],f[:,j],f[:,j],f[:,i]] for i,j,o in E]))),(n,n))+1e-6*sp.eye(n,format='csc')
+    from scipy.sparse.linalg import splu
+    S=splu(L.tocsc());W0=W.copy()
+    for _ in range(it):
+        C=sum(c[:,None,None]*np.einsum('ni,nj->nij',W[f[:,i]]-W[f[:,j]],R[:,i]-R[:,j]) for c,(i,j,o) in zip(w,E));u,_s,v=np.linalg.svd(C);d=np.sign(np.linalg.det(u@v));u[:,:,1]*=d[:,None];M=u@v;B=1e-6*W0
+        for c,(i,j,o) in zip(w,E):h=np.einsum('nij,nj->ni',M,R[:,i]-R[:,j])*c[:,None];np.add.at(B,f[:,i],h);np.add.at(B,f[:,j],-h)
+        W=S.solve(B)
+    return W[ix]
 for k_ in range(4):
     j_=np.where(lay==k_)[0]
     if k_>1:      # a sleeve opens at its under side
@@ -76,6 +90,7 @@ for k_ in range(4):
         u_,t_,W_,au,a3=huv.lscm(V,np.r_[F[j_][:,:3],F[j_][:,[0,2,3]]]);t_=t_[:len(j_)];ix=np.searchsorted(u_,F[j_]);W_=W_.copy()
         # upright: up in space is up in the picture
         g=np.linalg.lstsq(np.c_[V[u_][:,[0,2]],np.ones(len(u_))],W_,rcond=None)[0][1];g/=np.linalg.norm(g);W_=np.c_[W_@[g[1],-g[0]],W_@g];U[j_]=W_[ix]+[k_*100,0];print('tee chart',k_,len(j_),'turned over',int((au<=0).sum()))
+for k_ in range(4):j_=np.where(lay==k_)[0];U[j_]=arap(V,F[j_],U[j_])
 Q_TEE=lay
 # the turned in edge has its own place in the picture, else it paints over the trim
 lp=np.where((F>=NT).any(1))[0];u_,ii_=np.unique(F[lp][F[lp]>=0],return_inverse=True);Fl=np.full((len(lp),4),-1);Fl[F[lp]>=0]=ii_;LU,nc,d_,_=huv.unwrap(V[u_],Fl);LU=LU.reshape(len(lp),4,2);e3=np.linalg.norm(V[F[lp][:,1]]-V[F[lp][:,0]],axis=1).sum();e2=np.linalg.norm(LU[:,1]-LU[:,0],axis=1).sum();U[lp]=LU*(e3/e2)+[600,0];U[lp]+=[0,0];print('lip charts',nc);UV['tank']=U

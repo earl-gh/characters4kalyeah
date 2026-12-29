@@ -61,6 +61,29 @@ def press(V,F,ja,jb,Ts,t0,t1,it=10,fade=.12,twoside=True):
     for _ in range(it):n=G@(dl*w);m=G@w;w2=np.maximum(w*.999,m);dl=np.where(w>0,.4*dl+.6*np.where(m>0,n/np.maximum(m,1e-9),dl),np.where(m>0,n/np.maximum(m,1e-9),0));w=(w2>1e-6).astype(float)
     g=sm((t-t0)/fade)*sm((t1-t)/fade);return V+nz(d)*(dl*g)[:,None]
 FI={};LMAP={}      # which template face and point every face and point comes from
+# width and depth of the arm from shoulder to wrist as parts of the arm length, between the three finished heroes: elbow no thinner than the arm over it, the forearm swells right below it, a real wrist
+AT=np.array([.30,.45,.60,.75,.90,1.0,1.1,1.2,1.35,1.5,1.65,1.8,1.9,2.0,2.08,2.25]);AWI=np.array([.180,.176,.174,.172,.171,.174,.179,.180,.171,.158,.142,.123,.108,.097,.103,0]);ADE=np.array([.212,.207,.203,.196,.182,.177,.182,.183,.174,.161,.149,.136,.127,.136,.184,0])
+def armshape(V,F,q):
+    """round, dent free rings along the bones. Each ring is a soft curve of three waves, the rings change slowly along the arm"""
+    from scipy.interpolate import BSpline,PchipInterpolator as PC
+    U,E,W=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));l1,l2=np.linalg.norm(E-U),np.linalg.norm(W-E);L=l1+l2;d1,d2=(E-U)/l1,(W-E)/l2
+    # the middle line bends softly at the elbow
+    tt=np.linspace(-.2,2.5,271);C=np.where((tt<1)[:,None],U+(tt*l1)[:,None]*d1,E+((tt-1)*l2)[:,None]*d2);K=np.exp(-.5*(np.arange(-30,31)/11.)**2);K/=K.sum();Cs=np.stack([np.convolve(np.pad(C[:,c],30,'reflect',reflect_type='odd'),K,'valid') for c in range(3)],1);TG=nz(np.gradient(Cs,axis=0))
+    def loc(V):
+        j=cKDTree(Cs).query(V)[1];t=tt[j]+np.einsum('ij,ij->i',V-Cs[j],TG[j])/np.where(tt[j]<1,l1,l2);c=np.stack([np.interp(t,tt,Cs[:,k]) for k in range(3)],1);u=nz(np.stack([np.interp(t,tt,TG[:,k]) for k in range(3)],1));e2=nz(np.cross(u,[0,1,0]));e3=np.cross(u,e2);return t,c,u,e2,e3
+    t,c,u,e2,e3=loc(V);x,y=np.einsum('ij,ij->i',V-c,e2),np.einsum('ij,ij->i',V-c,e3);h=np.einsum('ij,ij->i',V-c,u);m=(t>.15)&(t<2.05)&(np.hypot(x,y)<.2*L)
+    kn=np.r_[[.1]*4,.45,.75,1.,1.25,1.55,1.85,[2.1]*4];nb=len(kn)-4;Bs=lambda t:BSpline.design_matrix(np.clip(t,.1001,2.0999),kn,3).toarray();ph=np.arctan2(y,x);wv=lambda p:np.stack([np.ones_like(p)]+[f(k*p) for k in(1,2,3) for f in(np.cos,np.sin)],1)
+    Ph=(Bs(t)[:,:,None]*wv(ph)[:,None,:]).reshape(len(V),-1);co=np.linalg.lstsq(np.r_[Ph[m],.12*np.eye(Ph.shape[1])],np.r_[np.hypot(x,y)[m],np.zeros(Ph.shape[1])],rcond=None)[0];R=Ph@co
+    k=sm((t-.05)/.2)*sm((1.98-t)/.22)*(np.hypot(x,y)<.2*L);r=np.hypot(x,y);f=np.where(k>0,(r*(1-k)+R*k)/np.maximum(r,1e-6),1);x,y=x*f,y*f
+    # size of the rings: the fitted ring against the wanted one
+    p=np.linspace(0,2*np.pi,72,False);g=[];
+    for a in AT[:-1]:
+        if a<=1.9:rr=(Bs(np.full(72,a))[:,:,None]*wv(p)[:,None,:]).reshape(72,-1)@co;g.append((np.ptp(rr*np.cos(p)),np.ptp(rr*np.sin(p)),(rr*np.cos(p)).max()+(rr*np.cos(p)).min(),(rr*np.sin(p)).max()+(rr*np.sin(p)).min()))
+        else:n=(np.abs(t-a)<.05)&(r<.2*L);g.append((np.ptp(x[n]),np.ptp(y[n]),x[n].max()+x[n].min(),y[n].max()+y[n].min()))
+    g=np.array(g);fx,fy=AWI[:-1]*L/g[:,0],ADE[:-1]*L/g[:,1];print('arm',q,'width x',fx.round(2),'depth x',fy.round(2));w=sm((t+.1)/.2);A=np.r_[AT[:-1],2.3,2.6]
+    FX,FY,OX,OY=(PC(A,np.r_[a,b_,b_]) (np.clip(t,.3,2.6)) for a,b_ in((fx,1),(fy,1),(g[:,2]/2,0),(g[:,3]/2,0)))
+    x2,y2=OX+(x-OX)*(1+(FX-1)*w),OY+(y-OY)*(1+(FY-1)*w);on=t<2.3
+    return np.where(on[:,None],c+x2[:,None]*e2+y2[:,None]*e3+h[:,None]*u,V)
 def body():
     out={}
     V,F,wi,ww,id_=part('leg');z_=V[:,2];up_=(z_>42)&(z_<43.2);pr=[];nb_=nbr(F,len(V)).tocoo()
@@ -106,7 +129,7 @@ def body():
         cy=np.interp(t,[-.6,-.3,-.1,0,.1,.2,.3,.5,.62],[-.5,-1.5,0,1.4,2.5,3.1,3.3,2.9,2.7]);o=c[:,1]+cy;V[m,1]=o+(V[m,1]-o)*KD(t)+KY(t);V[m,0]=c[:,0]+(V[m,0]-c[:,0])*KW(t)+s*KX(t)
     out['leg']=(V,F,wi,ww)
     for q,s in(('l',1),('r',-1)):
-        V,F,wi,ww,_=part('arm_'+q);V=move(V,wi,ww);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>20)&(c[:,2]>84));U,E,W=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));V=press(V,F,U,E,T,.3,1.1,14,.3);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>28)&(c[:,2]>74));V=press(V,F,E,W,T,-.1,.9,14,.4);out['arm_'+q]=(V,F,wi,ww)
+        V,F,wi,ww,_=part('arm_'+q);V=move(V,wi,ww);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>20)&(c[:,2]>84));U,E,W=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));V=press(V,F,U,E,T,.3,1.1,14,.3);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>28)&(c[:,2]>74));V=press(V,F,E,W,T,-.1,.9,14,.4);V=armshape(V,F,q);out['arm_'+q]=(V,F,wi,ww)
         V,F,wi,ww,_=part('sole_'+q);out['sole_'+q]=(move(V,wi,ww),F,wi,ww)
     V,F,wi,ww,_=part('strap');out['strap']=(move(V,wi,ww),F,wi,ww);return out
 if __name__=='__main__':
