@@ -105,6 +105,7 @@ Marks: [S] read on the page, [E] read only in a search extract, [M] measured on 
 
 **A child of 8 to 12 years**
 - 6 to 7 heads tall. The neck rises from an almost level shoulder line because the neck muscle is small. Soft outlines, no sharp muscles [E] ([Tuts+](https://design.tutsplus.com/tutorials/human-anatomy-fundamentals-drawing-different-ages--cms-21905)).
+- On our heroes a ramp from the jaw to the shoulder makes a child look like a trained adult. Slim neck, small soft corner, gentle fall [U] [M].
 
 **Mouth and nose**
 - The mouth lies on a round wall like a can, not on a flat plate. The corners lie farther back and are small tucked folds, not holes [E] ([Proko](https://www.proko.com/course-lesson/how-to-draw-lips-anatomy-and-structure)).
