@@ -5,7 +5,8 @@ Restarted on 2026-12-29 with `references/workflow.md`. The first version stays a
 | Part | State | Tries | Number | Accepted file | Seen by the user |
 |---|---|---|---|---|---|
 | 0 Fault map and targets | done | 1 | side view: ear to nose angle 25 in the old version, target 28.8 | this page, `work/prof.py` | in the board |
-| 0 Beauty board, approved | waits for the user | 1 | | private, not in the repo | sent |
+| 0 Beauty board, approved | done | 1 | | private, not in the repo | sent |
+| 1a Gray head, side view first | waits for the user | 1 | side view: forehead to nose base to chin 168.7 (target 168.8), over the nose 145.8 (147.8), ear to nose 30.9 (28.8), ear to chin 33.8 (36.8), nose root 150 (144); front outline drawn over the sheet | `work/1_body/sculpt.py` | sent |
 | 1 Gray shape and frame of the head, approved | open | | | | |
 | 1 Net | open | | | | |
 | 1 Rig, big parts to fingers | open | | | | |
