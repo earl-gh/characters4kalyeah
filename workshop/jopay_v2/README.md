@@ -31,4 +31,10 @@ Shoulder, elbow, wrist, knee and ankle, armpit, light and head shape were solved
 - `headsil.py` lays head and hair of all four over each other. `hairfit.py` brings the hair to 3 cm off the skull behind, closes it at the nape and gives it the width of the sheet. `scalpj.py` makes the skull full and round.
 - Hair shadow of the sheet is not skin. `headpaint.py` takes over the brow only, not the gray around it.
 
-Open: the cuff slips under the tee in the knee slide, a far version of the bag is missing.
+## Slingshot arm and bag
+
+The bag hangs where the slingshot arm swings back. Springs that push the arm away lag behind and lift the hand in front of the face. What works is a plain limit on the angle: the arm swings freely forward, and the backswing ends softly in front of the bag (`sm`, `sk` in `bagset.js`). `handall.js` measures hand and forearm against the bag in every move, `hand.js` one move frame by frame, `handup.js` the height of the hand.
+
+A stiffer arm spring (`la` 55) breaks at 60 frames a second. Leave it at 28.
+
+Open: for about 0.1 s after a shot in the run the arm sinks up to 4 cm into the wool. Hair sinks up to 1.4 cm into the shirt in the run. A far version of the bag is missing.

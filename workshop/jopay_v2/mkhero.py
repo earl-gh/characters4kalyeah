@@ -67,7 +67,11 @@ s=open('jopay.js').read()
 def J(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:70]);s=s.replace(a,b)
-J("this.st=this.st||{l:[0,0,0,0,0,0]","""{const a=X.upperarm_l,A=P[a].slice(),d=sub(P[X.hand_l],A),fd=d[0]*Math.sin(yw)-d[1]*Math.cos(yw),an=Math.atan2(fd,-d[2])/D2,free=this.sh?1-sm(this.sh.wl):1,mv_=sm(cl(Math.hypot(this.skirt.pv[0],this.skirt.pv[1])/120,0,1)),lo=sm(cl((-d[2]/len(d)+.1)/.4,0,1)),x=(BS.sm-an)/BS.sk,up=(x>30?x:Math.log(1+Math.exp(x)))*BS.sk*free*mv_*lo;this.aw=up;
+J("this.st=this.st||{l:[0,0,0,0,0,0]","""{const a=X.upperarm_l,A=P[a].slice(),d=sub(P[X.hand_l],A),fd=d[0]*Math.sin(yw)-d[1]*Math.cos(yw),an=Math.atan2(fd,-d[2])/D2,free=this.sh?sm(cl((1-this.sh.wl)*BS.sf,0,1)):1,mv_=sm(cl(Math.hypot(this.skirt.pv[0],this.skirt.pv[1])/120,0,1)),lo=sm(cl((-d[2]/len(d)+.1)/.4,0,1)),x=(BS.sm-an)/BS.sk,up=(x>30?x:Math.log(1+Math.exp(x)))*BS.sk*free*mv_*lo;this.aw=up;
       if(up>.05){const Q=rot([-Math.cos(yw),-Math.sin(yw),0],up);for(let i=a;i<P.length;i++){if(!this.sub(i,a))continue;R[i]=mm(Q,R[i]);P[i]=add(A,mv(Q,sub(P[i],A)))}}}
     this.st=this.st||{l:[0,0,0,0,0,0]""")
+open('jopay.js','w').write(s)
+# the arm on the bag side makes room faster after a shot
+s=open('jopay.js').read()
+J("Z[k+1]+=((Z[k+2]-Z[k])*T.aw*T.aw-Z[k+1]*2*T.aw)*dt","const a_=q=='l'?BS.la:T.aw;Z[k+1]+=((Z[k+2]-Z[k])*a_*a_-Z[k+1]*2*a_)*dt")
 open('jopay.js','w').write(s)
