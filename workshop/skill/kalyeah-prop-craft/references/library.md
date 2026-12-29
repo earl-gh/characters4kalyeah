@@ -95,5 +95,5 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - Wool is one closed body with 11 thin layers over it (2.7 cm deep). Every layer keeps only the faces where locks still stand, so the outer layers have open edges on purpose. The body, mouth, horns, ears, feet and teeth are closed quads.
 - About 24,800 triangles, most of them in the layers. The far version keeps the body and every third layer.
 - Horns of a young carabao: short, dark, round at the tip, with two or three soft rings. A pointed tip looks grown and angry.
-- Rubber ballers: 1.1 cm high, flat outside, round edges, a little loose and crooked. A thin ring looks like a bracelet.
+- Rubber ballers: 2.25 cm wide and about 0.7 cm thick (hero of 167 cm), flat outside, round edges, a little loose and crooked. A thin ring looks like a bracelet.
 - A strap over a loose shirt follows the cloth of every frame, not the bones, and keeps 0.4 cm above it.
