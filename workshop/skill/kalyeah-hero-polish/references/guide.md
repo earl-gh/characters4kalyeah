@@ -1639,6 +1639,15 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 - A fault seen during a check gets fixed in the same round, or the user hears why not. A list of open faults is not a result.
 - Pictures for the user show everything the hero carries. Hide the slingshot or the pouch only in work checks. Tool: `pose.js`.
 
+### 18.3 Stray marks on the skin
+
+- First look at the paint without light (`skinview.py`). It shows at once whether a mark is paint, shape or light.
+- Work in space, not on the sheet (`skinmarks.py`): each dot takes the mean color of the skin near it that faces the same way. A cut in the sheet then leaves no line.
+- Added skin (closed body, filled holes) often shares one color dot of the sheet and shows as a patch with straight edges. It can not be painted. Its points get an own color (`tint` in the hero file).
+- Root paint under the hair stays only where a lock hides it from the side. In front of the lock it reads as dirt.
+- Keep the shades that belong there: collarbone, ear folds, the shade under the jaw. Compare before and after at the same place.
+- Look at both ears, the jaw from the front and the side, and the skin beside each strap (`marks.sh`, `ears.sh`) before a hero counts as done.
+
 ## 19. Open questions and tests to run
 
 | Question | Test |
@@ -1724,6 +1733,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 42 | 2026-12-29 | Armpit of the boys rides on the collar bone; towel of Jumong no longer folds over or lets the shirt through |
 | 43 | 2026-12-29 | Jumong: towel tucked into the back of the collar, hems tied down last, one round thigh under the shorts |
 | 44 | 2026-12-29 | Jumong: towel folds over the real collar top and goes inside, tucked as wide as the part that hangs out |
+| 45 | 2026-12-29 | Jumong and Inggo: stray paint marks taken off ears, jaw, neck and strap skin |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 
