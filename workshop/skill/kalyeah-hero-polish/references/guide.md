@@ -1739,6 +1739,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 46 | 2026-12-29 | Both skills: every correction of the first three heroes in the first-day list, retopology as an own step, the old rule for short hair replaced |
 | 47 | 2026-12-29 | The head from the side: study in `references/profile-study.md`, face depth and neck posture, trial on copies |
 | 48 | 2026-12-29 | The hero skill gets one workflow page, `references/workflow.md`: six steps, a loop for each part, nine rules against clipping, a progress card. It decides the order of work |
+| 49 | 2026-12-29 | The workflow page follows the five steps of the user: bald body, hair, face match, separate clothes and props, test of all moves |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 

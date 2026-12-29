@@ -58,7 +58,7 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 
 ## The order of work
 
-**`references/workflow.md` decides the order:** scan, inherit the solved fixes, rough whole hero in gray, fine work in three groups, try to break it, teach. Each part runs through its loop and gets locked. The user approves three times: side view, gray hero, finished hero. The numbered steps below say how each part is done. Where their order differs, the workflow wins.
+**`references/workflow.md` decides the order:** prepare, then (1) the bald body with net, rig, texture and collision, (2) hair, (3) the face match, (4) clothes and props as separate pieces after the user confirmed the list, (5) every move fully dressed, then finish. Each part runs through its loop and gets locked. The user sees one picture at the end of each step. The numbered steps below say how each part is done. Where their order differs, the workflow wins.
 
 Each step ends with a look at pictures and a check with numbers. Go on only when both agree.
 
