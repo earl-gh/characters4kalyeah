@@ -22,3 +22,4 @@ for a,b in(('c','h'),('n','hn'),('r','hr')):shutil.copy('hair/h_%s.png'%a,'site/
 for a,b in(('c','b'),('n','bn'),('r','br')):shutil.copy('../../bag/prop_%s.png'%a,'site/%s.png'%b)
 s=s.replace('Inggo','Oriang')
 open('site/film.html','w').write(s);shutil.copy('oriang.js','site/oriang.js')
+import subprocess;subprocess.run(['python3','corep.py'],check=True)

@@ -15,6 +15,16 @@ for k in P:remap(k)
 def half(k,n,rows=False):
     """every second column (or every second row) of a net goes into its neighbour: quads stay quads"""
     V,F,wi,ww=P[k];i=np.arange(len(V));c,r=i%n,i//n;t=np.where((r if rows else c)%2,i-(n if rows else 1),i);F=np.where(F>=0,t[F],-1);F=F[[len(set(f[f>=0]))==(f>=0).sum() for f in F]];u=np.unique(F[F>=0]);m=np.full(len(V)+1,-1);m[u]=np.arange(len(u));P[k]=(V[u],np.where(F>=0,m[F],-1),wi[u],ww[u])
+# the rings where arm, chest, hips and leg meet are paired now, before any slimming, and welded after it: the body stays one closed skin
+def ringv(F):
+    E={}
+    for f in np.asarray(F):
+        i=[j for j in f if j>=0]
+        for x in zip(i,i[1:]+i[:1]):E[tuple(sorted(x))]=E.get(tuple(sorted(x)),0)+1
+    return np.unique([v for e,c in E.items() if c==1 for v in e])
+SEAM=[]
+for a_,b_ in(('hips','chest'),('arm_l','chest'),('arm_r','chest'),('leg','hips')):
+    ra,rb=ringv(P[a_][1]),ringv(P[b_][1]);d,i=cKDTree(P[b_][0][rb]).query(P[a_][0][ra]);m=d<2.;assert len(set(i[m]))==m.sum();SEAM.append((a_,b_,ra[m],rb[i[m]]));print('seam',a_,b_,int(m.sum()),'points, widest',d[m].max().round(2))
 for k,n,r_ in(('skirt',128,0),('skirt2',128,0),('sash',37,1)):a=len(P[k][1]);half(k,n,r_);print(k,a,'->',len(P[k][1]),'faces, open edges',[len(l) for l in loops(P[k][1])])
 NC=64;NR=17      # the simulated part of the skirt: columns and rows of its outer side
 # the inside of a skirt has the same rows as the outside, one after the other: a coarser inside cuts through the folds of the outside
@@ -42,6 +52,8 @@ V,F,wi,ww=P['leg'];V=V.copy()
 for q,s in(('l',1),('r',-1)):
     c0,c1=H['calf_'+q],H['foot_'+q];t0=H['thigh_'+q];m=V[:,0]*s>0;z=V[:,2];ax=np.where((z>c0[2])[:,None],c0+(t0-c0)*np.clip((z-c0[2])/(t0[2]-c0[2]),0,1)[:,None],c1+(c0-c1)*np.clip((z-c1[2])/(c0[2]-c1[2]),0,1)[:,None]);k=.13*sm((z-19)/6)*m;V[:,:2]+=(ax-V)[:,:2]*k[:,None]
 P['leg']=(V,F,wi,ww)
+for a_,b_,ia,ib in SEAM:
+    A_,B_=[list(P[k]) for k in(a_,b_)];A_=[np.array(x) for x in A_];B_=[np.array(x) for x in B_];c=(A_[0][ia]+B_[0][ib])/2;A_[0][ia]=c;B_[0][ib]=c;A_[2][ia]=B_[2][ib];A_[3][ia]=B_[3][ib];P[a_]=tuple(A_);P[b_]=tuple(B_)
 # ---- rope of the kit round the waist: on the shirt and over the strap, the sash hangs over it
 import ropekit as CC
 SHF=np.r_[tri(P['shirt'][1]),tri(P['strap'][1])+len(P['shirt'][0])];SHV=np.r_[P['shirt'][0],P['strap'][0]];ZR=81.6

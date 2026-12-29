@@ -67,6 +67,7 @@ def lay_(P,w,h=None,**k):
 HLN=lambda a:np.interp(a,[3,15,28,40,52,62,72],[143.4,143.0,141.8,140.2,138.4,136.9,136.])
 for g in(1,-1):
     for i,a in enumerate(np.arange(3,72,4.6)):
+        if a<14 or a>58:continue      # the fringe lies there already, a flat hair would only peek out
         t=HLN(a)+.3+J(.12);l=9.;EDGE.append(lay_([(g*(a-3),t-.3,-.10),(g*(a+l*.35),t+.6,.2),(g*(a+l),t+1.4,.5),(g*(a+l*1.9),t+2.,.7)],.8,.3,root=.08,seed=600+i+40*(g<0)))
     for i,(a,z,t) in enumerate(((118,133.,125.),(132,132.5,122.6),(147,132,121.),(163,132,120.4),(177,132,120.2))):EDGE.append(lay_([(g*(a-3),z+2,.2),(g*a,z-1.5,.9),(g*(a+2),(z+t)/2,.9),(g*(a+3),t,.1)],1.8,.6,seed=700+i+20*(g<0)))
 ALL=EDGE+UNDER+CURT+FR

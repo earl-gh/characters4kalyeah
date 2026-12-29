@@ -31,7 +31,7 @@ def corners(t,c):                          # the low corners rub first
     k=sm((np.abs(t.X[...,0])-W*.72)/1.0)*sm((-t.X[...,2]-H*.66)/1.2);b=field(t.X,.28,t.seed+9);return lay(c,(104,105,110),.42*k*sm((b+.25)/.9))
 def p_body(t,c,h,r):
     d=t.lip;c,h=thread(c,h,np.where((d>.1)&(d<1.1)&(t.rr<.5),d,9),t.cc*37,.42);c=corners(t,c);side=sm((-d-.25)/.3);c=c*(1-.14*side)[...,None];return c,h,r+10*side
-p=Prop(seed=11,size=1024);p.add('bag',body,'bagskin',paint=p_body,maps=dict(lip=LIP),density=1.)
+p=Prop(seed=11,size=2048);p.add('bag',body,'bagskin',paint=p_body,maps=dict(lip=LIP),density=1.)
 # flap: from the back over the top down to the press stud, a slab with real thickness and round lower corners
 C=line([(0,D+.30,H-2.6),(0,D+.30,H-.7),(0,D-.35,H+.24),(0,0,H+.32),(0,-D+.35,H+.24),(0,-D-.50,H-.75),(0,-D-.66,H-2.4),(0,-D-.74,1.2),(0,-D-.62,-.35)],.42)
 s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))];Lf=s[-1];rc=1.5;x_=np.concatenate([s[s<Lf-rc],Lf-rc+rc*np.sin(np.linspace(0,1,9)*np.pi/2*.985)]);C=np.stack([np.interp(x_,s,C[:,k]) for k in range(3)],1);w0=W+.16
