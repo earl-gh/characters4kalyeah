@@ -21,6 +21,7 @@ Polish means the same child, made well. It is not a redesign.
 | Before head, body, clothes, hair, props | `references/match-original.md`: how to stay 1 to 1 with the original and the sheet |
 | Before mesh, weights, UV, texture | `references/guide.md`: use its contents list, read the sections you need |
 | Before retopology of any part | guide section 8 (rings at joints 8.3, cloth 8.5, hair 8.6, face 8.7, closed rings 8.12) and `references/retopo-study.md`: how shipped games lay their rows, and why |
+| Before any head or face | `references/profile-study.md`: the head from the side, numbers of a real child, what looks good, how to move the depth without changing the front |
 | Before any hand or grip | `references/hand-study.md` |
 | Before touching bends or joints | `references/body-study.md`, and guide sections 9 and 10 |
 | Before new moves or skill animation | `references/motion-study.md` |
@@ -42,7 +43,7 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 7. The slingshot stays 2 cm or more from the face in guard, in every move and in the reload (`slingshot_gap.js`). `K.sl.num.il` moves the guard arm, `K.sl.num.fl` opens the elbow in a reload on the move.
 8. The movement is the same as Narda's (step 10), checked before the first film.
 9. The film shows all finished heroes side by side with the column of close cameras. One output, nothing else.
-10. The face passes silhouette matching (`facematch.sh`, guide 18.2) from the front, then the side view: no duck face, no flat or skewed face.
+10. The face passes silhouette matching (`facematch.sh`, guide 18.2) from the front, then the side view: no duck face, no flat or skewed face. No sheet has a side view, so measure the depth against a real child (`sidenum.py`, `references/profile-study.md`): the face hangs under the forehead and close to the ear. Do this before hair, glasses and paint.
 11. Retopology comes after the shape and before UV and paint. Build in quads, with closed rings around eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles, and cut to triangles once at the end. Take the rows of the artist back first, never thin a mesh with rows by an automatic tool. The gate is `scripts/mesh/meshq.py` for quads and `scripts/measure/loops.py` for closed rings. The sculpted hair is the one exception: it does not bend at joints, so `reduce` makes an even net of triangles that keeps every tip.
 12. The head has the shape of a normal person under the hair (`headtrace.py`). Judge the bulk of the hair from the side.
 13. The hair is one sculpted solid that grows from crown, parting or hairline, with no scales and no bald place (`references/hair-cloth-library.md`, part 1b).
