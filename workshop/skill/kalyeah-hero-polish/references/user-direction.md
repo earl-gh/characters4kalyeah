@@ -126,3 +126,19 @@ All of this was said by the user while Narda was made. The newest decision stand
 ## Added 2026-12-27
 
 - All character work lives in characters4kalyeah: heroes, props, skill, guide and scripts. The map repo is only for the map.
+
+## Added 2026-12-27 to 2026-12-29 (face, body and clothes of the first three)
+
+- Every face is matched to its sheet by silhouettes on top of each other, small parts too, until the overlay is clean.
+- No shadows beside the features that make the face look pasted on the head. Take away only the shadow the user names, and keep the necessary ones.
+- Skin: Narda is the lightest, light tan and never white. Jumong and Inggo are a step deeper, not too brown. All heroes share one level of painted shading.
+- Hair: Narda, Jumong and Inggo have black hair. The spikes of Inggo are intentional. The bulk of the hair never makes the head look long, like the headdress of a pharaoh. No bald place under goggles or bands, around the ears or at the nape.
+- The heroes are children: normal small neck muscles, a straight slim neck, a small shoulder muscle. No wine glass or hourglass from neck to shoulder. Straps and nape do not look pushed in.
+- The armpit sits high, at its natural height. No skin between torso and arm like a flying squirrel.
+- Clothes are made with the method of the prop skill. So are all accessories and props of every hero.
+- The sando of Inggo has white trim on the neck and the armholes only. The bottom hem is red.
+- The inside of a sleeve has a subtle, realistic shade.
+- The towel of Jumong is tucked over the back collar and down inside, as wide as the part that hangs out, like parents in the Philippines do it. It is not a cape on the straps. The length of the part that is seen stays.
+- Pictures for the user show everything the hero carries.
+- No known fault is left for later. Fix it in the same round.
+- No video until the user asks for one.
