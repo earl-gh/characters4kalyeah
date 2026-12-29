@@ -21,7 +21,12 @@ sv_,sf_,su_,SG_=GR['strap_b'];P['strap_b']=(sv_,sf_,*torsoW(sv_,.0,0.))
 for k_ in('band_w','band_r'):P[k_]=GR['bands'][k_][:4]
 import pocket;pocket.CU,pocket.CZ=8.6,75.4;pv_,pf_,pu_=pocket.pockets(P,SHN);P['pocket']=(pv_,pf_,np.tile([names.index('pelvis'),0,0,0],(len(pv_),1)),np.tile([1.,0,0,0],(len(pv_),1)))
 import slip;SL_=slip.build(P)
-for k_ in SL_:P[k_]=SL_[k_][:4]
+FI_={66:'foot_r',67:'ball_r',74:'foot_l',75:'ball_l'}      # the slippers still count bones as in the original file
+def f4_(i,w):
+    j=np.zeros_like(np.asarray(i));w=np.array(w,float)
+    for a_,b_ in FI_.items():j[i==a_]=names.index(b_)
+    w[~np.isin(i,list(FI_))]=0;return j,w/w.sum(1,keepdims=True)
+for k_ in SL_:P[k_]=(*SL_[k_][:2],*f4_(*SL_[k_][2:4]))
 from scalpj import scalp;P['scalp']=scalp(HD['V'],P['head'][1],P['head'][2],P['head'][3],(HM_['v'],HM_['i']))
 import huv
 A3=lambda V,F:(lambda T:np.linalg.norm(np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]),axis=1).sum()/2)(np.r_[F[:,:3],F[F[:,3]>=0][:,[0,2,3]]])
@@ -174,7 +179,8 @@ sv,sn,su,sT,s0=sub('sling');hl=Hn['hand_l'];R_=RH['l'];sv=(sv-hl)@R_.T*KH+H['han
 hv,hn_,hu_,hi_=HM_['v'].astype(float),HM_['n'].astype(float),HM_['u'].astype(float),HM_['i'].astype(int)
 from hairw import weights as hw_
 hwi,hww=hw_(hv,hi_,CHN,IX);G.append(('hair',dict(v=hv,uv=np.c_[hu_[:,0],hu_[:,1]],n=hn_,src=np.full(len(hv),-1),T=hi_,wi=hwi,ww=hww)))
-bv_,bn_,bu_,bi_=GR['bag'];H['bag_root']=(GR['A1']+GR['A2'])/2;G.append(('cbag',dict(v=bv_,uv=np.c_[bu_[:,0],bu_[:,1]],n=bn_,src=np.full(len(bv_),-1),T=bi_.astype(int),wi=np.tile([IX['bag_root'],0,0,0],(len(bv_),1)),ww=np.tile([1.,0,0,0],(len(bv_),1)))))
+bv_,bn_,bu_,bi_=GR['bag'];WO=np.load('bagout/wool.npz');bi_=np.r_[bi_.astype(int),WO['i']+len(bv_)];BC_=np.r_[np.load('bagout/bag.npz')['col'],WO['col']];bv_,bn_,bu_=np.r_[bv_,WO['v']@GR['RB'].T+GR['BAGC']],np.r_[bn_,WO['n']@GR['RB'].T],np.r_[bu_,np.tile([.0008,.0008],(len(WO['v']),1))]      # creature with its sheet, wool in point colours on a white corner of that sheet
+H['bag_root']=(GR['A1']+GR['A2'])/2;G.append(('cbag',dict(v=bv_,uv=np.c_[bu_[:,0],bu_[:,1]],n=bn_,src=np.full(len(bv_),-1),T=bi_.astype(int),wi=np.tile([IX['bag_root'],0,0,0],(len(bv_),1)),ww=np.tile([1.,0,0,0],(len(bv_),1)))))
 off=np.cumsum([0]+[len(p['v']) for _,p in G]);gi={g:i for i,(g,_) in enumerate(G)};cat=lambda k:np.concatenate([p[k] for _,p in G]);T=np.concatenate([p['T']+o for (_,p),o in zip(G,off)]);grp=[];s=0
 for g,p in G:grp.append([s,len(p['T'])*3,g]);s+=len(p['T'])*3
 names_=D['names'];D['H']=[list(map(float,H[n])) for n in names_]
@@ -208,7 +214,7 @@ for nm_ in('knee','elbow'):
         z=np.load('../n43/bend.npz')[f'{nm_}_{q}'];p='leg' if nm_=='knee' else 'arm_'+q;bi,nw=im_[p];M=MP[('calf_' if nm_=='knee' else 'lowerarm_')+q][2];dd=np.zeros((len(P[p][0]),3));ok=nw>=0;dd[nw[ok]]=z[bi[ok]]@M.T;i=np.where(np.abs(dd).max(1)>.01)[0];D['shape'][f'{nm_}_{q}']=dict(i=(i+of[p]).tolist(),d=np.round(dd[i],3).ravel().tolist())
 part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';D['part']=part.tolist()
 D['nt']=int(NT);m_=SHN['cols'];fo=SHN['first'];nv_=(len(P['shorts'][0])-fo)//2;D['roll']=dict(p='shorts',i=[int(of['shorts']+fo+q*nv_+r_*m_+j) for q in range(2) for r_ in range(SHN['NL']+5,nv_//m_) for j in range(m_)]);D['hair']={c:[dict(p=list(map(float,p)),w=[1.,0,0,0]) for p in CHN[c]] for c in 'lbr'}
-D['st']=dict(o=int(of['strap_b']),n=SG_['n'],m=SG_['m'],X=SG_['X'].round(4).tolist(),A1=GR['A1'].tolist(),A2=GR['A2'].tolist(),c=GR['BAGC'].tolist(),R=GR['RB'].ravel().tolist());D['cb']=[int(off[gi['cbag']]),int(off[gi['cbag']+1])]
+D['st']=dict(o=int(of['strap_b']),n=SG_['n'],m=SG_['m'],X=SG_['X'].round(4).tolist(),A1=GR['A1'].tolist(),A2=GR['A2'].tolist(),c=GR['BAGC'].tolist(),R=GR['RB'].ravel().tolist());D['cbc']=b64(BC_.astype('f4'));D['cb']=[int(off[gi['cbag']]),int(off[gi['cbag']+1])]
 # rope ends lie on the shirt
 # solid balls of the shorts for the hem, of the arms and the neck for the towel
 col=[]

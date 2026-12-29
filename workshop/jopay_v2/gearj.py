@@ -5,9 +5,9 @@ from scipy.interpolate import splprep,splev
 def resample(C,n):
     s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))];t=np.linspace(0,s[-1],n);return np.stack([np.interp(t,s,C[:,k]) for k in range(3)],1),s[-1]
 def shell(V,F):T=tri(F);return V,T
-BAGC=np.array([29.5,.8,85.0]);YAW=0.;RB=np.array([[np.cos(YAW),-np.sin(YAW),0],[np.sin(YAW),np.cos(YAW),0],[0,0,1.]])      # straight beside her hip, the flat side to her, face ahead
+BAGC=np.array([29.8,.8,84.6]);ROLL=np.radians(20.);RB=np.array([[np.cos(ROLL),0,-np.sin(ROLL)],[0,1.,0],[np.sin(ROLL),0,np.cos(ROLL)]])      # beside her hip, face ahead. It hangs from the strap, so its top leans to where the strap pulls, and its belly rests on her hip
 bagp=lambda p:np.asarray(p,float)@RB.T+BAGC
-A1=bagp([-7.4,-3.6,7.4]);A2=bagp([-6.6,6.4,7.4])      # where the strap goes into the wool: both ends at the side next to her, one before and one behind the ear
+A1=bagp([-5.6,-4.0,8.6]);A2=bagp([-5.0,6.0,8.8])      # where the strap goes into the wool: both ends at the side next to her, one before and one behind the ear
 C0=np.array([3.,1.2,107.])
 def section(TV,TT,a,b,n=90,side=1):
     """tight line from a to b over the tee: the cut of a plane through the middle, hollows are bridged"""

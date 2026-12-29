@@ -1,0 +1,49 @@
+"""makes jopay.js: the shirt and shorts code of the third hero at Jopay's own heights, the hair code of the first hero at her heights,
+the arms that also keep clear of the creature bag, and bagswing.js (bag and strap). No ribbons, no goggles"""
+import re,sys
+W='/home/user/characters4kalyeah/workshop/inggo/work/';I=open(W+'inggo.js').read().split('\n');N=open('../nrd/site/narda.js').read().split('\n')
+s='\n'.join(I[:131]);
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a);s=s.replace(a,b)
+s=s.replace('InggoHero','JopayHero');R('class Inggo extends','class Jopay extends');R('// Inggo on the motion code. Bones, hands, blink, brows and the slingshot come from the shared hero; the sando, the denim shorts and the two ribbons are his own','// Jopay on the motion code. Written by mkhero.py. Bones, hands, blink, brows and the slingshot come from the shared hero')
+s=re.sub(r'// ribbons: steps.*\nconst RT=.*\n','',s)
+R("this.hair={reset:()=>{this.ho=this.bo=null}};","this.hair=new Hair(N);")
+R('z<81?sm(cl((81-z)/9,0,1)):z>84.5?.35*sm(cl((z-84.5)/6,0,1))*(1-sm(cl((z-106)/8,0,1)))','z<87?sm(cl((87-z)/7,0,1)):z>90?.35*sm(cl((z-90)/6,0,1))*(1-sm(cl((z-114)/8,0,1)))')
+R('z<80,S.of.filter(i=>V0[i*3+2]>58','z<86,S.of.filter(i=>V0[i*3+2]>70');R("z<66,own('leg',(x,y,z)=>z>38)","z<79,own('leg',(x,y,z)=>z>50)")
+R('z>98&&x>14.6','z>100&&x>14.6');R('z>98&&x<-14.6','z>100&&x<-14.6');R('T.p0[i*3+2]>98','T.p0[i*3+2]>104');R('V0[i*3+2]>100)','V0[i*3+2]>102)')
+R("z<126.5&&z>119","z<139&&z>129");R('z<81.4&&y<-8','z<87.4&&y<-8');R('(81.4-z)/1.5','(87.4-z)/1.5');R('(c.p0[j+2]-109)/6','(c.p0[j+2]-116)/6');R('(c.p0[j+2]-108)/6','(c.p0[j+2]-115)/6')
+R('LS=[2.5,4.5,6.5]','LS=[1.5,2.8,4.1]');R('72.6','81.0',2);R('S.p0[i*3+2]>77.5','S.p0[i*3+2]>84');R('(u-2.5)/2,0,2)','(u-1.5)/1.3,0,2)');R('pz:78.5','pz:85.2')
+R("names[0]=='chest'&&z>100?1-sm(cl((Math.abs(x)-14.3)/1.5,0,1)):1","1");R('1004','this.D.nt',5) if s.count('1004')==5 else R('1004','this.D.nt',s.count('1004'))
+R("V[i*3+2]<92||V[i*3+2]>125","V[i*3+2]<98||V[i*3+2]>131")
+R("p[2]>57&&p[2]<78","p[2]>65&&p[2]<87");R("V[i*3+2]<58)","V[i*3+2]<66)")
+R("V[i*3+2]<83","V[i*3+2]<89");R("V[i*3+2]>61)","V[i*3+2]>73)");R("-76.2)/2.2","-83.4)/1.8");R("V[i*3+2]>61.5","V[i*3+2]>73.5");R("V[i*3+2]<94&&V[i*3+2]>70","V[i*3+2]<100&&V[i*3+2]>79");R("z<72?70:30","z<83?70:30");R("(V[o+2]-72.8)/2","(V[o+2]-81.4)/1.4");R("-68)/5","-76)/5")
+R("z>68||S.p0","z>80||S.p0");R("(68-z)/15","(80-z)/15");R("(70-z)/10","(82-z)/10")
+R("V[i*3+2]<A[2]-24","V[i*3+2]<A[2]-22")
+R("this.delt();this.pit&&this.pit(dt);this.joint&&this.joint();this.swing(dt)}","this.delt()}")
+R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.creature(dt);this.arms(dt);")
+R("this.bones(B,dt,gz);","B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);")
+R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.strap()")
+R("pull:1};C.neck","pull:0};C.neck")
+# methods still needed from the third hero and from the first
+chin=next(l for l in I if l.startswith('  chin(dt)'))
+a=next(i for i,l in enumerate(N) if l.startswith('  arms(dt)'));b=next(i for i,l in enumerate(N) if l.startswith('  // the berry pouch: one stiff'));arms='\n'.join(N[a:b])
+def A_(x,y):
+    global arms
+    assert arms.count(x)==1,x;arms=arms.replace(x,y)
+A_("r+T.pp-pd(x),","r+T.pp-pd(x),q=='l'?r+1.6-this.offBag(x):0,");A_("o<=T.arm+.1;o+=T.arm/5||99","o<=AM(q)+.1;o+=AM(q)/7");A_("const c=o+f*T.fw","const c=o+(q=='l'?1.1:1)*f*T.fw")
+h0=next(i for i,l in enumerate(N) if l.startswith('class Hair{'));h1=next(i for i,l in enumerate(N) if l.startswith('const mixv3'));hair='\n'.join(N[h0:h1])
+def H_(x,y,n=1):
+    global hair
+    assert hair.count(x)==n,(hair.count(x),x);hair=hair.replace(x,y)
+H_("D.part[i]=='shirt'","D.part[i]=='tank'");H_("z>86&&z<119&&(y>1||z>108&&y>-5)&&Math.abs(x)<22","z>104&&z<130&&(y>1||z>116&&y>-6)&&Math.abs(x)<25");H_("V[i*3+2]<121","V[i*3+2]<138");H_("(121-V[i*3+2])/5","(138-V[i*3+2])/6")
+pt=next(l for l in N if l.startswith('const ptri='))
+dl=len(I);j=next(i for i,l in enumerate(I) if l.startswith('// nearest place on a triangle'))
+out=s+'\n'+chin+'\n'+arms+'\n'+open('bagswing.js').read()+'\n}\nObject.assign(G,{JopayHero:Jopay,JopaySet:JT,JopayBag:BS});\n})(typeof window!=\'undefined\'?window:globalThis);\n'
+head,rest=out.split('class Jopay extends',1);out=head+"const {swing,slerp,spr,wrap,angv,mix}=G.KidMath,SKT=G.NardaSkirt,AM=q=>q=='l'?BS.arm:SKT.arm;\n"+pt+'\n'+open('bagset.js').read()+'\n'+hair+'\nclass Jopay extends'+rest
+open('jopay.js','w').write(out)
+d=open(W+'drape.js').read();x="const SET={";assert d.count(x)==1
+d=d.replace(x,x+"""
+  // Jopay: a wide tee to the hip, denim that is stiff, and a rolled cuff that stays round
+  jop:[{p:'shorts',hard:3.2,z0:76.5,z1:60,N:4,A:.45,ax:s=>[s*12.5,1.2],legs:1,un:[],grip:.8,gap:.45,leg:[7.7,5.2,.45],cmp:.97,even:3,bend:.5,f:[1.1,4.2],top:0,lvl:2,zs:78.5,mx:2.5,ex:1.01},
+       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:.9,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],""");open('drape_j.js','w').write(d)

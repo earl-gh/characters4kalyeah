@@ -1,0 +1,2 @@
+// the creature bag: size of its body, places of the strap on it, weight of its swing, room to leg and arm
+const BS={c:[29.5,.8,85],h:[10.2,9.8,11.2],r:6,arm:48,w:9.5,z:.42,ac:.45,fx:26,ot:62,gap:.35,bz:.5,wind:.02,bw:16,bh:2.2};

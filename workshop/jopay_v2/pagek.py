@@ -1,0 +1,20 @@
+"""Jopay's page: the shared motion page with her model, her class, her hair and bag materials. python3 pagek.py"""
+import shutil,numpy as np
+from PIL import Image
+P='/home/user/characters4kalyeah/characters/C03_Inggo/polish/'
+for f in('core.js','narda.js','berry.js','three.min.js','p.png','pouch.png','pouch_n.png','s.png','sn.png','clips_nf.js','berry0.json','berry1.json','berry_c.png','berry_e.png','berry_i.png','berry_n.png'):shutil.copy(P+f,'site/'+f)
+s=open('../nrd/site/film.html').read()
+def R(a,b):
+    global s
+    assert s.count(a)>=1,a[:90];s=s.replace(a,b)
+R('<script src="narda.js"></script>','<script src="narda.js"></script><script src="jopay.js"></script>');R("fetch('narda.json')","fetch('jopay.json')");R("new NardaHero(N).fine('nar')","new JopayHero(N).fine('jop')")
+i=s.index("ms=[mt(a,{normalMap:n");j=s.index("const FU=",i);s=s[:i]+"ms=[mt(a,{normalMap:n,roughnessMap:rr,roughness:1}),mt(p),mt(po,{normalMap:pon,roughness:.92}),mt(sl,{normalMap:sn,roughness:.72}),mt(hc,{normalMap:hn,roughness:.62}),mt(bg,{roughness:.86,vertexColors:true})];"+s[j:]
+R("rr=await tx('r.png',0)","rr=await tx('r.png',0),bg=await tx('bag.png',1)")
+R('ms[9]','ms[4]');R("of['lens','glass','tips','pads']","of[]");R("vec3(.13,.095,.075)","vec3(.03,.026,.025)");R("(z-34)/6","(z-54)/4")
+R("if(N.shade){const c=new Float32Array(Sk.n*3).fill(1);","{const c=new Float32Array(Sk.n*3).fill(1),q=new Float32Array(Uint8Array.from(atob(N.cbc),c=>c.charCodeAt(0)).buffer);c.set(q,N.cb[0]*3);")
+R("for(const[i,v]of N.shade)for(let k=0;k<3;k++)c[i*3+k]=v*(k?1:1.04);","")
+R('geo=new T3.BufferGeometry();','geo=window.geo=new T3.BufferGeometry();')
+open('site/film.html','w').write(s);shutil.copy('drape_j.js','site/drape.js');shutil.copy('jopay.js','site/jopay.js')
+FL=Image.FLIP_TOP_BOTTOM
+h=np.asarray(Image.open('h_a_c.png').convert('RGB')).astype(float);l=h.mean(2,keepdims=True);h=h*(np.minimum(l,30+(l-30)*.45)/np.maximum(l,1))*.90;Image.fromarray(h.clip(0,255).astype('u1')).resize((2048,2048),Image.LANCZOS).transpose(FL).save('site/h.png')
+Image.open('h_a_n.png').convert('RGB').resize((2048,2048),Image.LANCZOS).transpose(FL).save('site/hn.png');Image.open('bagw/prop_c.png').convert('RGB').transpose(FL).save('site/bag.png')
