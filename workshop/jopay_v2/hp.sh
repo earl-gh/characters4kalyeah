@@ -1,0 +1,1 @@
+n=${2:-h_a};STEP=${STEP:-.36} python3 hairj2.py $n && SIZE=${SIZE:-1024} python3 hairj2.py $n paint && python3 join.py $n hh.json hh.png && PX=900 bash pic2.sh $1 "t:0:0:0:0:156:64 t:40:0:0:0:156:64 t:90:0:0:0:156:64 t:180:0:0:0:156:64 t:270:0:0:0:156:64 t:320:0:0:0:156:64" hh.json,hh.png

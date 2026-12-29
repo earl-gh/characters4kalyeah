@@ -173,6 +173,8 @@ for _ in range(3):
     W=W+.3*k_[:,None]*(G@W-W)
 W=out_ball(W,np.ones(len(W),bool))
 for h in(0,1):T_=out_ball(W+BJ[h],np.abs(BJ[h]).max(1)>.01);BJ[h]=np.where((np.abs(BJ[h]).max(1)>.01)[:,None],T_-W,0)
+# her ears lie close to the head under the hair
+xa=np.abs(W[:,0]);W[:,0]=np.sign(W[:,0])*np.where(ew>.05,np.where(xa>12.3,12.3+(xa-12.3)*(1-.9*np.minimum(1,ew*1.3)),xa),xa)
 np.savez('headj.npz',V=W,F=F,wi=wi,ww=ww,bl=BJ,tag=tg,row=row,ids=ids,CJ=CJ,RJ=RJ,ear=isear)
 np.savez('h0.npz',W=W,V0=V,F=F,TV=TV,TT=TT)
 if __name__=='__main__':
