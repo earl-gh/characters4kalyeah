@@ -4,7 +4,7 @@ const {I,add,sub,mul,mv,mm,tr,nz,len,cross,rot,sm,cl,D2,dot}=G.KidMath,PH=G.Nard
 const dec=(s,A)=>{const b=typeof atob=='function'?Uint8Array.from(atob(s),c=>c.charCodeAt(0)):new Uint8Array(Buffer.from(s,'base64'));return new A(b.buffer,b.byteOffset,b.byteLength/A.BYTES_PER_ELEMENT)};
 const rod=(u,a)=>{const c=Math.cos(a),s=Math.sin(a),k=1-c,[x,y,z]=u;return[c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
 // towel: rows held, thread, shear and bend, air on the flat and along, own weight, whirls, body sizes, steps
-const TC={fs:.3,fk:.84,wd:.12,ina:.85,r0:6,r1:2.5,st:.95,sh:.45,bd:.6,an:.011,al:.4,at:1.5,dn:.72,lv:.6,lk:.4,g:1700,w0:4,w1:.055,w2:.05,ra:4.4,rf:3.6,rh:14.5,gap:.6,fr:.12,dm:6,n:8,it:5};
+const TC={fs:.4,fk:.9,wd:.12,ina:.85,r0:6,r1:2.5,st:.95,sh:.45,bd:.6,an:.011,al:.4,at:1.5,dn:.72,lv:.6,lk:.4,g:1700,w0:4,w1:.055,w2:.05,ra:4.4,rf:3.6,rh:14.5,gap:.6,fr:.12,dm:6,n:8,it:5};
 const JT={f00:.05,fv:520,fz:420,fw:.56,ff:.95,fa:.00022,fo:9.5,fq:.36,fu:.40,fr0:6,tgap:.75,sgap:.55,tac:.55,tgr:900,tdm:.93,tst:.985,tmx:1.8,sac:.30,sgr:300,sdm:.88,smx:1.6,hw:15,hz:.5,hac:.0032,hgr:3.0,hmx:4.5,bw:10,bz:.32,bac:.010,bgr:4.5,bmx:7,it:7,hr:0,hd:0,hs:14,hm:14,rf:11.9,rb:9.6,rw:11.8,pz:80,bn:4,fm:2.1,f0:96,f1:.65,pk:6,rgap:1.3,d0:5,d1:8,lr:2,lf:9,rl:15.5,prs:.9,ps:3,pl:13.5,rr:10.5,rs:3,up:120,dw:16,ss:4,sk:.8,hb:0};
 class Jumong extends PH{
   constructor(N){super(N);this.V=dec(N.v,Float32Array);this.hair={reset:()=>{this.ho=this.bo=null}};
