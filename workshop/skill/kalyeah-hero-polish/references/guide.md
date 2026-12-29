@@ -1619,6 +1619,16 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 - Skin comes through a collar or an armhole when the neck or the arm moves. Do not lift the cloth. Move the hidden skin back 0.4 to 0.65 cm just under the edge (`collarskin.py`, `strapskin.py`), then look at the aim and the run again.
 - Check clothes at stand, run and aim, front, side and back. The stand picture alone hides the sleeve print and the skin at the edge.
 
+**Armpit at the aim, and the towel (both boys, Jumong).**
+
+- When the arm lifts, the collar bone and shoulder blade carry the joint about 4 cm up and 6 cm forward. The folds of the armpit ride along on a real body. Skin of the armpit with weight only on ribs and arm stays behind and looks dropped. Give the clavicle most of the rib share at the armpit, none 15 cm below, and 60 percent on the armhole of the shirt. Tool: `pitgirdle.py`. Check: `pitcorner.py`, the corner stays 5 to 7 cm under the joint in every move.
+- A towel that turns a corner over needs three things: damping of the cloth against the body (`dm` 6, not 1.4), some stiffness across the weave and in the bend (0.45 and 0.6), and weight. The arms and the whirls of the wind are not the cause.
+- A cloth on the back gets a limit: it lifts toward level, more limit for every cm down, and never past it. Without the limit the jump and the dash still flip it.
+- Measure the corners of a cloth, not its middle. The middle hangs well while a corner folds over. Tool: `towcorner.js`, all eight moves.
+- Cloth that lies on cloth steps off the faces under it at the end of each frame (`towelOff`). Without it the shirt shows through the towel when an arm lifts.
+- A fault seen during a check gets fixed in the same round, or the user hears why not. A list of open faults is not a result.
+- Pictures for the user show everything the hero carries. Hide the slingshot or the pouch only in work checks. Tool: `pose.js`.
+
 ## 19. Open questions and tests to run
 
 | Question | Test |
@@ -1701,6 +1711,7 @@ IDOLY PRIDE does this with heads: same layout, order and UV for all (source in `
 | 39 | 2026-12-29 | Inggo: shoulder muscle follows the sheet |
 | 40 | 2026-12-29 | All three: armpit lifted under the shoulder joint, ribs no longer follow the arm |
 | 41 | 2026-12-29 | All three: clothes get their own sheet with sewn edges, folds with a cause and soft inside shade |
+| 42 | 2026-12-29 | Armpit of the boys rides on the collar bone; towel of Jumong no longer folds over or lets the shirt through |
 
 **How to change this page:** write the new rule, the reason, the evidence mark and the date. When a [G] is tested, change the mark. When the user corrects something, it becomes [U] the same day.
 

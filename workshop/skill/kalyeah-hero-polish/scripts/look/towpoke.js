@@ -1,0 +1,7 @@
+// node towpoke.js SITEdir : how far the shirt comes through the held part of the towel, cm, worst over a move
+const d=require('path').resolve(process.argv[2])+'/',fs=require('fs');for(const f of['core','narda','jumong','drape'].filter(f=>fs.existsSync(d+f+'.js')))require(d+f+'.js');require(d+'armpit.js');
+const N=JSON.parse(fs.readFileSync(d+'jumong.json')),{sub,dot,nz}=KidMath;
+for(const[k,ch]of[['stand',[[40,{}]]],['run',[[110,{my:1}]]],['jump',[[60,{my:1}],[2,{my:1,jump:true}],[42,{my:1}]]],['dash',[[50,{my:1}],[1,{my:1,dash:true}],[30,{my:1}]]],['aim',[[45,{fire:1}]]]]){const P=new KidPlayer(N.K,[]),H=new JumongHero(N);let mx=0,at=null,cnt=0,fr=0;let F=0;for(const[n,i]of ch)for(let s=0;s<n;s++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},i),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z));F++;if(F<20||F%3)continue;fr++;
+ const D=H.D,o=D.towb.o,m=D.towb.f,p=H.pos,q=H.nor,V=H.V0||H.V;if(!H._tk){H._tk=[];D.part.forEach((a,i)=>{if(a=='tank'&&V[i*3+2]>104)H._tk.push(i)});H._tw=[];for(let i=0;i<m;i++)if(V[(o+i)*3+2]>108)H._tw.push(o+i);H._s=H._tk.map(()=>1)}
+ let c=0;for(const i of H._tk){let b=1e9,e=-1;for(const j of H._tw){const r=(p[i*3]-p[j*3])**2+(p[i*3+1]-p[j*3+1])**2+(p[i*3+2]-p[j*3+2])**2;if(r<b){b=r;e=j}}if(b>2.2)continue;const v=(p[i*3]-p[e*3])*q[i*3]+(p[i*3+1]-p[e*3+1])*q[i*3+1]+(p[i*3+2]-p[e*3+2])*q[i*3+2];if(v>.1)c++;if(v>mx){mx=v;at=[V[i*3],V[i*3+1],V[i*3+2]].map(x=>+x.toFixed(1))+' f'+F}}cnt+=c}
+ console.log(k.padEnd(6),'shirt over towel most',mx.toFixed(2),'at',at,'points a frame',(cnt/fr).toFixed(1))}
