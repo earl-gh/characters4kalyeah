@@ -111,6 +111,9 @@ def tee():
         V[low,2]=80.8
     V=stick(V,F,OV,SH,(~fx).astype(float),rounds=6,reach=3,even=2,both=False);V[low,2]=80.8
     for _ in range(3):D=tens(V);D[fx]=0;V=V+.3*D
+    # rows over the hem go up evenly: none may lie under the edge
+    Pr=rg['P'];K_=6
+    for r in range(1,K_):V[Pr[r]]=V[Pr[0]]*(1-r/K_)+V[Pr[K_]]*(r/K_)
     # the hem hangs free: below the ribs the outline goes on straight, both sides alike, without the dent of the bag and without curling under
     for _ in range(2):V=np.where((V[:,2]<104)[:,None]&(lab!='cuff')[:,None],V*.5+.5*hang(V),V)
     k=sm((93-V[:,2])/5)[:,None];V=V*(1-k)+hang(V)*k

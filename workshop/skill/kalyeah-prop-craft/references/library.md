@@ -89,7 +89,16 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - Measure hem, band and thread rows from the open edge, along the cloth. Hem 2.1 cm, rib 1.7 cm, two thread rows about 0.3 cm apart.
 - The inside of light cloth is a soft warm shade, never gray or black.
 
-## Fluffy bag (Jopay): the wishes are from the user, the build is not approved and did not go through the steps of this skill yet
+## Stylized white wool (Jopay's bag), state 2026-12-29
+
+- **[U]** The wool is stylized, not realistic, made of big parts, soft and fluffy, and white. It must not look like scales, and it must not turn gray. The bag hangs exactly beside her, not in front.
+- **[M]** Tried and rejected: single rounded locks in rows (scales), many slim locks (feathers), 15 thin layers with fine hairs (realistic and gray).
+- **[M]** What works: about 160 fat strands in tufts of two or three, 7 to 8 cm long on a body of 22 cm, sculpted as one volume so that the roots melt together. Tips blunt, every tuft with its own size, lean and bend. The normals come from the volume, so the light is soft.
+- **[M]** White reads as white when the lit parts are 247, 247, 253 and only the folds go to a light lavender. Judge it under the filmic toning of the hero page: a plain viewer burns it out.
+- **[M]** Face, mouth, horns, ears and hoofs are clean grids from `propkit.py` (8,088 triangles). The wool is a reduced sculpt (14,000 triangles), closed, without clean quad rows. A far version is still to be made.
+- Scripts: `workshop/jopay_v2/bagk.py` (creature) and `woolk.py` (wool).
+
+## Fluffy bag (Jopay), older attempt: the wishes are from the user, the build is not approved and did not go through the steps of this skill yet
 
 - What the user wants: a round soft cube, long wool like the sheet, a tall mouth, a chubby chin, small rounded horns that are just growing. It hangs on her side and looks ahead.
 - Wool is one closed body with 11 thin layers over it (2.7 cm deep). Every layer keeps only the faces where locks still stand, so the outer layers have open edges on purpose. The body, mouth, horns, ears, feet and teeth are closed quads.

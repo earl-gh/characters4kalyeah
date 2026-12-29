@@ -46,6 +46,7 @@ ZR=87.0      # height of the rope
 def tank():
     V,F,lab,rg=teej.tee();global NT;a=np.arctan2(V[:,0],-(V[:,1]-CYV));k=np.exp(-((V[:,2]-ZR)/2.0)**2);low=(V[:,2]<104)
     V[low]=V[low]-np.c_[np.sin(a),-np.cos(a),0*a][low]*(k*1.15)[low][:,None];NT=len(V);setrad(V,F);RG_.update(rg)
+    OUT_=lambda c:c-np.c_[0*c[:,0],0*c[:,0]+1,np.minimum(c[:,2],110)];F=teej.orient2(V,F,OUT_)      # the way out must be known before the edge turns in
     nrm=np.zeros_like(V);fn=np.cross(V[F[:,2]]-V[F[:,0]],V[F[:,3]]-V[F[:,1]]);[np.add.at(nrm,F[:,i],fn) for i in range(4)];nrm=nz(nrm)
     for l in(rg['collar'],rg['cuff_l'],rg['cuff_r'],rg['hem']):V,F=lip(V,F,l,-nrm[l]*1.5)
     F=teej.orient2(V,F,lambda c:c-np.c_[0*c[:,0],0*c[:,0]+1,np.minimum(c[:,2],110)]);wi,ww=torsoW(V);return V,F,wi,ww
