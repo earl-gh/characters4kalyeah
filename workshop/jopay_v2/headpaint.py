@@ -23,6 +23,8 @@ def face(P,N):
     u=np.abs(x);bz=np.interp(u,[2.7,3.4,5.8,8.5,10.7,11.6],[160.9,161.55,163.0,163.75,163.15,162.6]);th=np.interp(u,[2.7,3.4,5.8,8.5,10.7,11.6],[.62,.72,.72,.58,.28,.1])
     w=w*(1-sm((z-bz-th)/.34));w=w*(1-sm((3.35-u)/.4)*sm((z-159.7)/.9));w=w*(1-sm((u-10.9)/.7)*sm((z-159.6)/.8))
     for mx,mz in((6.1,150.6),(-6.0,149.2)):w=w*(1-.75*np.exp(-(((x-mx)/1.25)**2+((z-mz)/.8)**2)))
+    # cheeks and sides of the jaw: the soft shade of the sheet turns into a gray patch in the light of the page, so plain skin there. Mouth, nose and eyes keep the sheet
+    ed=np.interp(z,[142,146,148.4,151.5,154.5],[2.6,3.6,6.9,6.9,6.0]);w=w*(1-sm((u-ed)/1.5)*sm((155.2-z)/1.4))
     w=w*(1-.30*sm((z-158.9)/.8)*sm((bz-th-z)/.6)*(y<0))      # the lid is a little less red, the light of the page warms it already
     c=b*(1-w[...,None])+f*w[...,None]
     # the lash line of the sheet: thin at the nose, thick to the outside, ends in a small point

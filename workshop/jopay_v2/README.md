@@ -37,4 +37,8 @@ The bag hangs where the slingshot arm swings back. Springs that push the arm awa
 
 A stiffer arm spring (`la` 55) breaks at 60 frames a second. Leave it at 28.
 
-Open: for about 0.1 s after a shot in the run the arm sinks up to 4 cm into the wool. Hair sinks up to 1.4 cm into the shirt in the run. A far version of the bag is missing.
+Open: for about 0.1 s after a shot in the run the arm sinks up to 4 cm into the wool. A far version of the bag is missing.
+
+Cheeks: the soft shade of the sheet became a gray patch on her right cheek. `headpaint.py` uses plain skin on cheeks and jaw. A faint light line that stays there is sun between two locks of hair, it is gone with cast shadows off.
+
+Hair against shirt: `clipk.js` goes by the nearest point and overstates the depth at folds (2.1 cm). `hairdbg.js` measures to the surface at that worst moment: nothing is more than 1 cm over its rest depth.

@@ -1,0 +1,5 @@
+const d='./site/';for(const f of['core','narda','drape','armpit','jopay'])require(d+f+'.js');const N=require(d+'jopay.json'),CS=[...require('../nrd/clips_nf.js'),...require('../nrd/clips_shot.js')],c=CS[11];
+const P=new KidPlayer(N.K,[]),H=new JopayHero(N);const h0=H.hems;H.hems=()=>{};const st=i=>{P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},i),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))};for(let i=0;i<20;i++)st({});
+for(let f=0;f<=264;f++){if(f==215)H.hems=h0;st(c.fn(f/60+1e-7))}
+const Q=H.LH,V=H.V,o=[0,0,0],v=H.hair.hv;let m=H.skinmap(6);let L=[];for(const a of Q.k){const j=v[a]*3,r=Math.hypot(V[j]-11,V[j+1]-10,V[j+2]-130);if(r<2.5){const e=H.over_(m,H.pos[j],H.pos[j+1],H.pos[j+2],o);L.push([r.toFixed(1),'g',Q.g[a].toFixed(2),'d',e.toFixed(2),'t',Q.t[Q.at[a]].toFixed(2)].join(' '))}}
+console.log(L.slice(0,10).join('\n'));let mx=[];for(let q=0;q<26;q++)mx.push(Math.hypot(Q.A[q*3],Q.A[q*3+1],Q.A[q*3+2]).toFixed(1));console.log('A',mx.join(' '));let n=[0,0,0];for(const a of Q.k){const j=v[a]*3,e=H.over_(m,H.pos[j],H.pos[j+1],H.pos[j+2],o),f=Q.g[a]-e;if(e<90){if(f>1)n[0]++;if(f>9)n[1]++}else n[2]++}console.log('left over >1cm, >9cm, none:',n.join(' '))
