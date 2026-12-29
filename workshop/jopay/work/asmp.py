@@ -4,7 +4,7 @@ from clothp import *
 from hairlocksp import CH
 import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components as CCs
-Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=Q['FI'];LMAP=Q['LMAP'];HZ=np.load('hairq.npz');BGC=pickle.load(open('bag.pkl','rb'));BUV.update(Q['BUV']);STRC=Q['STRC'];SHN=Q['SHN'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz')
+Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=Q['FI'];LMAP=Q['LMAP'];BGC=pickle.load(open('bag.pkl','rb'));BUV.update(Q['BUV']);STRC=Q['STRC'];SHN=Q['SHN'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz')
 b2=np.array([IX.get(b,-1) for b in bn])
 for k in('leg','head','sole_l','sole_r','strap'):
     a=list(P[k]);w=a[3];wi=b2[a[2]];assert (wi[w>1e-4]>=0).all(),k;wi[wi<0]=0;P[k]=(a[0],a[1],wi,w)
@@ -132,17 +132,7 @@ sys.path.append('../n43');import bag as BG_
 BG=BG_.hang(CORD,0.,-74.);n_=len(BG['v']);G.append(('pouch',dict(v=BG['v'],uv=BG['uv'],n=BG['n'],src=np.full(n_,-1),T=BG['T'],wi=np.tile([IX['pouch_swing'],0,0,0],(n_,1)),ww=np.tile([1.,0,0,0],(n_,1)))));H['pouch_swing']=BG['H']
 sv,sn,su,sT,s0=sub('sling');hl=Hn['hand_l'];R_=RH['l'];sv=(sv-hl)@R_.T*KH+H['hand_l'];G.append(('sling',dict(v=sv,uv=su,n=sn@R_.T,src=np.full(len(sv),-1),T=sT,wi=np.tile([IX['hand_l'],0,0,0],(len(sv),1)),ww=np.tile([1.,0,0,0],(len(sv),1)))))
 # hair: every lock unrolled along its length, the cap in clean charts
-hv=HZ['V'];hq=HZ['Q'];HM=int(HZ['M']);qq=hq[:,3]>=0;import xatlas
-HUV=np.zeros((len(hq),4,2));AC=np.zeros((len(hq),4,3));nc_=int(HZ['ncap']);U,nch,_,_=huv.unwrap(hv[:int(HZ['cv'])],hq[:nc_]);HUV[:nc_]=U*1024/18;lo_=int(HZ['cv']);fo_=nc_;hw_=[]
-for li,(nv,nf) in enumerate(zip(HZ['nv'],HZ['nf'])):
-    X=hv[lo_:lo_+nv];n_=nv//HM;R3=X.reshape(n_,HM,3);cir=np.linalg.norm(R3-np.roll(R3,1,1),axis=2).sum(1);wd=np.percentile(cir,70);st=np.r_[0,np.cumsum(np.linalg.norm(np.diff(R3.mean(1),axis=0),axis=1))];f=hq[fo_:fo_+nf]-lo_;c=f%HM;row=f//HM;lad=(row==0).all(1);c=np.where((c==0)&(c.max(1)==HM-1)[:,None]&~lad[:,None],HM,c);HUV[fo_:fo_+nf]=np.stack([c/HM*wd,st[row]-np.where(lad[:,None],.25*np.minimum(c,HM-1-c)/HM,0)],-1)+[1000+li*100,0];AC[fo_:fo_+nf]=np.stack([c/HM,st[row]/max(st[-1],1e-6),np.full(c.shape,li+1.)],-1);lo_+=nv;fo_+=nf
-ht=np.r_[hq[:,:3],hq[qq][:,[0,2,3]]];hacc=np.concatenate([AC[:,:3],AC[qq][:,[0,2,3]]])
-fn_=nz(np.cross(hv[ht[:,1]]-hv[ht[:,0]],hv[ht[:,2]]-hv[ht[:,0]]));vn_=np.zeros_like(hv);[np.add.at(vn_,ht[:,i],fn_) for i in range(3)]
-tU=np.r_[HUV[:,:3],HUV[qq][:,[0,2,3]]].reshape(-1,2);uu,ui=np.unique(np.round(tU*1e4),axis=0,return_inverse=True);at=xatlas.Atlas();at.add_uv_mesh((uu/1e4).astype(np.float32),ui.reshape(-1,3).astype(np.uint32));po=xatlas.PackOptions();po.resolution=1024;po.padding=3;po.rotate_charts=True;po.bruteForce=False;at.generate(pack_options=po);vm,ix,hU=at[0];print('hair charts',at.chart_count,'filled',round(at.utilization,2),at.width,at.height,'sheets',at.atlas_count);ixo=ui.reshape(-1,3);assert (vm[ix]==ixo).all()
-sn_=np.linalg.norm(vn_,axis=1);ra=nz(hv-CH);k=sm((sn_-.35)/.8)[:,None];HNN=nz(nz(vn_)*k+ra*(1-k))
-hu=np.concatenate([hU[ix],hU[ix][:,:1]],1);hf=np.c_[ht,-np.ones(len(ht),int)];np.savez('hairuv.npz',V=hv,T=ht,U=hU[ix],A=hacc,cv=int(HZ['cv']))
-hw=W({'head':np.ones(len(hv))},len(hv))
-HP=pk(hv,hf,hu,*hw,np.full(len(hv),-1),weld=False,nn=HNN);G.append(('hair',HP))
+HG_=np.load('hair/g.npz');hv=HG_['v'].astype(float);n_=len(hv);HP=dict(v=hv,uv=HG_['u'].astype(float),n=HG_['n'].astype(float),src=np.full(n_,-1),T=HG_['i'].astype(int),wi=np.tile([IX['head'],0,0,0],(n_,1)),ww=np.tile([1.,0,0,0],(n_,1)),id=np.arange(n_));G.append(('hair',HP))
 # the creature bag: own sheet, one bone. jopay.js lets it swing under the strap
 n_=len(BGC['V']);G.append(('bag',pk(BGC['V'],BGC['F'],BGC['UV'],np.tile([IX['bag_01'],0,0,0],(n_,1)),np.tile([1.,0,0,0],(n_,1)),np.full(n_,-1),weld=False,nn=BGC['N'])))
 np.savez('bagmesh.npz',V=BGC['V'],F=BGC['F'],UV=BGC['UV'],part=BGC['part'],tid=BGC['tid'])
@@ -180,7 +170,7 @@ for nm_ in('knee','elbow'):
 part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';part[off[gi['bag']]:off[gi['bag']+1]]='bag';D['part']=part.tolist()
 D['nt']=int(NT);nl_=len(SHN['rings'][0]);D['roll']=dict(p='shorts',i=[]);SRG=np.full(len(P['shorts'][0]),-1);m_=SHN['cols'];fo=SHN['first'];nr_=(len(P['shorts'][0])-fo)//(2*m_);SRG[fo:fo+2*nr_*m_]=np.tile(np.repeat(np.arange(nr_),m_),2);D['roll']['i']=(np.where(SRG>=SHN['NL']+2)[0]+of['shorts']).tolist();np.savez('srg.npz',r=SRG,NL=SHN['NL'],cols=m_);print('rings of a leg of the shorts',nr_)
 # hair for the motion: which lock and which row every point has. The strap: its middle line and frame at rest
-D['lk']=dict(M=int(HZ['M']),cv=int(HZ['cv']),nv=HZ['nv'].tolist(),grp=[int(x) if not isinstance(x,str) else x for x in HZ['grp'].tolist()],id=b64(HP['id'].astype('i4')),o=int(off[gi['hair']]))
+from hairmove import places;D['lk']=dict(o=int(off[gi['hair']]),n=len(HP['v']),**places(HP['v']))
 C_,u_,w_=STRC;D['stp']=dict(C=np.round(C_,3).tolist(),u=np.round(u_,4).tolist(),w=np.round(w_,4).tolist(),o=int(of['strap_b']),n=len(P['strap_b'][0]),M=10);_g=dict(G)['bag'];D['fur']=b64(BGC['COL'][_g['id']].astype('f4'));D['cb']=dict(C=BGC['C0'].tolist(),fw=BGC['fw'].tolist(),rt=BGC['rt'].tolist(),o=int(off[gi['bag']]))
 # rope ends lie on the shirt
 # solid balls of the shorts for the hem, of the arms and the neck for the towel

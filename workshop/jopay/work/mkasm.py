@@ -22,6 +22,7 @@ r("'teeth','gasket','frame','lens','bridge','strap_g','ribbon','sole_l'","'teeth
 r("strap=1.3,frame=1.2,lens=1.2,gasket=.9,bridge=.9,strap_g=.9,ribbon=.9,","strap=1.3,band_w=1.2,band_r=1.2,strap_b=.9,")
 r('tank=1.05,shorts=.92','tank=1.3,shorts=.95')
 cut("v_=GR['ribbon'][0]","N=json.load")
+r("HZ=np.load('hairq.npz');","")
 r("json.load(open('old/site/hero.json'));D={","json.load(open('old/site/hero.json'));K['S']=S if 'S' in globals() and np.ndim(S)==0 else K['S'];D={")
 cut("rv,rf,rw,rww=P['rope'][:4]","# pouch and slingshot")
 r("BG=BG_.hang(P['rope'][0],float((P['rope'][0][:,1].min()+P['rope'][0][:,1].max())/2),-74.)","BG=BG_.hang(CORD,0.,-74.)")
@@ -30,7 +31,7 @@ ca_=np.linspace(0,2*np.pi,8,False);a_=np.radians(-74.);o_=np.array([np.sin(a_),-
 if (np.cross(q_[:,2]-q_[:,0],q_[:,3]-q_[:,1])*(q_.mean(1)-np.repeat((m_c[1:]+m_c[:-1])/2,8,0))).sum()<0:cf_=cf_[:,::-1];cu_=cu_[:,::-1]
 G.append(('rope',pk(CORD,cf_,cu_,*W({'pelvis':np.ones(len(CORD))},len(CORD)),np.full(len(CORD),-1))))
 # pouch and slingshot are""")
-r("k_=.45*sm((129.5-hv[:,2])/6);hw=W({'head':1-k_,'neck_02':k_},len(hv))","hw=W({'head':np.ones(len(hv))},len(hv))")
+cut("hv=HZ['V'];hq=HZ['Q']","G.append(('hair',HP))","""HG_=np.load('hair/g.npz');hv=HG_['v'].astype(float);n_=len(hv);HP=dict(v=hv,uv=HG_['u'].astype(float),n=HG_['n'].astype(float),src=np.full(n_,-1),T=HG_['i'].astype(int),wi=np.tile([IX['head'],0,0,0],(n_,1)),ww=np.tile([1.,0,0,0],(n_,1)),id=np.arange(n_));""")
 r("G.append(('hair',HP))","""G.append(('hair',HP))
 # the creature bag: own sheet, one bone. jopay.js lets it swing under the strap
 n_=len(BGC['V']);G.append(('bag',pk(BGC['V'],BGC['F'],BGC['UV'],np.tile([IX['bag_01'],0,0,0],(n_,1)),np.tile([1.,0,0,0],(n_,1)),np.full(n_,-1),weld=False,nn=BGC['N'])))
@@ -40,7 +41,7 @@ r("d=TR.blink(HD,PFA);","d=HD['bl'].sum(0);")
 r("part[off[gi['rope']]:off[gi['rope']+1]]='rope';","part[off[gi['rope']]:off[gi['rope']+1]]='rope';part[off[gi['bag']]:off[gi['bag']+1]]='bag';")
 cut("D['nt']=int(NT);","# rope ends lie","""D['nt']=int(NT);nl_=len(SHN['rings'][0]);D['roll']=dict(p='shorts',i=[]);SRG=np.full(len(P['shorts'][0]),-1);m_=SHN['cols'];fo=SHN['first'];nr_=(len(P['shorts'][0])-fo)//(2*m_);SRG[fo:fo+2*nr_*m_]=np.tile(np.repeat(np.arange(nr_),m_),2);D['roll']['i']=(np.where(SRG>=SHN['NL']+2)[0]+of['shorts']).tolist();np.savez('srg.npz',r=SRG,NL=SHN['NL'],cols=m_);print('rings of a leg of the shorts',nr_)
 # hair for the motion: which lock and which row every point has. The strap: its middle line and frame at rest
-D['lk']=dict(M=int(HZ['M']),cv=int(HZ['cv']),nv=HZ['nv'].tolist(),grp=[int(x) if not isinstance(x,str) else x for x in HZ['grp'].tolist()],id=b64(HP['id'].astype('i4')),o=int(off[gi['hair']]))
+from hairmove import places;D['lk']=dict(o=int(off[gi['hair']]),n=len(HP['v']),**places(HP['v']))
 C_,u_,w_=STRC;D['stp']=dict(C=np.round(C_,3).tolist(),u=np.round(u_,4).tolist(),w=np.round(w_,4).tolist(),o=int(of['strap_b']),n=len(P['strap_b'][0]),M=10);_g=dict(G)['bag'];D['fur']=b64(BGC['COL'][_g['id']].astype('f4'));D['cb']=dict(C=BGC['C0'].tolist(),fw=BGC['fw'].tolist(),rt=BGC['rt'].tolist(),o=int(off[gi['bag']]))
 """)
 r("site/inggo.json","site/jopay.json",2)
