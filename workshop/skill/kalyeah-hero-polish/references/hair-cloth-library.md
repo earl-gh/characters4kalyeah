@@ -166,3 +166,13 @@ Proven on three heads: short spiky, long wavy, layered. **Not tried yet:** tails
 - `spiky` is the least finished style. Trace the front spikes of the sheet and give them as `parts`.
 - No curls, braids or buns.
 - The kit is tested on a plain egg and on the shape of one real head. No hero wears it yet.
+
+## Lessons from Jopay (hair to the shoulder, loose shirt off one shoulder)
+
+- **Hair against a raised shoulder:** the nearest skin can be the wrong side for a lock that is deep inside. Front locks search the way out to the front, back locks to the back, side locks up. About 300 places carry the push, closer together (2 cm) at the tips.
+- **After the push, even it out:** what one place does more than its neighbours goes back, else a lock crumples when the hand passes.
+- **Temple locks vanish when the solid is hollowed:** mark the skin near them as far away.
+- **Dark dashes on a hem are paint, not shape,** when they stay with the light off. The dark tone of the turned edge lay on the outside in the texture. Look at the plain color picture before moving any point.
+- **A collar crumples when the arm is up:** keep the edge and 5 cm of cloth beside it in the shape of its neighbours, then lay the turned edge in again.
+- **The guard arm on the move** opens the elbow 18 degrees more for a hero with a large head, so the slingshot stays 2.6 cm or more from the head. Speed and timing do not change.
+- **A brown band on the thigh** in one picture was only the shadow of the arm. Turn the shadow off before repairing.

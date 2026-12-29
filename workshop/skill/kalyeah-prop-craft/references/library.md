@@ -88,3 +88,12 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 
 - Measure hem, band and thread rows from the open edge, along the cloth. Hem 2.1 cm, rib 1.7 cm, two thread rows about 0.3 cm apart.
 - The inside of light cloth is a soft warm shade, never gray or black.
+
+## Fluffy bag (Jopay), judged by the user
+
+- What the user wants: a round soft cube, long wool like the sheet, a tall mouth, a chubby chin, small rounded horns that are just growing. It hangs on her side and looks ahead.
+- Wool is one closed body with 11 thin layers over it (2.7 cm deep). Every layer keeps only the faces where locks still stand, so the outer layers have open edges on purpose. The body, mouth, horns, ears, feet and teeth are closed quads.
+- About 24,800 triangles, most of them in the layers. The far version keeps the body and every third layer.
+- Horns of a young carabao: short, dark, round at the tip, with two or three soft rings. A pointed tip looks grown and angry.
+- Rubber ballers: 1.1 cm high, flat outside, round edges, a little loose and crooked. A thin ring looks like a bracelet.
+- A strap over a loose shirt follows the cloth of every frame, not the bones, and keeps 0.4 cm above it.
