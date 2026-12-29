@@ -92,6 +92,9 @@ class Jumong extends PH{
       const F=n=>new Float64Array(n);c=W.cp={A:Int32Array.from(L,l=>l[0]*3),B:Int32Array.from(L,l=>l[1]*3),l0:Float64Array.from(L,l=>l[2]),s:Float64Array.from(L,l=>l[3]),m:Uint8Array.from(L,l=>l[4]),x:F(N*3),v:F(N*3),q:F(N*3),n:F(N*3),t0:F(N*3),hold:F(N),k:F(N),r:F(N),cp:F(N*3),cn:F(N*3),cu:F(N*3),ok:new Uint8Array(N),tm:0,new_:1,
         b:[...Array(T.n).keys()].filter(i=>T.p0[i*3+1]>-1&&T.p0[i*3+2]>62),pb:null};
       for(let r=0;r<rows;r++)for(let k=0;k<w;k++){const i=id(r,k);c.hold[i]=1-sm(cl((r-Z.r0)/Z.r1,0,1));c.k[i]=k;c.r[i]=r}}
+    // the tucked end goes where the live collar goes, so the fold always stays over its top
+    if(!c.rim){const top=[];for(let i=0;i<T.n;i++)if(T.p0[i*3+1]>2&&T.p0[i*3+2]>112)top.push(i);c.rim=[];for(let k=0;k<w;k++){const j=W.loc.get(o+6*w+k)*3,l=top.map(i=>[i,Math.hypot(T.p0[i*3]-W.p0[j],T.p0[i*3+1]-W.p0[j+1],T.p0[i*3+2]-W.p0[j+2])]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(([i,d])=>[i,1/(d+.4)**2]),g=l.reduce((a,b)=>a+b[1],0);c.rim.push(l.map(([i,a])=>[i,a/g]))}}
+    if(T.t){const D_=c.rim.map(l=>[0,1,2].map(e=>l.reduce((a,[i,g])=>a+(T.x[i*3+e]-T.t[i*3+e])*g,0)));for(let p=0;p<6;p++){const o=D_.map(a=>a.slice());for(let k=0;k<w;k++)for(let e=0;e<3;e++)D_[k][e]=(o[Math.max(k-1,0)][e]+2*o[k][e]+o[Math.min(k+1,w-1)][e])/4}for(let i=0;i<N;i++){const g=c.hold[i];if(g>0)for(let e=0;e<3;e++)t[i*3+e]+=D_[c.k[i]][e]*g}}
     const x=c.x,v=c.v,q=c.q,P=[this.P[X.head],this.P[X.upperarm_l],this.P[X.lowerarm_l],this.P[X.upperarm_r],this.P[X.lowerarm_r],this.P[X.hand_l],this.P[X.hand_r],this.P[X.neck_01]].map(a=>a.slice());
     // his back: the live shirt under every point, now and one frame before
     const S=T.x,SN=T.NN,nb=c.b;if(!c.pb||c.new_||Math.hypot(t[0]-c.t0[0],t[1]-c.t0[1],t[2]-c.t0[2])>60){x.set(t);v.fill(0);c.t0.set(t);c.pb=Float64Array.from(S);c.pj=P;c.vb=[0,0,0];c.new_=0}

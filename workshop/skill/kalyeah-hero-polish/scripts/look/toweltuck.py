@@ -4,17 +4,22 @@ import sys,subprocess
 from wearlib import *
 from kidtraps import enc
 from scipy.interpolate import griddata
-def run(site,a,b,half=7.0,low=12.6,fan=12.,seen=25.3):
+def run(site,a,b,half=6.6,low=12.6,fan=12.,seen=25.3):
     J,v,nn,T,sr,p=load(a);src=np.frombuffer(base64.b64decode(J['src']),np.int32);o,w,h=J['tow']['o'],J['tow']['w'],J['tow']['h'];m=p=='tank';K=weld(v,m.astype(float));X=np.zeros((K.max()+1,3));X[K]=v
-    R=max((X[l] for l in loops(T[m[T].all(1)],v,K) if abs(X[l][:,0].mean())<4),key=lambda R:R[:,2].mean());R=R[R[:,1]>2];R=R[np.argsort(R[:,0])]
+    # the real top of the back collar, by column. Not the open edge of the mesh: that is the end of the turned-in lip, 1.2 cm lower
+    back=v[m&(v[:,1]>2)&(v[:,2]>112)];gx=np.linspace(-half-1.5,half+1.5,41);top=[]
+    for q in gx:
+        n_=back[abs(back[:,0]-q)<1.1];e_=n_[n_[:,2]>n_[:,2].max()-.5];top.append([q,e_[:,1].mean(),n_[:,2].max()])
+    R=np.array(top);print('collar top at 0:',R[20].round(2))
     out=m&(nn[:,1]>.15)&(v[:,1]>2);P=v[out];Y=lambda x,z:griddata(P[:,[0,2]],P[:,1],np.c_[np.clip(x,-10.5,10.5),np.maximum(z,70)],'linear',fill_value=np.nan)
     u=np.linspace(-1,1,w);G=np.zeros((h,w,3));wave=.5+.5*np.cos(np.pi*3.5*u+.5)+.18*np.sin(9*u+1)
     x=half*u;ry,rz=np.interp(x,R[:,0],R[:,1]),np.interp(x,R[:,0],R[:,2])
-    ry=gauss(ry);rz=gauss(rz)
-    rd=1-abs(u)**6;G[6]=np.c_[x,ry-.05+.25*wave,rz+.38+(.34+.22*wave)*rd]
+    for _ in range(3):ry=gauss(ry);rz=gauss(rz)
+    ed=sm((abs(u)-.62)/.38)                  # 1 at the side edges: the corners are drawn in and go down first
+    G[6]=np.c_[x*(1-.10*ed),ry+.05+.15*wave-.1*ed,rz+.58+.12*wave-.62*ed]         # over the top
     for r in range(6):                       # inside, between shirt and back
-        z=rz-(5-r)*.92-.25;y=Y(x,z);y=np.where(np.isnan(y),ry,y);G[r]=np.c_[x*(1-.02*(5-r)),np.minimum(gauss(y)-.5,ry+(5-r)*.45-.95),z+(.45*rd if r==5 else 0)]
-    st=seen/(h-7);W=lambda s:half+(low-half)*sm(s/fan)
+        k=5-r;z=rz-.3-k*.92-.55*ed;y=Y(x,z);y=np.where(np.isnan(y),ry,y);G[r]=np.c_[x*(1-.02*k-(.2+.02*k)*ed),np.minimum(gauss(y)-.6,ry-.72+k*.42),z]
+    st=seen/(h-7);W=lambda s:half+(low-half)*sm((s+.8)/fan)
     for r in range(7,h):
         s=(r-6)*st;xx=W(s)*u;q=G[r-1];z=q[:,2]-st
         for _ in range(4):
@@ -33,7 +38,7 @@ def run(site,a,b,half=7.0,low=12.6,fan=12.,seen=25.3):
         # inside and over the edge it moves with the collar right there
         at=G[r,c] if r>8 else np.array([G[6,c,0],ry[c],rz[c]]);dd,ii=tr.query(at,6);g=1/(dd+.4)**2;q=(M[ti[ii]]*g[:,None]).sum(0)/g.sum();e=np.argsort(-q)[:4];wi[i]=e;ww[i]=q[e]/q[e].sum()
     # hidden skin under the tucked part gives way, nothing above the towel moves
-    k=np.isin(p,['head','chest'])&(v[:,1]>2)&(abs(v[:,0])<9);zr=np.interp(v[:,0],R[:,0],R[:,2]);k=k*sm((zr+.5-v[:,2])/1.3)*(1-sm((zr-v[:,2]-6)/3))*(1-sm((abs(v[:,0])-7)/1.6));v[:,1]-=.55*k;print('skin points eased',int((k>.05).sum()))
+    k=np.isin(p,['head','chest'])&(v[:,1]>2)&(abs(v[:,0])<9);zr=np.interp(v[:,0],R[:,0],R[:,2]);k=k*sm((zr+.2-v[:,2])/1.2)*(1-sm((zr-v[:,2]-6)/3))*(1-sm((abs(v[:,0])-7)/1.6));v[:,1]-=.6*k;print('skin points eased',int((k>.05).sum()))
     J['v']=enc(v);J['nn']=enc(nn);J['wi']=base64.b64encode(wi.tobytes()).decode();J['ww']=enc(ww);json.dump(J,open(b,'w'),separators=(',',':'))
 def gauss(y):
     y=np.asarray(y,float)
