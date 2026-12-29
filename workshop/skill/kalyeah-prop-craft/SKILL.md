@@ -82,7 +82,7 @@ Mirror twins with `mirror=True`: they share the paint. `density=1.5` gives more 
 - 30 or more dots for each cm at 1024, 45 for a thing in the hand. The thinnest painted line is 2 dots or more.
 - The user dropped the triangle limit. As a guide: 2,500 to 4,000 for a held or worn thing, about 10,000 only for a soft round thing seen from very near, and a far version of about a quarter for other players.
 - It reads at 40 dots high: the one clear mark is still there.
-- On the hero: slingshot 1.5 cm or more from the head in every move, no cut into skin or cloth.
+- On the hero: slingshot 2 cm or more from the head in every move, no cut into skin or cloth.
 
 ## What the user decided about props
 

@@ -90,3 +90,11 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - The inside of light cloth is a soft warm shade, never gray or black.
 
 **Worn things over clothes: strap, sash, bag.** Write the order from the skin outward before the first shape, one line for each thing: lies on, lies under, held by what. Look at every crossing on the sheet from the front and from behind, and ask if a person can put it on like that. The sheet of Oriang had a strap under the sash in front and over it behind. The user: unrealistic, it goes under the cloth on both sides [U]. Build each thing from the layer under it: strap 0.3 cm over the shirt, sash 0.8 cm over the strap, with a soft rise of 2.6 cm to each side [M]. A strap with a weight on it takes the shortest way, so let it slide like a rubber band between shoulder and bag, do not draw it. Worked example: `workshop/oriang/work/acc.py`, order and measures in `workshop/oriang/LAYERS.md`.
+## Fluffy bag (Jopay): the wishes are from the user, the build is not approved and did not go through the steps of this skill yet
+
+- What the user wants: a round soft cube, long wool like the sheet, a tall mouth, a chubby chin, small rounded horns that are just growing. It hangs on her side and looks ahead.
+- Wool is one closed body with 11 thin layers over it (2.7 cm deep). Every layer keeps only the faces where locks still stand, so the outer layers have open edges on purpose. The body, mouth, horns, ears, feet and teeth are closed quads.
+- About 24,800 triangles, most of them in the layers. The far version keeps the body and every third layer.
+- Horns of a young carabao: short, dark, round at the tip, with two or three soft rings. A pointed tip looks grown and angry.
+- Rubber ballers: 2.25 cm wide and about 0.7 cm thick (hero of 167 cm), flat outside, round edges, a little loose and crooked. A thin ring looks like a bracelet.
+- A strap over a loose shirt follows the cloth of every frame, not the bones, and keeps 0.4 cm above it.

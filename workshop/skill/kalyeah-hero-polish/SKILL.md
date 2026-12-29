@@ -16,11 +16,13 @@ Polish means the same child, made well. It is not a redesign.
 | When | File |
 |---|---|
 | Always, before any work | `references/user-direction.md`: what the user decided and what they hate |
+| Always, before any work | `references/workflow.md`: the order of the work, the loop for each part, gates with their tools, what to check again after a change, which step makes which fault, anti-clipping, the progress card |
 | Always | `references/heroes.md`: the section of this hero |
 | Before hair or clothes | `references/hair-cloth-library.md`: how VALORANT builds hair, how hair grows, folds, sewing, colors, what failed |
 | Before head, body, clothes, hair, props | `references/match-original.md`: how to stay 1 to 1 with the original and the sheet |
 | Before mesh, weights, UV, texture | `references/guide.md`: use its contents list, read the sections you need |
 | Before retopology of any part | guide section 8 (rings at joints 8.3, cloth 8.5, hair 8.6, face 8.7, closed rings 8.12) and `references/retopo-study.md`: how shipped games lay their rows, and why |
+| Before any head or face | `references/profile-study.md`: the head from the side, numbers of a real child, what looks good, how to move the depth without changing the front |
 | Before any hand or grip | `references/hand-study.md` |
 | Before touching bends or joints | `references/body-study.md`, and guide sections 9 and 10 |
 | Before new moves or skill animation | `references/motion-study.md` |
@@ -37,12 +39,12 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 2. The body is complete and closed inside the clothes, before any cloth.
 3. The top of the shoulder is not pressed down, and no skin bulges below the armpit.
 4. Sewn parts that a player sees (pockets, cuffs, straps) are modeled with thickness and a real opening.
-5. Loose parts (ribbon, strap, bag) never cut into face, ear, clothes, shoulder, arm or slingshot. Count real cuts, not only distances.
+5. Nothing clips, in any move. Anti-clipping is built in from the start with the nine rules in `references/workflow.md`: same bones, a gap, hidden skin deeper, body collision, self-collision, hems last. Loose parts (ribbon, strap, bag) never cut into face, ear, clothes, shoulder, arm or slingshot. Count real cuts, not only distances.
 6. Glass is a solid clear body without any tint (`scripts/mesh/glass.js`).
 7. The slingshot stays 2 cm or more from the face in guard, in every move and in the reload (`slingshot_gap.js`). `K.sl.num.il` moves the guard arm, `K.sl.num.fl` opens the elbow in a reload on the move.
-8. The movement is the same as Narda's (step 10), checked before the first film.
+8. The movement is the same as Narda's (point 10 below), checked before the first film.
 9. The film shows all finished heroes side by side with the column of close cameras. One output, nothing else.
-10. The face passes silhouette matching (`facematch.sh`, guide 18.2) from the front, then the side view: no duck face, no flat or skewed face.
+10. The face passes silhouette matching (`facematch.sh`, guide 18.2) from the front, then the side view: no duck face, no flat or skewed face. No sheet has a side view, so measure the depth against a real child (`sidenum.py`, `references/profile-study.md`): the face hangs under the forehead and close to the ear. Do this before hair, glasses and paint.
 11. Retopology comes after the shape and before UV and paint. Build in quads, with closed rings around eyes, mouth, neck, shoulders, elbows, wrists, fingers, hips, knees and ankles, and cut to triangles once at the end. Take the rows of the artist back first, never thin a mesh with rows by an automatic tool. The gate is `scripts/mesh/meshq.py` for quads and `scripts/measure/loops.py` for closed rings. The sculpted hair is the one exception: it does not bend at joints, so `reduce` makes an even net of triangles that keeps every tip.
 12. The head has the shape of a normal person under the hair (`headtrace.py`). Judge the bulk of the hair from the side.
 13. The hair is one sculpted solid that grows from crown, parting or hairline, with no scales and no bald place (`references/hair-cloth-library.md`, part 1b).
@@ -54,27 +56,29 @@ One hero, one conversation: the user wants each next hero in a separate conversa
 19. The skin has no stray marks at ears, jaw, neck and straps (`skinview.py`, `skinmarks.py`, `marks.sh`, `ears.sh`).
 20. A change that touches how a hero moves, or that gives one hero something the others do not have, is told to the user before it goes in, with the reason.
 
-## The order of work
+## The order of work, and how each part is done
 
-Each step ends with a look at pictures and a check with numbers. Go on only when both agree.
+**`references/workflow.md` decides the order:** prepare with a beauty board, then (1) the bald body: gray shape first, and after the yes of the user net, rig, texture and collision, (2) hair, (3) the face match, (4) clothes and props as separate pieces after the user confirmed the list, (5) every move fully dressed, then finish. Each part runs through its loop and gets locked. The user sees one picture at the end of each step, and two more early: the beauty board before any work, and the gray shape before net, rig and paint. Both need a yes. The numbered points below are the how-to for its parts. They are not an order: the note in front of each one names the step of the workflow where it belongs.
 
-1. **Connect the hero to the finished motion.** One command, a few seconds:
+Each part ends with a look at pictures and a check with numbers. Go on only when both agree.
+
+1. *(Step 0)* **Connect the hero to the finished motion.** One command, a few seconds:
    `bash scripts/connect/connect.sh HERO.fbx ALBEDO.png work/HERO`
    It needs Blender, Node with Playwright, Python with numpy. All 12 heroes pass the joint checks. It gives a page in `work/HERO/site` and a list of faults. Then `node scripts/connect/look_hero.js work/HERO/site sheet.png 0:1:20 1:1.6:60 2:1.4:60 5:0.9:90 7:1.6:60 8:1.5:90` draws a sheet (move:second:angle). Now you see the hero in real moves before you change anything, and every later step can be compared with it.
    Skirt, cape, bag and hair bones only follow their parent here. The body can come through, so do not send pictures of such a hero yet.
-2. **Audit like a stranger.** Measure (`scripts/measure`), look from eight sides, in the game view and close. Write the ten scores of guide section 17 and the worst faults, worst first. Compare with `heroes.md`, some faults are already known.
-3. **Agree the direction with the user**, in one short message: what stays, what changes, brand or likeness questions. **The character sheets of all heroes are in characters4kalyeah, folder `sheets`** (study only). Ask the user for one only when it is missing or too small. The original 3D face is a rough copy of that sheet, so the sheet is the target for the face, the colors and every worn item. Look at each item on the sheet enlarged, front and back, before building it. Then work through without stopping for things the user has already decided.
-4. **Body first:** true volumes, clean closed rings of quads, arms, legs, hands and feet. Take the edge flow from the shared parts, then pull every point onto the ORIGINAL surface with `scripts/match/stick.py` and run the likeness gate `scripts/match/like.py`: under 0.45 cm mean per part, or a stated reason. Measure the shoulder height against the original here (`sil.py`); it came out low on both heroes. The twelve get equal quality, not equal bodies.
+2. *(Step 0)* **Audit like a stranger.** Measure (`scripts/measure`), look from eight sides, in the game view and close. Write the ten scores of guide section 17 and the worst faults, worst first. Compare with `heroes.md`, some faults are already known.
+3. *(Step 0)* **Agree the direction with the user**, in one short message: what stays, what changes, brand or likeness questions. **The character sheets of all heroes are in characters4kalyeah, folder `sheets`** (study only). Ask the user for one only when it is missing or too small. The original 3D face is a rough copy of that sheet, so the sheet is the target for the face, the colors and every worn item. Look at each item on the sheet enlarged, front and back, before building it. Do not ask again about things the user has already decided. The list of clothes and props is asked in step 4.
+4. *(Step 1)* **Body first:** true volumes, clean closed rings of quads, arms, legs, hands and feet. Take the edge flow from the shared parts, then pull every point onto the ORIGINAL surface with `scripts/match/stick.py` and run the likeness gate `scripts/match/like.py`: under 0.45 cm mean per part, or a stated reason. Measure the shoulder height against the original here (`sil.py`); it came out low on both heroes. The twelve get equal quality, not equal bodies.
    **The body is one closed surface, also inside the clothes [the user decided this]:** neck to chest, chest to arms, hands and fingers, belly to pelvis, pelvis to thighs, legs and feet. No floating parts for a player who looks into an opening. Pelvis and upper thighs are a smooth doll shape with plain painted undershorts, never bare skin. Close it with `hips.py`, prove it with `open.js`.
-5. **Weights and bends** on a plain gray mesh. Check the top of the shoulder and the skin below the armpit with the arm hanging, at 90 degrees and at full pull: no pressed step beside the strap, no lump under the arm. The fix is the step `web` in `inggo.js`. No UV before the bends pass. All 16 twist bones need weight, they are empty on every old hero.
-6. **Head, against the sheet:** same camera, same scale, sheet, original and new side by side (`ov.py`). Eye corners, lids, brows, nose, mouth and chin within 2 mm, then the sheet's own colors laid on through that camera (`refface.py`). Then rings round eyes and mouth, a blink that closes, eyes that turn, a left eye that shuts and brows that fold while aiming.
-7. **Hands:** fist, grip and open hand on this child's own skin. This is where the user looks first.
-8. **Clothes and hair** with one general rule each, never fixed case by case. All hair, short or long, is rebuilt as one sculpted solid on the outline of the sheet (part "Hair and cloth" below). Short hair has no motion. Only long hair gets Narda's kind of motion. Reuse the live cloth and the hair from `scripts/motion/narda.js`.
-9. **UV and texture** in the order of guide 13.9.
-10. **Motion and shooting:** the shared moves stay the same. Give the hero a personality in the idle, in head and spine, and in the hand shape. Set the shooting numbers for this body, then check every move with a shot in it.
+5. *(Step 1)* **Weights and bends** on a plain gray mesh. Check the top of the shoulder and the skin below the armpit with the arm hanging, at 90 degrees and at full pull: no pressed step beside the strap, no lump under the arm. The fix is the step `web` in `inggo.js`. No UV before the bends pass. All 16 twist bones need weight, they are empty on every old hero.
+6. *(Frame of the head in step 1, features in step 3)* **Head, against the sheet:** same camera, same scale, sheet, original and new side by side (`ov.py`). Eye corners, lids, brows, nose, mouth and chin within 2 mm, then the sheet's own colors laid on through that camera (`refface.py`). Then rings round eyes and mouth, a blink that closes, eyes that turn, a left eye that shuts and brows that fold while aiming.
+7. *(Step 1)* **Hands:** fist, grip and open hand on this child's own skin. This is where the user looks first.
+8. *(Hair in step 2, clothes in step 4)* **Clothes and hair** with one general rule each, never fixed case by case. All hair, short or long, is rebuilt as one sculpted solid on the outline of the sheet (part "Hair and cloth" below). Short hair has no motion. Only long hair gets Narda's kind of motion. Reuse the live cloth and the hair from `scripts/motion/narda.js`.
+9. *(In every step, after the net)* **UV and texture** in the order of guide 13.9.
+10. *(Step 5)* **Motion and shooting:** the shared moves stay the same. Give the hero a personality in the idle, in head and spine, and in the hand shape. Set the shooting numbers for this body, then check every move with a shot in it.
    **Same movement for every hero [the user decided this].** Every hero is 1.30 m tall in the game, but the motion code draws each one larger, and each one by a different amount. So a hero gets `K.speed=1.075`, `K.tempo=1.07` like Narda, and `K.size` = S / 149.6817, how much larger than Narda the code draws the hero. `core.js` scales every distance, speed and push with `K.size`: run, jump, gravity, slide and dash. All heroes then cover the same ground, jump the same height and step in the same rhythm. `make_hero.py` and `asm.py` set the three numbers. This is a correction of size, never a bonus for one hero. Never correct speed through the tempo of one hero: the heroes then drift out of step. Prove it with `node scripts/measure/real_speed.js core.js HERO.json ...`, `same_moves.js` (hips, spine and head 0 degrees apart) and `feet.js` (planted feet slip under 0.5 cm), all in `scripts/measure`. After a change of `core.js`, `samecore.js old new` must print 0 for Narda. Run the cloth and hand checks after it.
-11. **Film** one short video with labels: all finished heroes side by side at 1.30 m in the same moves, and one column of close cameras on the right, head to chest, one for each hero (`scripts/film/trio_page.py`, `film3.js`: add the new hero to the lists `H` and `HS`; four parts at the same time take about 20 minutes for 40 seconds), look at its frames, send it, ask one question.
-12. **Write the lessons** into the repo guide the same day, and tell the user when this skill should be updated.
+11. *(Step 6, only when the user asks)* **Film** one short video with labels: all finished heroes side by side at 1.30 m in the same moves, and one column of close cameras on the right, head to chest, one for each hero (`scripts/film/trio_page.py`, `film3.js`: add the new hero to the lists `H` and `HS`; four parts at the same time take about 20 minutes for 40 seconds), look at its frames, send it, ask one question.
+12. *(Step 6)* **Write the lessons** into the repo guide the same day, and tell the user when this skill should be updated.
 
 Unity files, lower detail levels and the phone test come after the user approves the look.
 
