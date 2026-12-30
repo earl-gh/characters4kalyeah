@@ -1,11 +1,12 @@
 # Splitter, work scripts
 
-State: gray shape, version 4, waiting for the user. What the user said:
+State: gray shape, version 5, waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
+- on version 4, a fork with a push bar, a foot ledge and a flat blade: "not necessarily shovel". The punch deep into the ground stays, the shovel look goes.
 
-Version 4 is a guava fork with a push bar tied across it, a thick shaft, a ledge for the foot and a flat pointed blade. Real one: foot ploughs have a handle on top, a foot rest near the bottom and tied parts ([foot plough](https://en.wikipedia.org/wiki/Foot_plough), read in a search extract). Rubber bands and any purple are proposals.
+Version 5 is a thick guava fork with a twisted, ridged spike. Two fists on the two arms punch it down. Four notches on the ridges hold it in the ground. Rubber bands and any purple are proposals.
 
 | Script | Does |
 |---|---|
@@ -14,7 +15,8 @@ Version 4 is a guava fork with a push bar tied across it, a thick shaft, a ledge
 | `shape_v1.py` | The rejected straight stake |
 | `shape_v3.py`, `gray_v3.js`, `touch_v3.py` | The crook, replaced. `shape.py` still uses its outline tools |
 | `beside.js` | The gray prop planted beside Narda, for size |
-| `shape.py` | The fork that is pushed down. Writes `gray.json` |
+| `shape_v4.py`, `gray_v4.js` | The fork with a flat blade, replaced |
+| `shape.py` | The fork with the twisted spike. Writes `gray.json` |
 | `gray.js`, `sling.py` | One gray picture with six views. Run `beside.js` first |
 | `ideas.js` | One picture: in the hand and planted. Set THREE to a `three.min.js` |
 
