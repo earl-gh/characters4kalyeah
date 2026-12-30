@@ -74,3 +74,7 @@ The user asked for the net and the texture like the slingshot and the other prop
 - Light: the light map (stone, and the light it throws on the roots) plus a small point light without shadow, `LGT_Splitter`, 6.6 cm above the origin. The light map alone still glows when the point light is off.
 - The green channel of `Normal` points up, as Unity reads it. Soft dark between the roots is painted into the color, so there is no own AO picture.
 - Not tested: Unity, a phone.
+
+## Three more concepts, dropped
+
+After the approval the user asked for three new concepts that could beat the root: split bamboo, tooth of the lightning, nail of the ancestors (`concepts/ideas2.py`, `concepts/sheet2.js`). The user: "why its always something to stab? why just a simple bamboo pole?" All three were a handle on top and a point below, so they were dropped. The approved root is unchanged.
