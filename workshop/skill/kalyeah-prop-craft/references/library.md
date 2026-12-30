@@ -107,3 +107,20 @@ Slingshot arms with 45 N on each band carry about 4 MPa, the handle 8 [M]. Green
 - Horns of a young carabao: short, dark, round at the tip, with two or three soft rings. A pointed tip looks grown and angry.
 - Rubber ballers: 2.25 cm wide and about 0.7 cm thick (hero of 167 cm), flat outside, round edges, a little loose and crooked. A thin ring looks like a bracelet.
 - A strap over a loose shirt follows the cloth of every frame, not the bones, and keeps 0.4 cm above it.
+
+## Splitter, approved 2026-12-30 (`workshop/splitter`)
+
+- **[U]** The root of the berry bush, straight handle in line with the point, a stone inside with the color of the rift on the Branch map, and the stone gives light. Before that the user turned down: a straight stake with a soft bulge and a small nub (it looked like a sex toy), a hand pick, a shovel shape, a fork for two hands, a crooked single grip.
+- **[U]** Concept first, then the object. Six shapes without an idea behind them cost more time than three concepts with one. Show each concept as a finished gray model, never half baked.
+- **[U]** Settle the look of the prop first. How a hand holds it comes later.
+- **[M]** Concepts in gray: solid clay from distance fields (`concepts/clay.py`), so wood grows together without joints. About 10 seconds for one. Give every concept its own outline: three smooth pipes with the same bend look the same.
+- **[M]** Clean net after the clay: every root is one strip along the grain, 10 points round, a row every 1.3 cm. The rubber hides where the roots begin. A thin root starts on the middle line of a thick one, so no blunt end shows. Roots cross each other as closed bodies, the soft dark in the paint makes the joint.
+- **[M]** Four even roots round a stone look like a kitchen whisk. Give each its own thickness and bulge.
+- **[M]** Root bark: copper 150,106,78, dark furrows 102,70,54, light and dark patches long along the grain, a little sage 150,140,104. Round sage spots look like camouflage. Fresh wood at the point 229,208,162 with heart 206,160,118.
+- **[M]** Rift of the Branch map, read from the material BridgeRiftSeal V7: crack 46,222,255, hot core 204,250,255, depth 8,71,112, strength 1.24.
+- **[M]** A glowing stone: the light map carries the color, the color map stays dark (22 percent), or daylight washes the facets out. Paint the light it throws on the parts around it into the same light map: it costs nothing.
+- **[M]** Far version: leave out every second row and column of the same strips. It keeps the sheet and the material.
+- **[M]** The toolkit cannot tell the outside of a flat sawn end. `splitter.py` turns it by hand; `look.js` finds it when it is wrong.
+- **[M]** `look.js` does not draw the light map, so the stone looks dark there. Use `workshop/splitter/show.js`.
+- **[M]** `prop_n.png` has its green channel down. Turn it over for Unity and GLB (`export.py`).
+- Open: the game doc keeps purple for the Splitter and cyan for the Bridge cracks. The user chose the rift cyan after that. Not tested in Unity or on a phone.

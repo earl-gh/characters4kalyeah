@@ -1,6 +1,6 @@
 # Splitter, work scripts
 
-State: finished net, paint and Unity files, in `shared/props/SM_Prop_Splitter`. Not in the game. Waiting for the user. What the user said:
+State: approved by the user as the default Splitter on 2026-12-30. Net, paint and Unity files are in `shared/props/SM_Prop_Splitter`. Not in the game. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
