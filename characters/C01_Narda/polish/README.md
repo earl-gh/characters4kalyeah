@@ -19,3 +19,5 @@
 - `cloth`: white hairband, plaited necklace, river stone. `metal`: silver glasses, for a metal material. `glass.npz`: clear lenses.
 
 The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.
+
+Kneel: the back foot stands on its toes with the heel up. Before, the sole lay flat under a lying shin and the ankle bent 84 to 102 degrees. In the full kneel it now bends 27 to 40, on the way up it passes 75 for a moment. Switch `K.ank` in the json, code `ankle()` and `leg()` in `core.js` (written by `workshop/jopay_v2/kneel.py`). It works only when the body is slow and the knee is near the floor, so jog, run and jump are as before.

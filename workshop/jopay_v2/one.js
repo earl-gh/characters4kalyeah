@@ -1,0 +1,2 @@
+// numbers of the page after loading: points, triangles, time of the rounding step, cracks between copies. node one.js
+const {open}=require('./shot.js');(async()=>{const{b,pg,s}=await open(400,400);console.log(await pg.evaluate(()=>{const r=Sk.rounded,t=performance.now();for(let i=0;i<50;i++)r.step();const ms=(performance.now()-t)/50,g=geo.index.count/3;return JSON.stringify({n:r.n,n2:r.n2,tris:r.tris,g,old:Sk.DP.T.length/3,ms})}));await b.close();s.close()})()
