@@ -173,7 +173,7 @@ for nm in('knee','elbow'):
     for q in 'lr':
         p='leg' if nm=='knee' else 'arm_'+q;s=I['shape'][f'{nm}_{q}'];d=np.zeros((len(IV),3));d[s['i']]=np.array(s['d']).reshape(-1,3);M=MP[('calf_' if nm=='knee' else 'lowerarm_')+q][2];D['shape'][f'{nm}_{q}']=shp(d[PT[p][4]]@M.T,of[p])
 part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='scalp';part[off[gi['rope']]:off[gi['rope']+1]]='rope';D['part']=part.tolist();D['nt']=int(NT)
-D['cuff']=dict(o=int(of['shorts']),fo=int(fo),m=int(m_),nr=int(nr))
+D['K']['toe']=[[11.0,-.9],[10.1,-2.9],[9.7,-3.2],[2.2,-3.2],[10.6,.2],[3.0,2.9]];D['K']['ank']=[28,50,26,10,10,62,16];D['cuff']=dict(o=int(of['shorts']),fo=int(fo),m=int(m_),nr=int(nr))
 col=[]
 for q,s in(('l',1),('r',-1)):
     t0,c0=H['thigh_'+q],H['calf_'+q];lv=P['leg'][0]

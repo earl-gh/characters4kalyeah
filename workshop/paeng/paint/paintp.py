@@ -124,7 +124,7 @@ hh[m]+=.02*np.sin(V[m,0]*2*np.pi/.55)*np.sin(V[m,1]*2*np.pi/.55)*up
 m=is_('strap');C[m]=want([92,124,86])*(1+.02*noi(.8,V[m]))[:,None];RO[m]=.6
 # ---- to the sheets
 def write(S,C,hh,RO,ao,head,F9,cloth,na,nn_,nrg,soft_):
-    I=S['I'];n=len(I);k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
+    I=S['I'];n=len(I);k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<(9 if S is SA else 1e9)
     def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
     a=np.clip(ao,0,1);a=a+(1-a)*soft_;sh=.62+.38*np.clip(a/.92,0,1);cav=np.clip(-F9[:,0]/.35,0,1);C=C*(sh*(1-.18*cav))[:,None]*np.where(head[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1);im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save(na)
     hb=nd.gaussian_filter(put(F9[:,0]+hh,0.)[...,0],.6);yy,xx=np.mgrid[0:R,0:R];cl=put(cloth*1.,0.)[...,0];hb+=cl*.0045*(np.sin(xx*np.pi/1.5)*np.sin(yy*np.pi/1.5));gy,gx=np.gradient(hb);gy=-gy;TU,Vv,Tt=S['TU'],B['V'],S['TT'];e1,e2=Vv[Tt[:,1]]-Vv[Tt[:,0]],Vv[Tt[:,2]]-Vv[Tt[:,0]];a,b=TU[:,1]-TU[:,0],TU[:,2]-TU[:,0];Dt=a[:,0]*b[:,1]-a[:,1]*b[:,0];Dt=np.where(np.abs(Dt)<1e-14,1e-14,Dt)[:,None];cu=np.linalg.norm((e1*b[:,1:2]-e2*a[:,1:2])/Dt,axis=1)/R;cv=np.linalg.norm((e2*a[:,:1]-e1*b[:,:1])/Dt,axis=1)/R;sc=put(np.c_[np.clip(cu[S['t']],.02,1),np.clip(cv[S['t']],.02,1)],(.11,.11))
@@ -133,7 +133,7 @@ def soft(P,lb):      # the face keeps little of the baked shade: no dark spots, 
     f=sm((-P[:,1]-1)/5)*sm((P[:,2]-133)/3);ins=np.clip(lb['cave']+lb['gum']+lb['tongue']+lb['tooth']+lb['lipin'],0,1);return np.where(ins>.4,.0,.72*f+.45*(1-f)*sm((P[:,2]-134)/4))
 so=np.zeros(n);so[HA[0]]=soft(HA[1],hA[5]);skin=is_('head','arm_l','arm_r','leg','chest','hips','leg_cap');put=write(SA,C,hh,RO,ao,skin,F9,is_('tank','shorts'),'site/a.png','site/n.png','site/r.png',so)
 nc=len(SC['P']);write(SC,hC[0],hC[1],hC[2],SC['ao'],np.ones(nc,bool),np.zeros((nc,9)),np.zeros(nc),'site/h.png','site/hn.png','site/hr.png',soft(HC[1],hC[5]))
-Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));e=np.clip(127.5+Wm/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=np.clip(127.5+half(Wm)/.6*127.5,0,255).round().astype(np.uint8)
+Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));e=np.clip(127.5+Wm/1.0*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=np.clip(127.5+half(Wm)/1.0*127.5,0,255).round().astype(np.uint8)
 for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):
     q_=e[...,list(c)].copy()
     if i==2:q_[...,2]=127

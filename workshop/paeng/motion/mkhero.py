@@ -18,7 +18,8 @@ R("*nor[o+2]+1.0;","*nor[o+2]+1.0+PK.mg*fk0*sm(cl((V[o+2]-PK.m0)/2,0,1));")
 # the shirt lies on a lifted thigh: a point of the shirt that is under the pants of the thigh comes up along them, the places around come along, down from the rope
 R("this.bones(B,dt,gz);this.chin(dt)","this.bones(B,dt,gz);this.knee();this.chin(dt)")
 # his legs are short and his body is round: a knee at the chest swings out round the line from hip to foot until it is free of the belly. The foot stays where it is
-R("  cloth(){const D=this.D","""  knee(){const X=this.ix,P=this.P,R=this.R,a=P[X.pelvis],b=P[X.spine_05],ab=sub(b,a),L=dot(ab,ab),fw=mv(R[X.spine_02],[0,-1,0]);this.kn={l:0,r:0};
+R("  cloth(){const D=this.D","""  pit(dt){if(!super.pit)return;super.pit(dt);const W=this.pitA;for(let i=2;i<W.length;i+=3)W[i]*=PK.cr}
+  knee(){const X=this.ix,P=this.P,R=this.R,a=P[X.pelvis],b=P[X.spine_05],ab=sub(b,a),L=dot(ab,ab),fw=mv(R[X.spine_02],[0,-1,0]);this.kn={l:0,r:0};
     const gap=k=>{const t=cl(dot(sub(k,a),ab)/L,0,1),e=sub(k,add(a,mul(ab,t))),f=dot(e,fw),s=len(e);return s-(PK.kr+PK.kf*Math.max(0,f/(s||1)))};
     for(const q of'lr'){const h=P[X['thigh_'+q]],k=P[X['calf_'+q]],f=P[X['foot_'+q]],ax=nz(sub(f,h)),g0=gap(k);if(g0>=0)continue;const sd=mv(R[X.pelvis],[q=='l'?1:-1,0,0]);let best=0;for(const s of[1,-1]){const e=sub(add(h,mv(rot(ax,s*10),sub(k,h))),k);if(dot(e,sd)>0)best=s}
       let an=0;for(let i=2;i<=PK.km;i+=2){an=i;if(gap(add(h,mv(rot(ax,best*i),sub(k,h))))>=0)break}this.kn[q]=an;const Q=rot(ax,best*an);for(const m of['thigh_','thigh_twist_01_','thigh_twist_02_','calf_','calf_twist_01_','calf_twist_02_']){const i=X[m+q];P[i]=add(h,mv(Q,sub(P[i],h)));R[i]=mm(Q,R[i])}}}
@@ -33,7 +34,7 @@ R("  cloth(){const D=this.D",'''  lift(H,fk,spread){const{pos,nor,V}=this,N=H.t,
 R("if(d>0&&b<20){const ag=","if(d>0&&b<PK.b){const fk=fk0*(1-sm(cl((V[o+2]-PK.z0)/PK.z1,0,1))),ag=");R("Math.min(d,1+1.6*(1-fk)+1.2)","Math.min(d,1+PK.dp*(1-fk)+1.2)");R("const N=H.s;N.D.fill(0);","const lk=fk*(1-sm(cl((fx-PK.l0)/PK.l1,0,1)));if(PK.lift&&lk>.01)this.lift(H,lk,spread);const fk0=fk,N=H.s;N.D.fill(0);")
 R("if(dot(q,fw)<1)continue;const x=","const fd=sm(cl((dot(q,fw)+PK.f0)/PK.f1,0,1));if(fd<.01)continue;const x=");R("N.D[i*3+c]=d[c]*m*w}","N.D[i*3+c]=d[c]*m*w*fd}")
 R("isT(i)&&V[i*3+2]<83","isT(i)&&V[i*3+2]<85.4");R("isS(i)&&V[i*3+2]>61)","isS(i)&&V[i*3+2]>62.5)");R("-76.2)/2.2","-78.8)/2.2");R("V[i*3+2]>61.5","V[i*3+2]>63");R("V[i*3+2]<94&&V[i*3+2]>70","V[i*3+2]<98&&V[i*3+2]>72.5");R("z<72?70:30","z<80?PK.nl:40");R("(V[o+2]-72.8)/2","(V[o+2]-75.4)/2");R("*3+2]-68)/5","*3+2]-70)/5")
-R("const DELT=","const PK={on:0,kr:22,kf:5,km:50,l0:104,l1:12,lift:3,lr:25,lg:.7,t0:82,t1:3,mg:1.5,m0:76.5,nl:150,b:30,z0:78.5,z1:3,dp:3.4,w0:88,w1:22,f0:4,f1:9};const DELT=")
+R("const DELT=","const PK={on:0,cr:.5,kr:22,kf:5,km:50,l0:104,l1:12,lift:3,lr:25,lg:.7,t0:82,t1:3,mg:1.5,m0:76.5,nl:150,b:30,z0:78.5,z1:3,dp:3.4,w0:88,w1:22,f0:4,f1:9};const DELT=")
 R(';this.swing(dt)}','}');R('Object.assign(G,{InggoHero:Inggo,InggoSet:JT,RibbonSet:RT});','Object.assign(G,{PaengHero:Paeng,PaengSet:JT,PaengPk:PK});');R('class Inggo extends PH','class Paeng extends PH')
 s='// Paeng on the motion code. Bones, hands, blink, brows and the slingshot come from the shared hero; the sando and the sport shorts are his own. Written by mkhero.py\n'+s[s.index('\n')+1:]
 s=s.replace('1004','D.nt');R("edge(T){const V0=this.V0||this.V,{pos}=this;","edge(T){const V0=this.V0||this.V,{pos}=this,D=this.D;")

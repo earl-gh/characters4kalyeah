@@ -25,3 +25,15 @@ His skull is fully visible, so he keeps his own head net and does not use the sh
 ## Page and motion (`motion/`)
 
 `mkhero.py` writes `paeng.js` from the class of hero 3, `pagep.py` builds the page from the page of hero 4. The cloth file is that of hero 2 with two own entries. `look.js` takes still pictures, `tog.js` switches parts of the code off to find what makes a mark.
+
+What is his own in the motion class:
+
+- The sando lies over a lifted thigh (`lift`), and fades out when the knee is at the chest.
+- His legs are short and his body is round, so a knee that would go into the belly swings outward for a moment (`knee`). The foot stays where it is.
+- The creases of the armpit are half as strong as on the others.
+
+`frownp.py` makes the pull of the brows for the aim, `crunchp.py` the small folds between the eyes. Both run last in `allp.sh`. `nump.json` holds the numbers of his slingshot: resting arm lower, pull at the cheek.
+
+## Checks (`checks/`)
+
+The checks of hero 3 set to him. `__WORK__` stands for the work folder. `aimm.js` in `motion/` measures the hand against the face and the pouch.
