@@ -49,7 +49,7 @@ Then: "we need to finalize the splitter first and now would the player handle it
 |---|---|
 | First straight version, 53 cm, kneeling | The hand misses the handle by 10 cm and holds the top, wrist bent 82 degrees |
 | Handle and roots 7 cm taller, 60 cm in all | The hand is on the handle |
-| Body leans 24 degrees into the punch | Wrist 43 degrees, handle leans 10 to 20 degrees |
+| Body leans 24 degrees into the punch | Wrist 43 degrees, handle leans 20 degrees away from the player |
 | Pull, 12 cm out of the ground | Wrist 22 degrees |
 | Carried in the hand | Wrist 46 degrees, the leaves touch the shirt |
 | On the back, under long hair | Top clears the shoulder, hair covers part of the roots. No strap yet |
