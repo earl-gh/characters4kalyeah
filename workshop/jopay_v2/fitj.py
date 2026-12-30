@@ -63,6 +63,20 @@ def press(V,F,ja,jb,Ts,t0,t1,it=10,fade=.12,twoside=True):
 FI={};LMAP={}      # which template face and point every face and point comes from
 # width and depth of the arm from shoulder to wrist as parts of the arm length, between the three finished heroes: elbow no thinner than the arm over it, the forearm swells right below it, a real wrist
 AT=np.array([.30,.45,.60,.75,.90,1.0,1.1,1.2,1.35,1.5,1.65,1.8,1.9,2.0,2.08,2.25]);AWI=np.array([.180,.176,.174,.172,.171,.174,.179,.180,.171,.158,.142,.123,.108,.097,.103,0]);ADE=np.array([.212,.207,.203,.196,.182,.177,.182,.183,.174,.161,.149,.136,.127,.136,.184,0])
+# against the length of the limb her arms and legs were as thick as on the three, against her broad shoulders and her height too thin (limbs.py): both rulers count the same
+ATH=np.array([1.16,1.17,1.165,1.155,1.145,1.14,1.13,1.115,1.10,1.085,1.09,1.09,1.07,1.04,1.02,1]);AWI=AWI*ATH;ADE=ADE*ATH
+LTH=(np.array([.2,.4,.6,.8,1.,1.2,1.4,1.6,1.75,1.9,2.02]),np.array([1.,1.06,1.065,1.10,1.115,1.095,1.10,1.08,1.055,1.05,1.]))
+def legthick(V,G):
+    from scipy.interpolate import PchipInterpolator as PC
+    f=PC(*LTH);V=V.copy()
+    for q,s in(('l',1),('r',-1)):
+        T0,K0,F0=H['thigh_'+q],H['calf_'+q],H['foot_'+q];m=V[:,0]*s>0;z=V[:,2];t=np.where(z>K0[2],(T0[2]-z)/(T0[2]-K0[2]),1+(K0[2]-z)/(K0[2]-F0[2]));tt=np.arange(.2,2.05,.05);C=[]
+        for a in tt:
+            w=np.exp(-((t-a)/.045)**2)*m;P=V-0;an=np.arctan2(P[:,1]-(P[:,1]*w).sum()/w.sum(),P[:,0]-(P[:,0]*w).sum()/w.sum());n=w>.2;C.append((V[n].max(0)+V[n].min(0))/2 if n.sum()>5 else [np.nan]*3)
+        C=np.array(C);ok=np.isfinite(C[:,0]);C=np.stack([np.interp(tt,tt[ok],C[ok,k]) for k in(0,1)],1)
+        for _ in range(3):C[1:-1]=.5*C[1:-1]+.25*(C[2:]+C[:-2])
+        n=m&(t>.2)&(t<2.02);k=f(t[n]);c=np.stack([np.interp(t[n],tt,C[:,e]) for e in(0,1)],1);V[n,:2]=c+(V[n,:2]-c)*k[:,None]
+    return V
 def armshape(V,F,q):
     """round, dent free rings along the bones. Each ring is a soft curve of three waves, the rings change slowly along the arm"""
     from scipy.interpolate import BSpline,PchipInterpolator as PC
@@ -127,6 +141,7 @@ def body():
         T0,K0,F0=H['thigh_'+q],H['calf_'+q],H['foot_'+q];m=(V[:,0]*s>0);z=V[m,2];t=np.where(z>K0[2],-(z-K0[2])/(T0[2]-K0[2]),(K0[2]-z)/(K0[2]-F0[2])).clip(-.6,.62);c=np.where((z>K0[2])[:,None],K0+(T0-K0)*(-t)[:,None],K0+(F0-K0)*t[:,None])
         # the middle of the ring at every height, so a ring shrinks about itself
         cy=np.interp(t,[-.6,-.3,-.1,0,.1,.2,.3,.5,.62],[-.5,-1.5,0,1.4,2.5,3.1,3.3,2.9,2.7]);o=c[:,1]+cy;V[m,1]=o+(V[m,1]-o)*KD(t)+KY(t);V[m,0]=c[:,0]+(V[m,0]-c[:,0])*KW(t)+s*KX(t)
+    V=legthick(V,G)
     out['leg']=(V,F,wi,ww)
     for q,s in(('l',1),('r',-1)):
         V,F,wi,ww,_=part('arm_'+q);V=move(V,wi,ww);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>20)&(c[:,2]>84));U,E,W=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));V=press(V,F,U,E,T,.3,1.1,14,.3);T=piece(lambda c:np.isin(COMP,[3,4])&(c[:,0]*s>28)&(c[:,2]>74));V=press(V,F,E,W,T,-.1,.9,14,.4);V=armshape(V,F,q);out['arm_'+q]=(V,F,wi,ww)

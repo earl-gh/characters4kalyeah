@@ -4,7 +4,7 @@ import pickle,numpy as np
 from scipy.spatial import cKDTree
 import teej
 sm=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1));nz=lambda v:v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-12)
-Q=pickle.load(open('pre.pkl','rb'));P,H=Q['P'],Q['H'];V,F,lab,rg=teej.tee();CY=teej.CYT;n=len(V);ZR=87.
+Q=pickle.load(open('pre0.pkl','rb'));P,H=Q['P'],Q['H'];V,F,lab,rg=teej.tee();CY=teej.CYT;n=len(V);ZR=87.
 tri=lambda F:np.r_[F[:,:3],F[F[:,3]>=0][:,[0,2,3]]]
 # her torso under the shirt: height, front, back, half width
 TB=np.array([[78,-9.9,13.3,15.8],[82,-9.9,13.0,15.6],[87,-10.4,12.0,14.8],[93,-11.0,11.0,14.3],[99,-11.4,10.8,14.3],[105,-11.4,11.2,14.8],[111,-11.1,12.0,15.4],[117,-10.3,12.5,16.0]])
@@ -26,7 +26,7 @@ C=np.concatenate(C);N=np.concatenate(N);KT=cKDTree(C);print('body points',len(C)
 W=V.copy();a=np.arctan2(V[:,0],-(V[:,1]-CY));r=np.hypot(V[:,0],V[:,1]-CY);sl=np.isin(lab,['sleeve','cuff']);ea=np.interp(V[:,2],[80,84,87,91,100,110,116],[1.7,1.5,1.1,1.5,1.5,1.2,1.]);_,rt=torso(np.clip(V[:,2],78,117),a,ea);k=sm((119-V[:,2])/9)*(~sl)
 W=V+np.stack([np.sin(a),-np.cos(a),0*a],-1)*((np.minimum(rt,r)-r)*k)[:,None]
 for q,s in(('l',1),('r',-1)):
-    U=H['upperarm_'+q];d=nz(H['lowerarm_'+q]-U);m=sl&(V[:,0]*s>0);e=V[m]-U;t=e@d;R=e-np.outer(t,d);cf=rg['cuff_'+q];ce=V[cf]-U;rc=np.linalg.norm(ce-np.outer(ce@d,d),axis=1).mean();tc=(ce@d).mean();cm=(ce-np.outer(ce@d,d)).mean(0);want=5.15;fc=1-(1-want/rc)*sm((t-1.)/(tc-1.));W[m]=U+np.outer(t,d)+cm*sm((t-1)/(tc-1))[:,None]*.35+(R-cm*sm((t-1)/(tc-1))[:,None])*fc[:,None];print(q,'cuff radius %.1f to %.1f, %.1f along the arm'%(rc,want,tc))
+    U=H['upperarm_'+q];d=nz(H['lowerarm_'+q]-U);m=sl&(V[:,0]*s>0);e=V[m]-U;t=e@d;R=e-np.outer(t,d);cf=rg['cuff_'+q];ce=V[cf]-U;rc=np.linalg.norm(ce-np.outer(ce@d,d),axis=1).mean();tc=(ce@d).mean();cm=(ce-np.outer(ce@d,d)).mean(0);want=5.75;fc=1-(1-want/rc)*sm((t-1.)/(tc-1.));W[m]=U+np.outer(t,d)+cm*sm((t-1)/(tc-1))[:,None]*.35+(R-cm*sm((t-1)/(tc-1))[:,None])*fc[:,None];print(q,'cuff radius %.1f to %.1f, %.1f along the arm'%(rc,want,tc))
 E=np.concatenate([F[:,[i,(i+1)%4]]for i in range(4)]);E=np.unique(np.sort(E,1),axis=0);DG=np.unique(np.sort(np.r_[F[:,[0,2]],F[:,[1,3]]],1),axis=0)
 import scipy.sparse as sp
 G=sp.coo_matrix((np.ones(len(E)),(E[:,0],E[:,1])),(n,n)).tocsr();G=G+G.T;deg=np.asarray(G.sum(1)).ravel()
