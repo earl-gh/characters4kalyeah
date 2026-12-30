@@ -79,6 +79,10 @@ def folds(V,F,lab):
     for s in(1,-1):
         for (x0,z0,dx,dz,w,h) in((13.2,93.5,-.62,-.78,1.0,.42),(12.6,96.5,-.95,-.30,.9,.32)):
             d=np.stack([(V[:,0]*s-x0),(z-z0)],1);u=np.array([dx,dz]);u/=np.linalg.norm(u);t=d@u;p=d@np.array([-u[1],u[0]]);o+=g*h*np.exp(-(p/w)**2)*sm(t/2+.3)*sm((11-t)/8)*np.where(V[:,1]<CY,1,.8)
+    fr=np.where(V[:,1]<CY,1,.75);x=V[:,0]
+    for (x0,z0,x1,z1,w,h) in((-13.0,104,-8.0,80,1.1,.30),(-9.5,101,-3.5,82,.9,.22),(12.6,103,10.5,84,1.0,.26),(-11.5,83,-2.0,76.5,.9,.30),(9.5,82.5,1.5,76,.9,.26),(-6.5,79,4.5,74.6,.8,.22)):
+        d=np.array([x1-x0,z1-z0]);L_=np.linalg.norm(d);d=d/L_;p=np.stack([x-x0,z-z0],1);t=p@d/L_;c=p@np.array([-d[1],d[0]])-1.6*np.sin(np.pi*np.clip(t,0,1))
+        o+=g*h*(np.exp(-(c/w)**2)-.5*np.exp(-((c-1.5*w)/w)**2))*sm(t/.2)*sm((1-t)/.35)*fr
     U=V.copy()
     for q in 'lr':
         u=nz(H['lowerarm_'+q]-H['upperarm_'+q]);t=(V-H['upperarm_'+q])@u;s=1 if q=='l' else -1;m=np.isin(lab,['sleeve'])&(V[:,0]*s>0);o+=m*.22*np.sin(t*1.25+V[:,1]*.35+(.9 if s>0 else 0))*sm((12.2-t)/2)
@@ -156,7 +160,9 @@ def sash(S):
     # upper and lower edge, front from the right shoulder to the left hip, then up the back. angle, height
     up=[(-8.4,1.5,117.0),(-7.9,-3.6,114.2),(-5.6,-9.5,110.6),(-1.5,-12.2,106.6),(3.2,-13.4,103.2),(8.6,-12.4,99.0),(13.2,-8.2,95.6),(15.6,0,93.4),(14.2,7.6,94.6),(9.5,11.6,97.6),(3.5,12.6,102.4),(-2.2,12.4,107.4),(-6.2,9.4,112.4),(-8.3,5.6,115.8)]
     lo=[(-14.4,1.0,114.6),(-13.4,-4.6,111.6),(-10.8,-10.4,106.2),(-6.4,-13.4,99.6),(-1.2,-14.4,93.2),(5.0,-14.8,84.6),(11.8,-12.0,75.4),(16.4,0,71.2),(13.4,9.6,73.2),(6.8,12.6,82.6),(.6,12.6,91.2),(-5.2,12.2,99.6),(-10.6,9.2,107.8),(-13.6,5.0,113.0)]
-    nu,nv=80,15;u=np.arange(nu)/nu;A,B=curve(np.array(up,float),u),curve(np.array(lo,float),u);v=np.linspace(0,1,nv);P=A[:,None]*(1-v[None,:,None])+B[:,None]*v[None,:,None];X=P.reshape(-1,3);F=[]
+    nu,nv=112,29;cu=lambda u:(curve(np.array(up,float),u),curve(np.array(lo,float),u));uf=np.arange(2000)/2000;A,B=cu(uf);C_=(A+B)/2
+    ds=np.linalg.norm(np.roll(C_,-1,0)-C_,axis=1)/np.clip(np.linalg.norm(A-B,axis=1),5,19)**.75;cs=np.r_[0,np.cumsum(ds)];u=np.interp(np.arange(nu)/nu*cs[-1],cs,np.r_[uf,1.]);A,B=cu(u)      # rows closer where it is narrow, so the faces stay near square
+    v=np.linspace(0,1,nv);P=A[:,None]*(1-v[None,:,None])+B[:,None]*v[None,:,None];X=P.reshape(-1,3);F=[]
     F=np.array([[i*nv+j,((i+1)%nu)*nv+j,((i+1)%nu)*nv+j+1,i*nv+j+1] for i in range(nu) for j in range(nv-1)]);G=nbr(F,len(X));low=Lay(*S)
     for it in range(12):
         q,n,ed=near(X,low.V,low.T);X=.35*X+.65*(q+n*.62) if it<11 else X
@@ -164,8 +170,8 @@ def sash(S):
         q,n,ed=near(X,low.V,low.T);h=((X-q)*n).sum(1);X=X+n*np.maximum(.55-h,0)[:,None]
     q,n,ed=near(X,low.V,low.T);X=q+n*.55
     for _ in range(2):n=.5*n+.5*nz(G@n)
-    n=nz(n);wd=np.linalg.norm(A-B,axis=1);i,j=np.divmod(np.arange(nu*nv),nv);g=np.clip((24-wd[i])/16,0,1);ph=v[j]*2*np.pi;uu=i/nu
-    h=(.55+.55*g)*(np.sin(ph*3+.9*np.sin(uu*2*np.pi)+.4)*.62+.38*np.sin(ph*5.2+1.4*np.sin(uu*4*np.pi+1.)))+.55+.35*g;h*=np.minimum(1,np.minimum(v[j],1-v[j])*7+.25);X=X+n*np.maximum(h,.05)[:,None]
+    n=nz(n);wd=np.linalg.norm(A-B,axis=1);i,j=np.divmod(np.arange(nu*nv),nv);g=np.clip((24-wd[i])/16,0,1);ph=v[j]*2*np.pi;uu=u[i]
+    import pleat;h=.42+(.95+.55*(1-g))*pleat.ridge(uu,v[j])*pleat.depth(uu,v[j])+.10*np.sin(uu*2*np.pi*3+v[j]*9)*(1-g);h*=np.minimum(1,np.minimum(v[j],1-v[j])*14+.25);X=X+n*np.maximum(h,.05)[:,None]
     # it hangs loose under the arm at the hip: the lower edge bows out
     k=np.exp(-((uu-.52)/.12)**2)*sm((v[j]-.35)/.6);X=X+n*(k*.7)[:,None]
     # both long edges turn under

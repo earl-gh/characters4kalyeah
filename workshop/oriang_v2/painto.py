@@ -68,7 +68,7 @@ m=np.where(is_('pcol'))[0];U0=KP['P']['pcol'][0];nq=56;r_=(T[m]-of['pcol'])//nq;
 BG=KP['BAG'];tag=np.asarray(BG['tag']);fo=np.where(np.arange(len(B['F']))>=0,0,0);bf=np.where(B['FP']==nm.index('bag'))[0];ftag=np.zeros(len(B['F']),int);ftag[bf]=tag[:len(bf)];q4=np.where(B['F'][:,3]>=0)[0];tt=np.r_[ftag,ftag[q4]][Z['t']]
 m=np.where(is_('bag'))[0];v=V[m];g=tt[m];lo_=(v-BG['cen'])@np.asarray(BG['R']);c=np.array([40,42,49.])*(1+.05*noi(2.5,v)+.03*noi(.3,v))[:,None];edge=sm((ao[m]-.80)/.2);c=c+(np.array([74,77,86.])-c)*(.35*edge)[:,None];c=np.where((g==2)[:,None],np.array([150,148,144.]),c);c=np.where((g==3)[:,None],np.array([34,35,41.]),c)
 C[m]=c;RO[m]=np.where(g==2,.34,.56);hh[m]+=.006*noi(.16,v)*(g!=2)
-m=np.where(is_('strap_b'))[0];v=V[m];ti=(T[m]-of['strap_b'])%8;a=np.array([-1,-1,-.72,.72,1,1,.72,-.72])[ti];a=(a*w[m]).sum(1);C[m]=np.array([54,55,60.])*(1+.03*noi(1.5,v)+.03*noi(.25,v))[:,None];RO[m]=.72;k=np.exp(-((np.abs(a)-.68)/.07)**2);C[m]*=(1+.22*k)[:,None];hh[m]-=.03*k
+m=np.where(is_('strap_b'))[0];v=V[m];ti=(T[m]-of['strap_b'])%8;a=np.array([-1,-1,-.72,.72,1,1,.72,-.72])[ti];a=(a*w[m]).sum(1);C[m]=np.array([43,45,49.])*(1+.03*noi(1.5,v)+.03*noi(.25,v))[:,None];RO[m]=.72;k=np.exp(-((np.abs(a)-.68)/.07)**2);C[m]*=(1+.22*k)[:,None];hh[m]-=.03*k
 # the purple shirt goes on under the light one: all of the chest below its collar, and the arm inside the sleeve
 co=V[is_('pcol')];ca=np.arctan2(co[:,0],-(co[:,1]-.2));B_=np.linspace(-np.pi,np.pi,25);cz=np.array([np.median(co[np.abs(np.angle(np.exp(1j*(ca-b))))<.25][:,2]) for b in B_]);va=np.arctan2(V[:,0],-(V[:,1]-.2))
 und=(is_('chest')&(V[:,2]<np.interp(va,B_,cz)))|(is_('arm_l','arm_r')&(np.abs(V[:,0])<24.5)&(V[:,2]>94))
@@ -91,14 +91,18 @@ for S,ch in((1,5),(-1,6)):
 # the rope gathers the cloth: short upright folds above and under it, always there; they grow with the hips
 for i in range(9):
     s0=-PER/2+(i+.5+r3.uniform(-.34,.34))*PER/9;l=r3.uniform(6,12);x=fold(p,(s0,79.3),(s0+r3.uniform(-1.2,1.2),79.3+l),r3.uniform(.5,.8),r3.uniform(.14,.26),.3,PER);s1=s0+r3.uniform(-.8,.8);x+=fold(p,(s1,76.9),(s1+r3.uniform(-1.6,1.6),76.9-l*.5),r3.uniform(.5,.9),r3.uniform(.18,.34),-.4,PER);acc[:,0]+=x;acc[:,7]+=.8*x
+# the calm folds of the sheet, always there: pulls from both shoulders and armpits, slack over the hem, front and back
+for a_,b_,w_,h_,bo in(((-13.5,106),(-6.5,82),1.0,.46,1.2),((-10.,104),(-2.5,84),.8,.34,.9),((-15.5,98),(-9.5,80),.9,.38,-.8),((13.,105),(10.,84),.9,.40,-1.),((16.,98),(12.,80),.8,.34,.8),((-13.,84),(-1.5,77.5),.8,.40,-.8),((-6.,81),(6.,76.),.7,.34,-.7),((11.,84),(2.,78),.7,.34,.7),
+  ((PER/2-12,106),(PER/2-6,84),.95,.42,-1.),((PER/2+12,106),(PER/2+7,84),.95,.42,1.),((PER/2-10,83),(PER/2+1,77),.8,.38,-.8),((PER/2+12,82),(PER/2+2,76.5),.7,.34,.7),((PER/2-6,111),(PER/2+6,110),.9,.26,-1.6)):acc[:,0]+=fold(p,a_,b_,w_*.62,h_,bo,PER)
 acc[:,0]+=.35*(acc[:,5]+acc[:,6])+.2*acc[:,1];zt=v[:,2];lo=71.4;acc*=(sm((zt-lo-.2)/1.8)*.8+.2)[:,None];acc*=(1-sm((zt-104)/6))[:,None];F9[m]=acc
 F9=np.clip(F9,-.6,.6)*.8
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
 AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
-cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.18*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
-for S in(-1,1):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
-    d=np.linalg.norm(V-np.array([S*3.85,-14.05,124.72]),axis=1);q=is_('head')&(V[:,1]<-11);ring=q&(d>.7)&(d<1.2)&(V[:,0]*S>4.1);cs=np.median(C[ring],axis=0);g=(q*sm((.85-d)/.5)*sm((V[:,0]*S-3.3)/.35))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]
+cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.27*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
+for cx,cz in((4.95,125.10),(-4.15,124.62)):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
+    S=np.sign(cx);q=is_('head')&(V[:,1]<-8.5);dx=(V[:,0]-cx)*S;d=np.hypot(dx+.1,(V[:,2]-cz-.05)/1.1);ring=q&(d>1.9)&(d<2.5)&(dx>.4);cs=np.median(C[ring],axis=0);lip=np.hypot(np.minimum(dx+.55,0),0*dx)
+    g=(q*sm((2.1-d)/1.1)*sm((dx+1.35)/.8))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
 Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
 for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):

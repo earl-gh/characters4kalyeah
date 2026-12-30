@@ -5,7 +5,7 @@ def weights(V,T,CHN,IX):
     n=len(V);D=np.zeros((n,13));x,y,z=V.T;az=np.degrees(np.arctan2(x,y-1.5));a=np.abs(az)      # 0 behind, 90 beside, 180 in front
     b=1-sm((a-18)/52);L=(1-b)*(x>0);R_=(1-b)*(x<=0);side=dict(l=L,b=b,r=R_)
     # how far a point hangs free: under the ears all of it. The fringe over the brow belongs to the head
-    zz=np.array([p[2] for p in CHN['b']]);free=sm((153.-z)/11.)*(1-sm((a-118)/14)*sm((z-137)/8))
+    zz=np.array([p[2] for p in CHN['b']]);free=sm((153.-z)/11.)*(1-sm((a-112)/12)*sm((z-130.5)/2.5))
     u=np.interp(-z,-zz,np.arange(5));      # place along the chain
     for ci,c in enumerate('lbr'):
         for k in range(4):w=np.clip(1-np.abs(u-(k+.5)),0,1);w=np.where((k==0)&(u<.5),1,w);w=np.where((k==3)&(u>3.5),1,w);D[:,1+ci*4+k]=side[c]*w

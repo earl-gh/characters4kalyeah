@@ -96,10 +96,15 @@ for k,f in(('skA',skirtA),('skB',skirtB)):
     for d_,a_ in((hem-.35,.35),(hem-.78,.30)):kk=np.exp(-((v-d_)/.10)**2)*sm((np.sin(u*2*np.pi/.6)+.3)/.3);C[m]=C[m]*(1-a_*kk[:,None])+np.array([226,160,110.])*a_*kk[:,None]
     hh[m]+=.05*np.exp(-((v-hem+.05)/.25)**2)+.004*noi(.3,V[m])
 # ---- plaid sash: woven gray with soft green bands both ways, thin pale lines between
-m=np.where(is_('sash'))[0];s,q=UV[m].T;v=V[m];band=lambda x,c,w_,e=.35:sm((w_-np.abs(x-c))/e+.5);per=lambda x,L:(x+L/2)%L-L/2
-g1=band(per(s-2,8.35),0,1.35);g2=band(q,5.2,1.7)+band(q,17.6,1.7);dk=.6*band(per(s-2-4.2,8.35),0,.5)+.7*band(q,11.4,.7);wl=np.exp(-((per(s-2,8.35)-2.1)/.10)**2)+np.exp(-((per(s-2,8.35)+2.1)/.10)**2)+sum(np.exp(-((q-a)/.10)**2) for a in(2.6,7.8,15.0,20.2))
-c=np.array([132,122,124.])*(1+.03*noi(2.5,v)+.03*noi(.4,v))[:,None];gr=np.array([46,84,60.]);k=(1-(1-.62*g1)*(1-.62*g2.clip(0,1)))[:,None];c=c*(1-k)+gr*k;c*=(1-.30*dk.clip(0,1))[:,None];c=c+(np.array([186,178,176.])-c)*(.42*wl.clip(0,1))[:,None]
-tw=np.sin(s*2*np.pi/.22)*np.sin(q*2*np.pi/.22);c*=(1+.05*tw)[:,None];ed=np.exp(-(np.minimum(np.abs(q),np.abs(q-23))/.35)**2);c*=(1-.16*ed)[:,None];C[m]=c;RO[m]=.95;hh[m]+=.010*tw+.03*ed
+import pleat
+m=np.where(is_('sash'))[0];s,q=UV[m].T;v=V[m];X_=Q['sash'];nw=KP['SA']['nw'];nu=KP['SA']['nu'];SL=float(UV[m,0].max());per=lambda x,L:(x+L/2)%L-L/2;band=lambda x,c,w_,e=.35:sm((w_-np.abs(x-c))/e+.5)
+uu=s/SL;vv=np.clip(q/23,0,1);rg=pleat.ridge(uu,vv);dp=pleat.depth(uu,vv);nb=noi(2.2,v);ns_=noi(.7,v)
+# gray with a breath of lavender; soft green bars across the folds, a thinner green line along two of them, both washed out in places
+c=np.array([137,131,131.])*(1+.035*noi(3.,v)+.03*ns_)[:,None];cr=band(per(s+.8*np.sin(q*.7)-3.4,9.2),0,.95,1.0)*(.62+.25*nb.clip(-1,1));t=pleat.t_(uu,vv);al=(band(t,.92,.10,.12)+band(t,2.9,.10,.12))*(.42+.25*nb.clip(-1,1))
+k=(1-(1-.95*cr.clip(0,1))*(1-.9*al.clip(0,1)))[:,None];c=c*(1-k)+np.array([42,78,56.])*k
+wl=np.exp(-((np.abs(per(s+.8*np.sin(q*.7)-3.4,9.2))-2.0)/.16)**2)*.22;c=c+(np.array([184,174,178.])-c)*wl[:,None]
+va=(1-rg)**1.6*dp;hi=sm((rg-.72)/.28)*dp;c*=(1-.42*va)[:,None]*(1-va[:,None]*np.array([.0,.03,.0]));c=c+(c*1.16-c)*hi[:,None]
+fi=np.sin(t*2*np.pi*3.3+2.*np.sin(uu*9)+nb);c*=(1+.035*fi)[:,None];tw=np.sin(s*2*np.pi/.22)*np.sin(q*2*np.pi/.22);c*=(1+.03*tw)[:,None];ed=np.exp(-(np.minimum(np.abs(q),np.abs(q-23))/.35)**2);c*=(1-.14*ed)[:,None];C[m]=c;RO[m]=.95;hh[m]+=.008*tw+.03*ed+.035*fi
 # ---- trousers: dark red cotton, the roll shows its paler inner side
 m=np.where(is_('pants'))[0];v=V[m];PI=KP['PI'];vi=T[m]-of['pants'];cu=(PI['cuff'][vi]*w[m]).sum(1);c=np.array([104,25,24.])*(1+.03*noi(5,v)+.025*noi(.4,v))[:,None];k=sm((cu-.5)/.1)[:,None];c=c*(1-k)+np.array([128,38,32.])*(1+.03*noi(4,v)+.03*noi(.35,v))[:,None]*k
 sx=np.sign(v[:,0]);z=v[:,2];cx=np.interp(z,[8,39,73],[19.,12.6,7.6]);a_=np.arctan2(v[:,0]*sx-cx,-(v[:,1]-.4));sd=(a_-np.pi/2)*8.8;on_=(z<62);k=np.exp(-(sd/.09)**2)*on_;c*=(1-.30*k)[:,None];hh[m]-=.06*k;dash=lambda t:sm((np.sin(t*2*np.pi/.62)+.35)/.35);k=np.exp(-((sd-.45)/.07)**2)*dash(z)*on_*(cu<.5);c=c*(1-.6*k[:,None])+np.array([168,84,66.])*.6*k[:,None]
