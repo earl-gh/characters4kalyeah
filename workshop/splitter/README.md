@@ -1,12 +1,17 @@
 # Splitter, work scripts
 
-State: the user chose the guava branch, in these words: "it must be a thicker guava branch than the slingshot". The gray shape is made, the user has not approved it yet. Rubber wrap, side twig and any purple are proposals.
+State: gray shape, version 3, waiting for the user. What the user said:
+- "it must be a thicker guava branch than the slingshot"
+- on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side. A forked rod with a ledge failed the same way and was not sent.
+
+Version 3 is one guava crook used like a hand pick: the trunk is the spike, the side branch is the handle. Real one: tools with a haft from a natural crooked branch ([adze](https://www.wikipedia.com/wiki/Adze), read in a search extract). Rubber bands and any purple are proposals.
 
 | Script | Does |
 |---|---|
 | `grab.js`, `hand.py` | Take the closed hand from Narda's film page and lay it on the grip line |
 | `ideas.py` | The three gray shapes: guava stake, trumpo, rift thorn |
-| `shape.py` | The chosen branch. Writes `gray.json` |
+| `shape_v1.py` | The rejected straight stake |
+| `shape.py` | The crook. Writes `gray.json` |
 | `gray.js`, `sling.py` | One gray picture: hand, slingshot, planted, ground |
 | `touch.py` | How deep the hand goes into the wood |
 | `ideas.js` | One picture: in the hand and planted. Set THREE to a `three.min.js` |
