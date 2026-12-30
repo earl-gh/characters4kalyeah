@@ -6,7 +6,7 @@ C0=V(-.3,-2.,134.);YC=-2.;TOPZ=152.1
 _z=[108,114,118,121,124,128,131,134,137,140,143,146,148,150,151.4,TOPZ]
 AR=[10,11,12.4,14.2,16.4,18.4,18.8,18.2,16.7,15.6,15.0,13.9,12.6,10.4,7.2,.05]
 AL=[10,11,12.4,14.0,16.0,17.8,18.1,17.5,16.1,15.0,14.3,13.2,11.9,9.8,6.9,.05]
-YF=[-6,-6.5,-7,-7.5,-9,-11.5,-13.6,-16,-17.9,-18.6,-18.5,-17.2,-15.2,-11.8,-8.6,-2.05]
+YF=[-6,-6.5,-7,-7.5,-9,-11.5,-13.4,-15.2,-16.8,-17.8,-18.1,-17.2,-15.2,-11.8,-8.6,-2.05]
 YB=[10,11.4,13.,14.2,15.0,15.5,15.3,14.5,13.9,13.5,12.7,11.3,9.8,7.5,4.9,-1.95]
 _f=[PC(_z,q) for q in(AR,AL,YF,YB)];E_=2.15
 def sec(z,h=0.):
@@ -35,7 +35,13 @@ def mk(pts,w,h,k):
 WIDE=([0,.08,.25,.5,.72,.88,1],[.30,.55,.9,1.,.86,.5,0.]);LONG=([0,.06,.2,.45,.68,.85,1],[.30,.5,.85,1.,.9,.56,0.]);FULL=([0,.08,.3,.55,.72,.86,.95,1],[.6,.9,1.,1.,.80,.50,.24,0.]);CAP=([0,.06,.2,.5,.74,.9,1],[.95,1.,1.05,1.,.86,.5,0.])
 H0=(-.75,-.05,.15,.1,-.1)
 def hv(hs,up,n):q=np.linspace(0,1,n);return np.interp(q,np.linspace(0,1,len(hs)),hs)+up
+import json as _j
+_HV=pickle.load(open('hd.pkl','rb')) if os.path.exists('hd.pkl') else None
+def ear(x,z):
+    q=_HV;d=(q[:,0]-x)**2+(q[:,2]-z)**2;m=(d<1.1**2)&(q[:,1]<4);return float(q[m,1].min()) if m.any() else -4.
 def F(P,w,h=None,hs=H0,up=0.,back=False,**k):
+    if not back and k.get('seed') not in(5,11):P=[(p[0],p[1]-38*min(max((p[1]-330)/150,0),1),*p[2:]) for p in P]   # the fringe leaves the brows free
+    if k.get('seed') in(5,11):P=[(p[0],p[1],ear(*qf(*p[:2]))-(.55 if i else -.6)) for i,p in enumerate(P)]
     v=hv(hs,up,len(P));c=qb if back else qf;return mk([on(*c(*p[:2]),v[i],p[2] if len(p)>2 else None,back) for i,p in enumerate(P)],w,h,k)
 B=lambda P,w,h=None,**k:F(P,w,h,**{'back':True,**k})
 def S_(P,w,h=None,hs=H0,up=0.,**k):
@@ -54,9 +60,13 @@ FR=[  # bangs, her right
  F([(592,144),(705,240),(800,355),(875,455),(948,515,-9.6),(1004,478,-9.8)],2.0,.95,up=.5,seed=9,n=3,split=.6),
  F([(596,140),(760,215),(880,330),(950,420),(1010,500,-7.8),(1030,590,-6.6)],2.1,.95,up=.05,seed=10,n=2),
 ]
+def side(g,y,z):
+    q=_HV;z=min(z,133.6);m=(np.abs(q[:,1]-y)<1.1)&(np.abs(q[:,2]-z)<1.3)&(q[:,0]*g>0);return g*float(np.abs(q[m,0]).max())
+def lock(g,Y,seed):      # from under the bangs down the side of the head, just before the ear, the end curls out
+    P=[(side(g,y,z)+g*h,y,z) for y,z,h in Y];return mk([V(*p) for p in P],1.0,.6,{'n':2,'tip':.3,'seed':seed,'prof':LONG,'out':(g,-.25,0.)})
 CURL=[  # thin locks before both ears, they come out from under the bangs
- F([(372,360,-14.6),(314,450,-11.4),(268,556,-8.6),(250,650,-7.2),(226,735,-6.4),(205,800,-6.0)],1.15,.62,seed=5,n=2,tip=.25),
- F([(800,370,-14.6),(852,455,-11.4),(896,560,-8.6),(912,660,-7.2),(934,745,-6.4),(952,805,-6.0)],1.15,.62,seed=11,n=2,tip=.25),
+ lock(-1,[(-6.6,140.5,.3),(-5.7,137.2,.35),(-4.7,134,.35),(-4.3,131,.4),(-4.6,128.3,.55),(-5.4,126.3,1.0)],5),
+ lock(1,[(-6.6,140.2,.3),(-5.6,136.8,.35),(-4.6,133.6,.35),(-4.2,130.6,.4),(-4.5,128,.55),(-5.3,126,1.0)],11)
 ]
 SI=[]      # from the part over both sides, above the ear and behind it down into the wave. Wide and flat, one lies on the next
 for g in(1,-1):

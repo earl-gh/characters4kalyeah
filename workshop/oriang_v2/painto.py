@@ -9,7 +9,7 @@ R=2048;Z=np.load('rasA.npz');B=np.load('sheetA.npz');nm=[str(x) for x in B['part
 rng=np.random.default_rng(7);noi=lambda s,q:(lambda a:(a-a.mean())/a.std())(sum(np.sin(q@(rng.normal(size=3)/s)+rng.uniform(0,6.3)) for _ in range(9)))
 D=json.load(open('site/oriang.json'));H=dict(zip(D['names'],np.array(D['H'],float)))
 T=Z['T'][Z['t']];w=Z['w'].astype(float);pv=lambda A:(A[T]*w).sum(1)
-C=np.zeros((n,3));hh=np.zeros(n);RO=np.full(n,.85);GL,LI=1.10,1.35;SK=FM.want(np.array([[176,119,75.]])*GL,LI)[0]
+C=np.zeros((n,3));hh=np.zeros(n);RO=np.full(n,.85);GL,LI=1.10,1.35;SK=FM.want(np.array([[171,120,79.]])*GL,LI)[0]
 sk=is_('head','arm_l','arm_r','leg','chest','hips','leg_cap');v=V[sk];C[sk]=SK*(1+.016*noi(6,v)+.005*noi(1.6,v))[:,None];RO[sk]=.60
 red=np.zeros(n)
 for q in 'lr':

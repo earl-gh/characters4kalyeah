@@ -10,6 +10,6 @@ o="""// Oriang on the motion code. Written by mkheroo.py. Bones, hands, blink, b
 const {I,add,sub,mul,mv,mm,tr,nz,len,cross,rot,sm,cl,D2,dot,swing,slerp,spr,wrap,angv,mix}=G.KidMath,PH=G.NardaHero,SKT=G.NardaSkirt,C8=['f','fl','l','bl','b','br','r','fr'];
 const dec=(s,A)=>{const b=typeof atob=='function'?Uint8Array.from(atob(s),c=>c.charCodeAt(0)):new Uint8Array(Buffer.from(s,'base64'));return new A(b.buffer,b.byteOffset,b.byteLength/A.BYTES_PER_ELEMENT)};
 const rod=(u,a)=>{const c=Math.cos(a),s=Math.sin(a),k=1-c,[x,y,z]=u;return[c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
-const OT={chin:0};
+const OT={chin:3};
 """+open('skirto.js').read()+hair+'\n'+open('body_o.js').read().replace('//BAG\n',open('bago.js').read())+"\nObject.assign(G,{OriangHero:Oriang,OriangSet:OT,OriangCloth:ST});\n})(typeof window!='undefined'?window:globalThis);\n"
 open('site/oriang.js','w').write(o)
