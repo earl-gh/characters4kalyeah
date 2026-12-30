@@ -19,7 +19,7 @@ for n in names:
 for q,s_ in(('l',1),('r',-1)):
     U_,E_,W_=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));d_=W_-U_;T_=np.linalg.norm(d_);d_=d_/T_;b_=E_-U_;b_=b_-d_*(b_@d_);H['lowerarm_'+q]=U_+d_*T_*.5376+b_*.95
 fr=lambda d,n:(lambda d,n:np.c_[d,n,np.cross(d,n)])(*(lambda d,n:(nz(d),nz(n-nz(d)*(n@nz(d)))))(np.asarray(d,float),np.asarray(n,float)))
-RH={};MP={};FW,FL,FZ=1.40,1.24,1.0;FA=.485;FO=np.zeros(3);SC=np.array([25.7,-2.2]);SN=np.array([16.9,-3.2])      # foot: across, along, up, direction and place, found on his own feet and soles
+RH={};MP={};FW,FL,FZ=1.40,1.24,.80;FA=.485;FO=np.zeros(3);SC=np.array([25.7,-2.2]);SN=np.array([16.9,-3.2])      # foot: across, along, up, direction and place, found on his own feet and soles
 KH=1.40      # his hands are larger than hers, everything of the hand grows together
 def seg(b,na,nb,ja,jb,g):      # one bone: along its length by the ratio, across by g
     F0,F1=fr(nb-na,[0,-1,0]),fr(jb-ja,[0,-1,0]);L=np.linalg.norm(jb-ja)/np.linalg.norm(nb-na);MP[b]=(na,ja,F1@np.diag([L,g,g])@F0.T)

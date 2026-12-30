@@ -100,4 +100,4 @@ t+='''AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-142)/3);AOs=AOs
 t+=cut("cav=np.clip(","# weave").replace("(150,120,100)","(150,120,100)")+cut("# weave of the cloth","print('painted')").replace("is_('tank','shorts','ribbon')","is_('tank','shorts','strap_b')")+"print('painted')\n"
 import re
 cc=re.search(r"CU,CZ=()()|$","")
-open('paintk.py','w').write(head+hands+mid+defs+mid2+f"CU_,CZ_=7.9,75.4\n"+pok+pok2+mid3+f+g+t)
+open('paintk.py','w').write(head+hands+mid+defs+mid2+f"CU_,CZ_=9.6,75.\n"+pok+pok2+mid3+f+g+t)

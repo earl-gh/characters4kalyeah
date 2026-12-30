@@ -62,3 +62,9 @@ Skin through the shirt: `peek.js` draws part numbers from 24 views and lists sma
 Skin at temple and ear under the side locks has the colour of the hair roots. The lining of the shorts is blue like the denim.
 
 Time: `ftime.js`, 299 ms for a step in node against 239 on Inggo.
+
+Joints against the first three (`jointprof.py`): the shoulder joint sat at .84 of the torso, on them at .86 to .94. `lift()` in `clothj.py` takes arm, sleeve and armpit up 3.7 cm as one, now .90. The ankle sat at .28 of the knee height, on them at .21 to .24, now .23 (`FZ` in `fitj.py`).
+
+Back pocket: moves as on Inggo, without the stiff rule. It sits further out and lower, over the thigh. It lies 1.3 mm over the cloth and small waves of the pants are smoothed out of it along the cloth. `pokep.js` counts pants that come through it: 0 in the kneel.
+
+Kneel: the shared motion keeps the back sole flat while the shin lies flat, which folds the ankle to about 100 degrees. `kneel.py` adds a rule to Jopay's copy of `core.js` (switch `K.ank`): with the knee low the ankle stops at 28 degrees, the heel lifts round the ball of the foot, the toes stay flat and bend at their own joint, the foot stands further back so the knee keeps its place, and it stays there until the next step. `core0.js` is the untouched shared file from `workshop/inggo`. `ankle.js` and `slip.js` measure. The other three heroes still have the old kneel.

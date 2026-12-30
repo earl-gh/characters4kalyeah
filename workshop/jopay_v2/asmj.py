@@ -19,7 +19,7 @@ import hipsj as hips;P['hips']=hips.hips(P,SHN,NT);P['leg_cap']=hips.caps(P);P['
 PFA=np.zeros_like(HD['V'])
 sv_,sf_,su_,SG_=GR['strap_b'];P['strap_b']=(sv_,sf_,*torsoW(sv_,.0,0.))
 for k_ in('band_w','band_r'):P[k_]=GR['bands'][k_][:4]
-import pocket;pocket.CU,pocket.CZ=7.9,75.4;pv_,pf_,pu_=pocket.pockets(P,SHN);P['pocket']=(pv_,pf_,np.tile([names.index('pelvis'),0,0,0],(len(pv_),1)),np.tile([1.,0,0,0],(len(pv_),1)))
+import pocket;pocket.CU,pocket.CZ=9.6,75.;pv_,pf_,pu_=pocket.pockets(P,SHN);P['pocket']=(pv_,pf_,np.tile([names.index('pelvis'),0,0,0],(len(pv_),1)),np.tile([1.,0,0,0],(len(pv_),1)))
 import slip;SL_=slip.build(P)
 FI_={66:'foot_r',67:'ball_r',74:'foot_l',75:'ball_l'}      # the slippers still count bones as in the original file
 def f4_(i,w):
@@ -214,7 +214,7 @@ hd['balls']=[[a,b_,sc(c),r*KH,w*KH] for a,b_,c,r,w in hd['balls']]
 for x in hd['flesh']['l']:q=x[0][-1];x[3]=((np.array(x[3])-Hn['hand_'+q])@RH[q].T*KH+H['hand_'+q]).round(4).tolist();x[4]=(np.array(x[4])@RH[q].T*KH).round(4).tolist()
 sl=N['K']['sl'];ns=dict(A=(R_@np.array(sl['A']).reshape(3,3)).ravel().tolist(),t=((np.array(sl['t'])-hl)@R_.T*KH+H['hand_l']).tolist(),roll=sl['roll'],tip=sc(sl['tip']),rest=sc(sl['rest']),pul=sc(sl['pul']),pin=sc(sl['pin']),eye=[-float(HD['CJ'][0]),float(HD['CJ'][1]-4.2),float(HD['CJ'][2])],pou=BG['mouth'].tolist())
 if os.path.exists('numj.json'):ns['num']=json.load(open('numj.json'))
-D['K']=dict(names=kk['names'],pa=kk['pa'],H=KH_.tolist(),spine=kk['spine'],neck=kk['neck'],A=A,flow=1,knee=70,heel=30,low=4,shr=6.5,hand=hd,sl=ns);D['K'].update(speed=1.075,tempo=1.07,size=round(D['S']/149.6817,4))   # the same rhythm as Narda, and run, jump and slide cover the same ground at 1.30 m
+D['K']=dict(names=kk['names'],pa=kk['pa'],H=KH_.tolist(),spine=kk['spine'],neck=kk['neck'],A=A,flow=1,knee=70,heel=30,low=4,shr=6.5,hand=hd,sl=ns);D['K'].update(ank=[28,50,26,10,10,62,16],speed=1.075,tempo=1.07,size=round(D['S']/149.6817,4))   # the same rhythm as Narda, and run, jump and slide cover the same ground at 1.30 m
 D['FC']=FC;D['pou']=BG['pou'].tolist();D['bag']=dict(o=BG['o'].tolist())
 sl0=N['sl'];D['sl']=dict(o=int(off[gi['sling']]),co=sc(sl0['co']),pu=sc(sl0['pu']),w=sl0['w'],n0=sl0['n0'],n1=sl0['n1']);D['pg']=[int(off[gi['pouch']]),int(off[gi['pouch']+1])]
 D['rad']=N['rad'];D['skrest']=N['skrest']

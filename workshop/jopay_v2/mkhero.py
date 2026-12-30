@@ -16,7 +16,7 @@ R("z<126.5&&z>119","z<139&&z>129");R('z<81.4&&y<-8','z<87.4&&y<-8');R('(81.4-z)/
 R('LS=[2.5,4.5,6.5]','LS=[1.5,2.8,4.1]');R('72.6','81.0',2);R('S.p0[i*3+2]>77.5','S.p0[i*3+2]>84');R('(u-2.5)/2,0,2)','(u-1.5)/1.3,0,2)');R('pz:78.5','pz:85.2')
 R("names[0]=='chest'&&z>100?1-sm(cl((Math.abs(x)-14.3)/1.5,0,1)):1","1");R('1004','this.D.nt',5) if s.count('1004')==5 else R('1004','this.D.nt',s.count('1004'))
 R("V[i*3+2]<92||V[i*3+2]>125","V[i*3+2]<98||V[i*3+2]>131")
-R("p[2]>57&&p[2]<78","p[2]>65&&p[2]<87");R("V[i*3+2]<58)","V[i*3+2]<66)")
+R("Q.h.push(z)})","Q.h.push(Math.max(z,-.09)+.13)})");R("p[2]>57&&p[2]<78","p[2]>62&&p[2]<87");R("V[i*3+2]<58)","V[i*3+2]<62)")
 R("V[i*3+2]<83","V[i*3+2]<89");R("V[i*3+2]>61)","V[i*3+2]>73)");R("-76.2)/2.2","-83.4)/1.8");R("V[i*3+2]>61.5","V[i*3+2]>73.5");R("V[i*3+2]<94&&V[i*3+2]>70","V[i*3+2]<100&&V[i*3+2]>79");R("z<72?70:30","z<83?70:30");R("(V[o+2]-72.8)/2","(V[o+2]-81.4)/1.4");R("-68)/5","-76)/5")
 R("z>68||S.p0","z>80||S.p0");R("(68-z)/15","(80-z)/15");R("(70-z)/10","(82-z)/10")
 R("V[i*3+2]<A[2]-24","V[i*3+2]<A[2]-22")
@@ -24,7 +24,7 @@ R("this.joint&&this.joint();this.swing(dt)}","this.joint&&this.joint()}")
 R("this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);","this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.dt_=dt;this.creature(dt);this.arms(dt);this.yield_(dt);")
 R("this.bones(B,dt,gz);","B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);")
 R("super.hems(w);this.hide();this.pockets()","super.hems(w);this.hide();this.pockets();this.lining();this.strap();this.hipin();this.tuck();this.layhair()")
-R("bpk:.45","bpk:.6");R("pull:1};C.neck","pull:0};C.neck")
+R("pull:1};C.neck","pull:0};C.neck")
 # her shorts are short: when the thigh comes up the front has slack and goes along toward the knee, so the cuff shows in front of the tee
 R("*sm(cl((82-z)/10,0,1))}}","*sm(cl((82-z)/10,0,1))+t[c]*fk2*sm(cl((4-S.p0[j+1])/9,0,1))*sm(cl((82-z)/13,0,1))}}")
 R("bk=mv(this.R[X['thigh_'+q]],[0,1,0]);","bk=mv(this.R[X['thigh_'+q]],[0,1,0]),fk2=sm(cl((Math.atan2(-tp[1],-tp[2])/D2-32)/42,0,1))*6.6+sm(cl((Math.atan2(-tp[1],-tp[2])/D2-75)/40,0,1))*4.0;")
@@ -93,9 +93,12 @@ J("this.arms(dt);this.yield_(dt);","this.arms(dt);this.yield_(dt);this.clear(dt)
 J("  stiff(Q){" if "  stiff(Q){" in s else "  yield_(dt){","""  clear(dt){const X=this.ix,{P,R}=this,A=P[X.upperarm_l].slice(),Rp=R[X.pelvis],yw=Math.atan2(Rp[3],Rp[0]),W=this.tp.l.map(([b,o])=>sub(add(P[X[b]],mv(R[X[b]],o)),A)),fx=[-Math.cos(yw),-Math.sin(yw),0],in_=g=>{const Q=rot(fx,g);let m=9;for(const w of W)m=Math.min(m,this.offBag(add(A,mv(Q,w))));return m<BS.cg};
     let g=0;if(in_(0)){let a=0,b=0;while(b<BS.cm&&in_(b))b+=3;a=Math.max(b-3,0);for(let i=0;i<5;i++){const m=(a+b)/2;in_(m)?a=m:b=m}g=b}this.cg=Math.max(g,(this.cg||0)*Math.exp(-dt*BS.cr)-.05);if(this.cg<.05)return;const Q=rot(fx,this.cg);for(let i=X.upperarm_l;i<P.length;i++)if(this.sub(i,X.upperarm_l)){R[i]=mm(Q,R[i]);P[i]=add(A,mv(Q,sub(P[i],A)))}}
   yield_(dt){""")
-# a back pocket is a stiff double layer: when the seat stretches over a raised leg it keeps its size and its place under the waist
-J("    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;","""    this.stiff(Q);
+# a pocket is one piece of cloth: small waves of the pants under it are taken out of the way it moved, its own shape stays
+J("    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;","""    if(!Q.e){const nb=Array.from({length:Q.n},()=>new Set);for(let e=0;e<Q.T.length;e+=3)for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a!=b)nb[Q.g[Q.T[e+a]]].add(Q.g[Q.T[e+b]]);Q.e=nb.map(s=>[...s])}
+    {let d=new Float64Array(Q.n*3);Q.v.forEach((i,k)=>{const g=Q.g[k];for(let c=0;c<3;c++)d[g*3+c]=pos[i*3+c]-V[i*3+c]});const s0=d;for(let r=0;r<BS.pw;r++){const o=new Float64Array(d.length);for(let g=0;g<Q.n;g++){const l=Q.e[g];for(let c=0;c<3;c++){let s=0;for(const j of l)s+=d[j*3+c];o[g*3+c]=l.length?.5*d[g*3+c]+.5*s/l.length:d[g*3+c]}}d=o}Q.v.forEach((i,k)=>{const g=Q.g[k],t=Q.t[k],b=Q.b[k],n=[0,0,0],m=[0,0,0];for(let e=0;e<3;e++)for(let c=0;c<3;c++)n[c]+=nor[t[e]*3+c]*b[e];const l=len(n)||1;let h=0;for(let c=0;c<3;c++){m[c]=d[g*3+c]-s0[g*3+c];h+=m[c]*n[c]/l}h=Math.min(h,0);for(let c=0;c<3;c++)pos[i*3+c]+=m[c]-n[c]/l*h})}
     for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;""")
+# the back pocket rides on the cloth exactly as on Inggo. stiff() stays in the file but is not called
+J("    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;","""    for(const[i,g]of Q.u)for(let c=0;c<3;c++)pos[i*3+c]-=nor[i*3+c]*g;""")
 J("  // the pants under the shirt never look out through it","""  stiff(Q){const{pos,nor,V,T}=this,D=this.D,NX=9,NZ=20,ZT=BS.pz;if(!Q.st){const own=this.DP&&this.DP.own||[],TT=this.DP&&this.DP.T||T;Q.st=[];for(const s of[1,-1]){const k=[];let x0=1e9,x1=-1e9,z0=1e9;Q.v.forEach((i,n)=>{const x=V[i*3];if(x*s>0){k.push(n);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,V[i*3+2])}});x0-=.2;x1+=.2;z0-=.2;const g=[],S=[];
         for(let e=0;e<TT.length;e+=3){const a=TT[e];if((D.part[a]=='shorts'||own[a]===0)&&V[a*3+1]>0&&V[a*3+2]>62&&V[a*3+2]<90&&V[a*3]*s>-3)S.push([a,TT[e+1],TT[e+2]])}
         for(let u=0;u<NZ;u++)for(let v=0;v<NX;v++){const x=x0+(x1-x0)*v/(NX-1),z=z0+(ZT-z0)*u/(NZ-1);let B=1e9,b=0;for(const t of S){const ax=V[t[0]*3],az=V[t[0]*3+2],ux=V[t[1]*3]-ax,uz=V[t[1]*3+2]-az,vx=V[t[2]*3]-ax,vz=V[t[2]*3+2]-az,d=ux*vz-uz*vx;if(Math.abs(d)<1e-6)continue;let q=((x-ax)*vz-(z-az)*vx)/d,h=((z-az)*ux-(x-ax)*uz)/d;const o=Math.max(0,-q,-h,q+h-1);if(o>.6)continue;const y=V[t[0]*3+1]*(1-q-h)+V[t[1]*3+1]*q+V[t[2]*3+1]*h,e=o*50-y;if(e<B){B=e;b=[t,1-q-h,q,h]}}g.push(b)}

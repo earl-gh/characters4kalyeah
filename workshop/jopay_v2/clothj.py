@@ -211,11 +211,23 @@ def narrow(V):
     """the hip joints of the original sit .77 of a thigh apart, on the first three heroes .44 to .53. Both legs go in as a whole, with sandals and joints, the pelvis and the clothes over it follow in one soft line up to the waist, and the seat is a little less deep"""
     V=np.array(V,float);x,y,z=V.T;u=np.abs(x);A=1-np.log1p(np.exp((1-u/5.5)/.12))*.12;A=np.clip(A,0,1);B=sm((97-z)/23);k=sm((z-63)/8)*sm((97-z)/12)
     return np.c_[x-np.sign(x)*HIP[0]*A*B,1.+(y-1.)*(1-(1-HIP[1])*k),z]
+SH_=3.7
+ARMB=('upperarm','lowerarm','hand','thumb','index','middle','ring','pinky')
+def lift(V):
+    """the shoulder joints of the original sit at .84 of the torso, on the first three heroes at .86 to .94. The whole arm with sleeve, hand and armpit goes up as one, the side of the chest follows in a soft line, and the top of the shoulder rises less, so it does not look pulled up"""
+    V=np.array(V,float);x,y,z=V.T;u=np.abs(x);z0=H0Z;k=sm((u-9.5)/8.5)*np.maximum(sm((z-86)/19),sm((u-18)/4))*(1-.62*sm((z-z0+1)/9))
+    return np.c_[x,y,z+SH_*k]
 if __name__=='__main__':
     import pickle
     P=build();SEAMS=P.pop('_seam')
     for k_ in P:P[k_]=(narrow(P[k_][0]),*P[k_][1:])
+    H0Z=float(H['upperarm_l'][2])
+    for k_ in('tank','upper','arm_l','arm_r'):P[k_]=(lift(P[k_][0]),*P[k_][1:])
     for k_ in H:H[k_]=narrow(np.array(H[k_],float)[None])[0] if k_.split('_')[0] in('thigh','calf','foot','ball','pelvis') else H[k_]
     for k_ in MP:
         if k_.split('_')[0] in('foot','ball','calf','thigh'):MP[k_]=(MP[k_][0],narrow(np.array(MP[k_][1],float)[None])[0],MP[k_][2])
+    for k_ in H:
+        if k_.split('_')[0] in ARMB:H[k_]=np.array(H[k_],float)+[0,0,SH_]
+    for k_ in MP:
+        if k_.split('_')[0] in ARMB:MP[k_]=(MP[k_][0],np.array(MP[k_][1],float)+[0,0,SH_],MP[k_][2])
     pickle.dump(dict(P=P,FI=FI,LMAP=LMAP,ROPEUV=ROPEUV,H=H,RH=RH,KH=KH,names=names,MP=MP,SHN=SHN,NT=NT,RG=RG_,SEAMS=SEAMS,HV=HD['V']),open('parts.pkl','wb'));show(P,'c1.json');print({k:len(v[0]) for k,v in P.items()})

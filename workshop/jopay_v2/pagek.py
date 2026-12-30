@@ -20,3 +20,5 @@ open('site/film.html','w').write(s);shutil.copy('drape_j.js','site/drape.js');sh
 FL=Image.FLIP_TOP_BOTTOM
 h=np.asarray(Image.open('h_a_c.png').convert('RGB')).astype(float);l=h.mean(2,keepdims=True);h=h*(np.minimum(l,30+(l-30)*.45)/np.maximum(l,1))*.90;Image.fromarray(h.clip(0,255).astype('u1')).resize((2048,2048),Image.LANCZOS).transpose(FL).save('site/h.png')
 Image.open('h_a_n.png').convert('RGB').resize((2048,2048),Image.LANCZOS).transpose(FL).save('site/hn.png');Image.open('bagw/prop_c.png').convert('RGB').transpose(FL).save('site/bag.png')
+
+import subprocess;subprocess.run(['python3','kneel.py'],check=True)

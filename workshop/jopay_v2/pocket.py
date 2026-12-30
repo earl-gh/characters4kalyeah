@@ -32,9 +32,9 @@ def pockets(P,SHN):
         F2+=[[prev[a],ring[a],ring[a+1],prev[a+1]] for a in range(len(rim)-1)];prev=ring
     # inner side: from the lip back down behind the hem
     pr=list(range(NC));outer=len(out)
-    for w,dh,tw in((.03,-.18,-.3),(1.0,-.42,-1.7),(1.9,-.85,-3.4)):
+    for w,dh,tw in((.03,-.18,-.3),(1.0,-.40,-1.7),(1.9,-.65,-3.4)):
         rw=[]
-        for j,u in enumerate(us):rw.append(len(out));out.append((u*width(w)*.985,w,max(-.25,bulge(u,w/9.5)+dh)));tex.append((u*width(0),tw))
+        for j,u in enumerate(us):rw.append(len(out));out.append((u*width(w)*.985,w,max(-.08,bulge(u,w/9.5)+dh)));tex.append((u*width(0),tw))
         F2+=[[rw[a],pr[a],pr[a+1],rw[a+1]] for a in range(NC-1)];pr=rw
     out=np.array(out);tex=np.array(tex);F2=np.array(F2);tr=np.r_[F[:,:3],F[F[:,3]>=0][:,[0,2,3]]];tr=tr[(tr<SHN['first']+2*((len(V)-SHN['first'])//2)).all(1)];c_=V[tr].mean(1);tr=tr[(c_[:,1]>1)&(c_[:,2]>58.2)&(c_[:,2]<80)]
     a,b,c=V[tr[:,0]],V[tr[:,1]],V[tr[:,2]];fn=np.cross(b-a,c-a);VN=np.zeros_like(V)
