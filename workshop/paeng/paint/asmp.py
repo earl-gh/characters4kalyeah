@@ -9,6 +9,10 @@ from scipy.spatial import cKDTree
 D0=pickle.load(open('b2.pkl','rb'));PT,H,MP,RH,KH,NT,SHN=[D0[k] for k in('PT','H','MP','RH','KH','NT','SHN')];HD=np.load('head.npz',allow_pickle=True);HU=np.load('huvp.npz')['U'];nI=len(names);HI=IX['head']
 b64=lambda a:base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 P={};UV={}
+# lower lid as on the sheet. The blink takes the shift back, so the closed eye stays closed
+HD={k:HD[k] for k in HD.files};from facep import lidlow
+_V=HD['V'].copy();_b=np.zeros(len(_V),bool);_b[HD['balll']]=_b[HD['ballr']]=True;_t=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1));_z=-lidlow(np.abs(_V[:,0]))*_t((148.9-_V[:,2])/.9)*_t((_V[:,2]-145.3)/1.9)*(_V[:,1]<-5)*~_b
+HD['V']=_V+np.c_[0*_z,0*_z,_z];_B=HD['BL'].copy();_B[:,2]-=_z*(np.abs(_B).max(1)>1e-3);HD['BL']=_B
 P['head']=(HD['V'],HD['F'],HD['W'])
 for k in PT:P[k]=(PT[k][0],PT[k][1],PT[k][2])
 for k in('arm_l','arm_r','leg','hips','leg_cap','tank','sole_l','sole_r','strap'):UV[k]=PT[k][3].astype(float).copy()

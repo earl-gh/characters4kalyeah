@@ -5,7 +5,10 @@ from scipy import ndimage as nd
 K,MX,CZ,CY=18.15,543.,130.9,871.
 J=json.load(open('site/paeng.json'));f=lambda k,t,w:np.frombuffer(base64.b64decode(J[k]),t).reshape(-1,w)
 V=f('v',np.float32,len(base64.b64decode(J['v']))//4//J['n']).astype(float)[:,:3];T=f('T',np.uint16,3).astype(int);U=np.frombuffer(base64.b64decode(J['uv']),np.uint16 if len(base64.b64decode(J['uv']))//J['n']==4 else np.float32).reshape(J['n'],-1).astype(float)
-print(U.min(0),U.max(0),J['grp'])
+
+def vn():
+    n=np.zeros_like(V);k=np.round(V*50).astype(np.int64);_,q=np.unique(k,axis=0,return_inverse=True);q=q.ravel();f=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]);m=np.zeros((q.max()+1,3));[np.add.at(m,q[T[:,i]],f) for i in range(3)];n=m[q];return n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-12)
+NN=vn();LIT=1
 KK=36.3;N_=1500;cz=147.
 def ren(ax='front'):
     grp=np.zeros(len(T),int);
@@ -26,6 +29,8 @@ def ren(ax='front'):
         z=D[a]*(1-r-s)+D[b]*r+D[c]*s;m&=z>zb[y0:y1+1,x0:x1+1]
         if not m.any():continue
         u=U[a][None]*(1-r-s)[...,None]+U[b][None]*r[...,None]+U[c][None]*s[...,None];A=tx[grp[t]];h,w=A.shape[:2];c_=A[(((1-u[...,1])%1)*(h-1)).astype(int),((u[...,0]%1)*(w-1)).astype(int)]
+        
+        if LIT:nq=NN[a]*(1-r-s)[...,None]+NN[b]*r[...,None]+NN[c]*s[...,None];l1=np.clip(nq@np.array([-.35,-.72,.60]),0,1);c_=np.clip(c_*(.50+.92*l1)[...,None],0,255)
         zb[y0:y1+1,x0:x1+1][m]=z[m];im[y0:y1+1,x0:x1+1][m]=c_[m];pid[y0:y1+1,x0:x1+1][m]=pn[pt[a]]
     return im.astype(np.uint8),pid
 def sheet():

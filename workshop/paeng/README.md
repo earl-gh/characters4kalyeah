@@ -40,4 +40,6 @@ The checks of hero 3 set to him. `__WORK__` stands for the work folder. `aimm.js
 
 Head against the sheet: `head/sil2.py` lays the painted head on the sheet, `head/prof.py` measures the side view against `profile-study.md`. The stubble reaches the ears, as on both views of the sheet.
 
+The face is matched part by part. `head/trace_f.py` holds every part of the face traced on the sheet in cm: outline of the lids, dark band of the lashes, whites, fold of the lid, brows, nostrils, lips, mouth, each tooth, hairline, hollow of the ear. The head (`headp.py`, `teeth.py`, `matchp.py`) and the paint (`facep.py`, `paintp.py`) are built from these lines. `head/marks.py` lays the finished model over the sheet and marks what differs: green both, red only the sheet, blue only the model, with the distance of the edges in cm. `head/backm.py` does the same from behind. After a change run `allh.sh`, then `marks.py`.
+
 Cloth: with a thigh at the belly (`fast` in the cloth file) the shorts lie on the leg and do not lag. `motion/_lb.txt` holds the rule that keeps the skin under the shorts behind the cloth.

@@ -96,10 +96,13 @@ V,F,W,U,_=PT['tank'];G=nbr(TF,NT);c=PT['chest'];SV=np.r_[c[0],PT['arm_l'][0],PT[
 SF=SF[(SV[SF][:,:,2].min(1)>100)&(np.abs(SV[SF][:,:,0]).max(1)<21)]
 k_=sm((n0[:,2]-111)/7);isb=np.zeros(NT,bool);isb[np.concatenate([l for l in lo if l is not hl])]=True
 ke=np.maximum(k_,np.where(isb,sm((n0[:,2]-104)/4),0))
-for it in range(12):
-    q,n_,ed_=near(n0,SV,SF);n_=nz(n_);dd=((n0-q)*n_).sum(1);mvv=(.55-dd);D=n_*(np.clip(mvv,-1.2,1.2)*ke*(np.linalg.norm(n0-q,axis=1)<6))[:,None]
+for it in range(18):
+    q,n_,ed_=near(n0,SV,SF);n_=nz(n_);dd=((n0-q)*n_).sum(1);mvv=(.42-dd);D=n_*(np.clip(mvv,-1.2,1.2)*ke*(np.linalg.norm(n0-q,axis=1)<6))[:,None]
     n0=n0+.6*D
     if it<9:n0=np.where((fr1&(n0[:,2]>104))[:,None],n0+.35*(G@n0-n0),n0)
+# the bound edges settle on the skin, on top of the shoulder most, so no corner stands up and no dark gap opens
+for it in range(8):
+    q,n_,ed_=near(n0,SV,SF);n_=nz(n_);dd=((n0-q)*n_).sum(1);on=sm((n0[:,2]-110)/8);D=n_*(np.clip((np.where(isb,.10,.38)-dd),-1.,.6)*on)[:,None];n0=n0+.6*D
 d,i=cKDTree(n0*mir).query(n0);n0=np.where((d<1.5)[:,None],(n0+n0[i]*mir)/2,n0)
 nn=normals(n0,TF);V2=n0;F2=TF
 lp0=len(V)-NT
@@ -133,7 +136,7 @@ q,n_,_e=near(PT['chest'][0],*CT);
 low_=min(loops(PT['chest'][1]),key=lambda l:PT['chest'][0][l][:,2].mean());lq=PT['chest'][0][low_];q,n_,_e=near(lq,*CT);dd=((lq-q)*n_).sum(1);lq2=lq-n_*np.maximum(1.3+dd,0)[:,None]
 d_,i_=cKDTree(PT['hips'][0]).query(lq);PT['hips'][0][i_[d_<.05]]=lq2[d_<.05];PT['chest'][0][low_]=lq2;print('ring in',(d_<.05).sum(),len(low_))
 c=PT['chest'];mk=np.ones(len(c[0]),bool);mk[hid]=False;bdc=np.unique(np.concatenate([l for l in loops(c[1])]));mk[bdc]=False;
-for _ in range(2):c[0]=tuck(c[0],c[1],CT,.75,mk&(c[0][:,2]<131),10,-1,7.)
+for _ in range(2):c[0]=tuck(c[0],c[1],CT,.75-.37*sm((c[0][:,2]-113)/8),mk&(c[0][:,2]<131),10,-1,7.)
 hp_=PT['hips'];hm_=np.ones(len(hp_[0]),bool);hm_[np.concatenate(loops(hp_[1]))]=False;hp_[0]=tuck(hp_[0],hp_[1],CT,1.4,hm_&(hp_[0][:,2]>78),10,-1,9.)
 pickle.dump(dict(PT=PT,HX=HX,H=H,MP=MP,RH=RH,KH=KH,NT=NT),open('b1.pkl','wb'))
 from vj import vj

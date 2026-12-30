@@ -63,7 +63,8 @@ def band(a,b,flip=False):
     for i in range(n):q=[a[i],a[(i+1)%n],b[(i+1)%n],b[i]];F.append(q[::-1] if flip else q)
 # ---- 4 eyes
 RJ=4.1;CJ=np.array([6.15,-12.1+RJ,148.72]);IX_=6.42
-SU=px([(602,569.5),(609,558),(619,548),(632,537),(646,530),(661,527.5),(676,529),(688,535),(697,542.5),(704,551),(708.5,556.5)]);SL=px([(602,569.5),(615,568),(630,568),(646,568.2),(661,568),(676,566.8),(690,564),(701,560),(708.5,556.5)])
+import trace_f as TR
+SU=TR.UPR;SL=TR.LWR
 def lidline(P,n):      # n+1 points, even along the line
     t=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];f=PC(t,P);return f(np.linspace(0,t[-1],n+1))
 def ball(x,z,R):return CJ[1]-np.sqrt(np.maximum(R*R-(x-CJ[0])**2-(z-CJ[2])**2,(.45*R)**2))
@@ -90,8 +91,8 @@ for s,L in((1,elL),(-1,elR)):
     eyeinfo[q]=dict(rows=rows,o=o,isup=isup,m2=m2)
 # ---- 5 mouth: lines of the sheet
 cur=lambda P:(lambda a:PC((a[:,0])/K,CZ+(CY-a[:,1])/K))(np.array(P,float))
-UB=cur([(0,695.5),(18,692.6),(33,692),(55,694),(75,698),(95,702.5),(110,707),(119,711)]);UI=cur([(0,710),(40,709),(70,709.3),(90,710),(105,710.6),(119,711.5)])
-LI=cur([(0,763),(20,762.3),(40,759),(60,752),(76,743),(92,731),(106,720),(119,711.5)]);LB=cur([(0,793),(20,791.5),(38,786),(57,776),(76,761.5),(93,743),(106,727),(119,712.5)])
+hl=lambda A:PC(A[:,0]*(119/K)/6.56,A[:,1])
+UB=hl(TR.LIPTOP);LB=hl(TR.LIPLOW);UI=hl(TR.OPENTOP);LI=hl(TR.OPENLOW)
 CX=119/K;n=len(mlo);B=np.array([V[a] for a in mlo]);kr=mh.index(369);kl=n-kr          # column of the corner
 hw=PC(np.array([0,.25,.5,.75,.9,1])*CX,[-14.95,-14.82,-14.35,-13.45,-12.7,-12.05])      # the row of teeth pulls the lips flat: depth of the lips over the width
 def lipx(k):      # place of a column along the lip, 0 middle to 1 corner
@@ -103,7 +104,7 @@ for i in range(n):
     else:t=np.sin((h-j)/(h-kr)*np.pi/2)
     u[i]=sg*min(t,1)*CX
 au=np.abs(u);cz=np.where(au>=CX-1e-6,1,0);mrow=[mlo];q_=au/CX;fat=np.sqrt(np.maximum(1-q_**2,0))
-zb=np.where(up,UB(au),LB(au));zi=np.where(up,UI(au),LI(au));yb=np.where(up,hw(au)+.10,hw(au)+1.00*fat+.12);ym=np.where(up,hw(au)-.28*fat,hw(au)+.22*fat);yi=np.where(up,hw(au)+.05,hw(au)+.50*fat)
+zb=np.where(up,UB(au),LB(au));zi=np.where(up,UI(au),LI(au));yb=np.where(up,hw(au)+.10-.26*fat,hw(au)+.66*fat+.12);ym=np.where(up,hw(au)-.28*fat,hw(au)-.02*fat);yi=np.where(up,hw(au)+.05,hw(au)+.40*fat)
 out=lambda e:np.where(up,1,-1)*e
 rv=np.c_[u,yb,zb];rm1=np.c_[u,(yb*.45+ym*.55)-.10*fat,zb*.62+zi*.38];rm2=np.c_[u,ym+.02,zb*.26+zi*.74];ri=np.c_[u,yi+.10,zi];r1=np.c_[u*.985,yi+.55,zi+out(.10)];r2=np.c_[u*.97,yi+1.1,zi+out(.45)*(.4+.6*fat)]
 NS=6;ts=np.linspace(0,1,NS+2)[1:-1]
@@ -146,6 +147,8 @@ for q in 'lr':
 V[:,1]+=fold
 # ---- 7 teeth of the sheet, gums, tongue
 exec(open('teeth.py').read())
+from matchp import match
+V=match(V,lab)
 np.savez('h2.npz',V=V,F=F,lab=lab,row=row,CJ=CJ,RJ=RJ,mlo=np.array(mlo),OV=OV,TO=TO,ear=np.array([]),**{'er_'+q:np.array(eyeinfo[q]['rows']) for q in 'lr'},**{'eo_'+q:eyeinfo[q]['o'] for q in 'lr'})
 if __name__=='__main__':
     C=np.tile([.80,.58,.43],(len(V),1));C[np.char.startswith(lab,'lip')]=[.66,.36,.32];C[lab=='cave']=[.3,.08,.07];C[lab=='tooth']=[.93,.89,.78];C[lab=='gum']=[.62,.27,.26];C[lab=='tongue']=[.62,.24,.23]
