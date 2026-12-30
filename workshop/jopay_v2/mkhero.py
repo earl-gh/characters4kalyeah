@@ -51,7 +51,7 @@ d=open(W+'drape.js').read();x="const SET={";assert d.count(x)==1
 d=d.replace(x,x+"""
   // Jopay: a wide tee to the hip, denim that is stiff, and a rolled cuff that stays round
   jop:[{p:'shorts',hard:3.2,z0:76.5,z1:60,N:4,A:.45,ax:s=>[s*12.5,1.2],legs:1,un:[],grip:.8,gap:.45,leg:[8.0,7.3,.45],cmp:.97,even:3,bend:.5,f:[1.1,4.2],top:0,lvl:2,zs:78.5,mx:2.5,ex:1.01},
-       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:.9,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],""");# Jopay's body is closed inside the clothes, so no second thigh is put on the top of the leg, and the skin starts to give way a little above the higher hem
+       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:1.0,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],""");# Jopay's body is closed inside the clothes, so no second thigh is put on the top of the leg, and the skin starts to give way a little above the higher hem
 for x,y in(("lg=F.filter(f=>part[f[0]]=='leg'&&f[0]<n0)","lg=F.filter(f=>/^(leg|hips)$/.test(part[f[0]])&&f[0]<n0)"),("if(thigh.length)for(let i=0;i<n0;i++)if(part[i]=='leg'&&X[i][2]>50)this.th.push([i,sm(cl((X[i][2]-50)/4,0,1))])","for(let i=0;i<n0;i++)if(part[i]=='leg'&&X[i][2]>56)this.th.push([i,sm(cl((X[i][2]-56)/4,0,1))])"),("&&X[e[0]][2]>45&&","&&X[e[0]][2]>45&&X[e[0]][2]<90&&")):
     assert d.count(x)==1,x;d=d.replace(x,y)
 # what is pushed under the denim takes its neighbours along, so the thigh stays round there
