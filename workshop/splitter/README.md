@@ -41,4 +41,17 @@ After version 6 the user said: "think of a concept first before making the objec
 
 `concepts/clay.py` makes solid clay shapes, `concepts/ideas.py FOLDER [1 2 3]` holds the three, `concepts/sheet.js` draws a sheet. `GRID=.14` gives the fine version. It needs scipy and scikit-image, and hand.json from `grab.js` and `hand.py`. The clay is for choosing only: it is far too heavy for the game, the clean net comes after the choice.
 
-The user chose 2: "i like the concept of 2 like its a root of the berry bush but make the grip or handle straight not a curve one". `python3 concepts/ideas.py FOLDER 4` makes it: the root of the berry bush with a straight handle in line with the point. The cut stems on top stop the hand, the roots close round a shard and twist into the spike. Fist in the wood: 0.45 cm at the deepest. The game doc says the berry bushes grow from rift-touched soil, so the root fits. The shard and the leaves are proposals.
+The user chose 2: "i like the concept of 2 like its a root of the berry bush but make the grip or handle straight not a curve one". `python3 concepts/ideas.py FOLDER 4` makes it: the root of the berry bush with a straight handle in line with the point. The cut stems on top stop the hand, the roots close round a shard and twist into the spike. The game doc says the berry bushes grow from rift-touched soil, so the root fits. The shard and the leaves are proposals.
+
+Then: "we need to finalize the splitter first and now would the player handle it". `node pose.js FOLDER shots.json` puts the clay in the hand and on the back of the real Narda with her own motion code, right hand, slingshot stays in the left. What it showed:
+
+| Test | Result |
+|---|---|
+| First straight version, 53 cm, kneeling | The hand misses the handle by 10 cm and holds the top, wrist bent 82 degrees |
+| Handle and roots 7 cm taller, 60 cm in all | The hand is on the handle |
+| Body leans 24 degrees into the punch | Wrist 43 degrees, handle leans 10 to 20 degrees |
+| Pull, 12 cm out of the ground | Wrist 22 degrees |
+| Carried in the hand | Wrist 46 degrees, the leaves touch the shirt |
+| On the back, under long hair | Top clears the shoulder, hair covers part of the roots. No strap yet |
+
+The game doc does not say how it is carried. The place on the back is a proposal. Fist in the wood at 60 cm: 0.31 cm at the deepest.
