@@ -84,3 +84,16 @@ After the approval the user asked for three new concepts that could beat the roo
 The user: "i only used the term stab because you will force to push it to the bridge area and not literally necessary to be a sharp object. make more concepts like the bamboo pole", then "its not necessary to have something inside it can be normal". So `concepts/ideas3.py` makes four blunt, everyday objects with no stone and no light: stamping tubes, stilt, stick broom, fence post. Each is about 60 cm long, 14 cm of it in the ground.
 
 The user: "more concepts please". `concepts/ideas4.py`: sugar cane, boat paddle, plunger, street sign. Also plain and blunt, each with its own outline. The plunger sits on the Bridge, the other three go 14 cm deep. Waiting for the user.
+
+## Three concepts that change shape
+
+The user: "make it very detailed, study first the structure of valorant spike before, during, and after planting, to make the concept more meaningful" and "make more concepts". `concepts/states.py` and `concepts/sheet3.js`: a the bamboo pole that opens, b banana heart, c street umbrella. Waiting for the user.
+
+What the study gave (from what search results quote of guides and wikis; the wiki pages themselves could not be opened from here):
+
+- Plant 4 seconds, defuse 7 seconds, half of the defuse is kept. The game plan has the same 4 and 7.
+- During a defuse the lights change from blue to red and the outer shell rises from the floor to the top. If the player stops, it falls back, after the half only to the half. So the object is its own progress bar.
+- The beeps get faster near the end.
+- Not found: how it looks on the back and how it opens while planting.
+
+What the concepts take from it is only the logic, no shape: closed when carried, open when it works, more open as time runs out, closed step by step when it is pulled, with a stop half way.
