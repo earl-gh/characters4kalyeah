@@ -12,3 +12,16 @@ The work starts from the original model in `characters/C06_Paeng`. The sheet `sh
 4. `ovl.py` lays the sheet over the model. `view.js` takes the pictures.
 
 His skull is fully visible, so he keeps his own head net and does not use the shared one.
+5. `headk.py` finishes the head: lids that close, a frown, eyeballs. `uvh.py` (Blender) lays out face, cap and ears.
+
+## Body (`body/`)
+
+`bodyp.py` carries the quad body of hero 3 bone by bone to his joints and presses it on his own surface. `joinp.py` joins neck, chest and sando. `shortp.py` makes the shorts with a sewn hem.
+
+## Paint (`paint/`)
+
+`allp.sh` runs everything after a change of shape: `asmp.py` joins the parts and writes `paeng.json`, `rasp.py` bakes, `paintp.py` and `facep.py` paint. The stubble is painted on the skull and fades into the skin. No separate hair.
+
+## Page and motion (`motion/`)
+
+`mkhero.py` writes `paeng.js` from the class of hero 3, `pagep.py` builds the page from the page of hero 4. The cloth file is that of hero 2 with two own entries. `look.js` takes still pictures, `tog.js` switches parts of the code off to find what makes a mark.

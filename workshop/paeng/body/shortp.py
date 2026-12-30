@@ -17,7 +17,7 @@ def shorts():
         for s in(1,-1):
             d=np.c_[np.sin(ae)*s,-np.cos(ae),0*ae];tt=T[(OV[T][:,:,0]*s>1.2).all(1)&(OV[T].mean(1)[:,2]>z-9)];h=ray(OV,tt,np.c_[np.full(m,cx*s),np.full(m,cy),np.full(m,z)]+d*30,-d,'near');o.append(30-h)
         o=np.nanmean(o,0);k=np.isfinite(o)&(o>4);o=np.interp(ae,ae[k],o[k],period=2*np.pi);return lowpass(o,4)
-    zs=np.array([48.6,51,54,57,60]);RC=np.array([rad(z) for z in zs]);print('leg radii',RC.mean(1).round(1));rc=lambda z:np.array([np.interp(z,zs,RC[:,j]) for j in range(m)])
+    zs=np.array([48.6,51,54,57,60]);RC=np.array([rad(z) for z in zs]);RC[0]=np.minimum(RC[0],RC[2]+.25);RC[1]=np.minimum(RC[1],RC[2]+.12);print('leg radii',RC.mean(1).round(1));rc=lambda z:np.array([np.interp(z,zs,RC[:,j]) for j in range(m)])
     SHN['cols']=m;SHN['first']=len(V);SHN['rings']=[];SHN['NL']=6
     for s in(1,-1):
         half=[rows[-1][j%n] for j in range(0,HW+1)] if s==1 else [rows[-1][j%n] for j in range(n,HW-1,-1)];L=half+c;P0=np.array([V[i] for i in L]);pr=L;rr=[]
@@ -28,9 +28,8 @@ def shorts():
         H1=at(rc(56.5),9.6)
         for r in range(1,4):
             t=r/3;e=t**.85;P=P0*(1-t)+H1*t;P[:,:2]=P0[:,:2]*(1-e)+H1[:,:2]*e;P[HW+1:,0]=P0[HW+1:,0]*(1-t**.55)+H1[HW+1:,0]*t**.55;ring(P)
-        for z,dz in((54,7.2),(51.5,4.8),(49.5,2.6),(48.6,.9)):ring(at(rc(z),dz))
-        ring(at(rc(48.6)-.02,.18));ring(at(rc(48.6)-.24,0));ring(at(rc(48.6)-.48,.14));ring(at(rc(48.8)-.56,1.1))
-        for z,dz in((50,3.2),(53,6.2)):ring(at(rc(z)-.62,dz))
+        for z,dz in((54,7.4),(51.5,5.2),(49.5,3.2),(48.6,1.4)):ring(at(rc(z),dz))
+        ring(at(rc(48.6)-.10,0));ring(at(rc(48.6)-.42,1.25));ring(at(rc(49)-.55,2.9))
         SHN['rings'].append(rr)
     V=np.array(V,float);F=np.array(F);SHN['nout']=8;G=nbr(F,len(V));fx=np.zeros(len(V),bool);fx[rows[0]]=True;lin=np.zeros(len(V),bool)
     for rr in SHN['rings']:
@@ -42,6 +41,12 @@ def shorts():
         V=stick(V,nout,OV,tg,k,rounds=4,even=2)
         for _ in range(3):V=np.where((free&(V[:,2]<78))[:,None],V+.35*(G@V-V),V)
     V=stick(V,nout,OV,tg,k,rounds=4,even=2);d,i=cKDTree(V*mir).query(V);V=np.where((d<1.2)[:,None],(V+V[i]*mir)/2,V)
+    # from the side one calm line down the front and one down the back, no step under the sando
+    zz_=np.arange(46,90,1.5);y0=2.4;ex=lambda f:np.array([f(V[(abs(V[:,2]-z)<1.6)&~lin][:,1]) for z in zz_]);fr_,bk_=ex(np.min),ex(np.max)
+    yf=np.interp(zz_,[46,56,64,70,76,90],[-9.6,-9.9,-10.5,-11.2,-11.8,-11.8]);yb=np.interp(zz_,[46,56,64,70,76,90],[14.9,15.1,15.5,15.7,15.5,14.6])
+    gs=lambda a:np.convolve(np.pad(a,2,mode='edge'),[.1,.2,.4,.2,.1],'valid');kf=np.interp(V[:,2],zz_,gs((yf-y0)/(fr_-y0)));kb=np.interp(V[:,2],zz_,gs((yb-y0)/(bk_-y0)));dy=V[:,1]-y0;u=sm(dy/4+.5);V[:,1]=y0+dy*(kf*(1-u)+kb*u)
+    G2=G
+    for _ in range(3):V=np.where((free&(V[:,2]<76))[:,None],V+.45*(G2@V-V),V);V=np.where((free&(V[:,2]<76))[:,None],V-.42*(G2@V-V),V)
     x,y,z=V.T;t=sm((80-z)/17);L=sm((x+3)/6);W=np.zeros((len(V),len(names)));W[:,IX['pelvis']]=1-t;W[:,IX['thigh_l']]=t*L;W[:,IX['thigh_r']]=t*(1-L);SHN['n0']=len(V);SHN['rows']=n
     return V,F,W
 V,F,W=shorts();tk=(PT['tank'][0][:NT],tri(PT['tank'][1][(PT['tank'][1]<NT).all(1)]))

@@ -34,6 +34,7 @@ for _ in range(3):
 for l in lo:
     for _ in range(14):q=n0[l];q=q+.55*((np.roll(q,1,0)+np.roll(q,-1,0))/2-q);n0[l]=q-.56*((np.roll(q,1,0)+np.roll(q,-1,0))/2-q)
 for _ in range(3):n0=np.where(fr1[:,None],n0+.4*(G@n0-n0),n0)
+q_=1-.065*sm((87-n0[:,2])/12);n0[:,0]*=q_;n0[:,1]=2+(n0[:,1]-2)*np.where(n0[:,1]>2,q_-.03*sm((87-n0[:,2])/12),q_*.5+.5)      # the hem hangs straight, it does not flare
 d,i=cKDTree(n0*mir).query(n0);n0=np.where((d<1.5)[:,None],(n0+n0[i]*mir)/2,n0)
 # ---- neck: rows from the 30 points of the chest to the 36 points of the head
 h1=np.load('h1.npz');E1=catmull(h1['V'],h1['F'])[2];from walk import walk,topo
