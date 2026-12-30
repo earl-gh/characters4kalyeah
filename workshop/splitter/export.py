@@ -1,0 +1,19 @@
+"""Unity files of the Splitter. Run with the python of workshop/blender_linux.sh: /opt/bl/v/bin/python export.py FOLDER OUT
+FOLDER holds the result of splitter.py. OUT gets SM_Prop_Splitter_Unity.fbx, .glb and Textures. Reads both back and compares."""
+import sys, os, json, base64, numpy as np, bpy
+from PIL import Image
+src, out = sys.argv[1:3]; os.makedirs(out+'/Textures', exist_ok=True); T = lambda n: f'{out}/Textures/T_Splitter_{n}.png'; im = lambda k: np.array(Image.open(f'{src}/prop_{k}.png').convert('RGB')); sv = lambda a, n: Image.fromarray(a).save(T(n), optimize=True)
+n = im('n'); n[..., 1] = 255-n[..., 1]; r = im('r')[..., 0]; o = np.zeros_like(r); sv(im('c'), 'Albedo'); sv(n, 'Normal'); sv(im('e'), 'Emission'); sv(np.dstack([o, o, o, 255-r]), 'MetallicSmoothness'); sv(np.dstack([o+255, r, o]), 'ORM')      # green up, as Unity and glTF read it
+bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; m = bpy.data.materials.new('MAT_Prop_Splitter'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = next((x for x in N if x.type == 'BSDF_PRINCIPLED'), None) or N.new('ShaderNodeBsdfPrincipled'); ot = next((x for x in N if x.type == 'OUTPUT_MATERIAL'), None) or N.new('ShaderNodeOutputMaterial'); L.new(b.outputs[0], ot.inputs[0])
+def tex(k, data): t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.abspath(T(k))); t.image.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; return t
+L.new(tex('Albedo', 0).outputs[0], b.inputs['Base Color']); q = N.new('ShaderNodeNormalMap'); L.new(tex('Normal', 1).outputs[0], q.inputs[1]); L.new(q.outputs[0], b.inputs['Normal']); q = N.new('ShaderNodeSeparateColor'); L.new(tex('ORM', 1).outputs[0], q.inputs[0]); L.new(q.outputs[1], b.inputs['Roughness']); L.new(q.outputs[2], b.inputs['Metallic']); L.new(tex('Emission', 0).outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.24
+d = lambda s, t: np.frombuffer(base64.b64decode(s), t); want = {}
+for k, f in enumerate(('prop', 'far')):
+    J = json.load(open(f'{src}/{f}.json')); P, Q, U, I = d(J['p'], 'f4').reshape(-1, 3), d(J['n'], 'f4').reshape(-1, 3), d(J['u'], 'f4').reshape(-1, 2), d(J['i'], 'u4').reshape(-1, 3); name = f'SM_Prop_Splitter_LOD{k}'; me = bpy.data.meshes.new(name); me.from_pydata((P/100).tolist(), [], I.tolist()); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', (np.c_[U[:, 0], 1-U[:, 1]][I.ravel()]).ravel()); me.polygons.foreach_set('use_smooth', [True]*len(I)); me.normals_split_custom_set(Q[I.ravel()].tolist()); me.materials.append(m); S.collection.objects.link(bpy.data.objects.new(name, me)); want[name] = (P/100, len(I))
+l = bpy.data.lights.new('LGT_Splitter', 'POINT'); l.color = tuple((np.array((46, 222, 255))/255)**2.2); l.energy = 4; l.use_shadow = False; lo = bpy.data.objects.new('LGT_Splitter', l); lo.location = (0, 0, .066); S.collection.objects.link(lo)
+F, G = out+'/SM_Prop_Splitter_Unity.fbx', out+'/SM_Prop_Splitter_Unity.glb'; bpy.ops.export_scene.fbx(filepath=F, object_types={'MESH', 'LIGHT'}, apply_scale_options='FBX_SCALE_UNITS', axis_forward='-Z', axis_up='Y', mesh_smooth_type='OFF', bake_anim=False, path_mode='STRIP'); bpy.ops.export_scene.gltf(filepath=G, export_format='GLB', export_lights=True, export_yup=True)
+for f, go in ((F, bpy.ops.import_scene.fbx), (G, bpy.ops.import_scene.gltf)):
+    bpy.ops.wm.read_factory_settings(use_empty=True); go(filepath=f)
+    for x in bpy.data.objects:
+        if x.type != 'MESH': print(os.path.basename(f), x.type, x.name, [round(v, 3) for v in x.matrix_world.translation]); continue
+        v = np.array([x.matrix_world@c.co for c in x.data.vertices]); w, t = want[x.name]; print(os.path.basename(f), x.name, 'box differs by', float(max(abs(v.min(0)-w.min(0)).max(), abs(v.max(0)-w.max(0)).max()).round(6)), 'm, triangles', len(x.data.polygons), 'of', t, 'uv', len(x.data.uv_layers), os.path.getsize(f)//1024, 'KB')

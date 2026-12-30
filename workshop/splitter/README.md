@@ -1,6 +1,6 @@
 # Splitter, work scripts
 
-State: the root of the berry bush with a straight handle, in gray clay, in `concepts/`. Version 6 of the shape is dropped. Waiting for the user. What the user said:
+State: finished net, paint and Unity files, in `shared/props/SM_Prop_Splitter`. Not in the game. Waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
@@ -55,3 +55,22 @@ Then: "we need to finalize the splitter first and now would the player handle it
 | On the back, under long hair | Top clears the shoulder, hair covers part of the roots. No strap yet |
 
 The game doc does not say how it is carried. The place on the back is a proposal. Fist in the wood at 60 cm: 0.31 cm at the deepest.
+
+## Finished prop
+
+The user asked for the net and the texture like the slingshot and the other props, and then: "the stone inside must have same color as the rift at branch map also it must also emit light".
+
+| Step | Run |
+|---|---|
+| Net, paint, light map, far version | `python3 splitter.py FOLDER` |
+| Check for holes and turned faces | `node ../skill/kalyeah-prop-craft/scripts/look.js FOLDER OUT.png` |
+| Picture sheet | `node show.js FOLDER OUT.png` |
+| FBX, GLB, textures | `/opt/bl/v/bin/python export.py FOLDER OUT` (after `workshop/blender_linux.sh`) |
+
+- LOD0 5,156 triangles, LOD1 1,858. Both use one sheet and one material. No open edge, no turned face in 24 views.
+- Sheet 2048, 36 dots per cm, 91 percent used. At 1024 it is 18 dots per cm, so 1024 suits the far version only.
+- 54.3 cm long. The origin is the ground line when planted, the point is 21.6 cm below it. Z goes up in the scripts, Y in the FBX and GLB.
+- Stone: crack 46,222,255, hot core 204,250,255, depth 8,71,112, light strength 1.24. Read from the material BridgeRiftSeal V7 of the Branch map.
+- Light: the light map (stone, and the light it throws on the roots) plus a small point light without shadow, `LGT_Splitter`, 6.6 cm above the origin. The light map alone still glows when the point light is off.
+- The green channel of `Normal` points up, as Unity reads it. Soft dark between the roots is painted into the color, so there is no own AO picture.
+- Not tested: Unity, a phone.
