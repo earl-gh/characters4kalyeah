@@ -1,6 +1,6 @@
 # Splitter, work scripts
 
-State: three concepts in gray, in `concepts/`. Version 6 of the shape is on hold. Waiting for the user. What the user said:
+State: the root of the berry bush with a straight handle, in gray clay, in `concepts/`. Version 6 of the shape is dropped. Waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
@@ -40,3 +40,5 @@ After version 6 the user said: "think of a concept first before making the objec
 | 3 The broken giant slingshot | The fork of a big slingshot. The snapped handle is the spike, the whole arm is the grip | 0.60 cm |
 
 `concepts/clay.py` makes solid clay shapes, `concepts/ideas.py FOLDER [1 2 3]` holds the three, `concepts/sheet.js` draws a sheet. `GRID=.14` gives the fine version. It needs scipy and scikit-image, and hand.json from `grab.js` and `hand.py`. The clay is for choosing only: it is far too heavy for the game, the clean net comes after the choice.
+
+The user chose 2: "i like the concept of 2 like its a root of the berry bush but make the grip or handle straight not a curve one". `python3 concepts/ideas.py FOLDER 4` makes it: the root of the berry bush with a straight handle in line with the point. The cut stems on top stop the hand, the roots close round a shard and twist into the spike. Fist in the wood: 0.45 cm at the deepest. The game doc says the berry bushes grow from rift-touched soil, so the root fits. The shard and the leaves are proposals.

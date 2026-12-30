@@ -43,13 +43,14 @@ class Clay:
         """parts: (name, field, gray). gray: one number or a field"""
         parts = [(a, nd.gaussian_filter(np.asarray(b, np.float32), .10/s.h), c) for a, b, c in parts]; A = np.minimum.reduce([p[1] for p in parts]); J = []; f = lambda F, P, o=1: nd.map_coordinates(F, ((P-s.lo)/s.h).T, order=o, mode='nearest')
         for name, D, col in parts:
+            lb, m = nd.label(D < 0); z = np.bincount(lb.ravel()); D = np.where((lb > 0) & (z[lb] < 400), .05, D)      # crumbs go
             v, i, _, _ = marching_cubes(np.asarray(D, np.float32), 0, spacing=(s.h,)*3); p = v+s.lo; e = s.h*.8; n = nz(np.stack([f(D, p+e*np.eye(3)[k])-f(D, p-e*np.eye(3)[k]) for k in range(3)], -1)); ao = np.ones(len(p))
             for h, w in ((.5, .30), (1.1, .28), (2.2, .24), (3.6, .18)): ao -= w*np.clip((h-f(A, p+n*h))/h, 0, 1)
             c = (f(col, p, 1) if np.ndim(col) else np.full(len(p), float(col)))*np.clip(ao, .25, 1)
             tri = i[:, ::-1] if ((np.cross(p[i[:, 1]]-p[i[:, 0]], p[i[:, 2]]-p[i[:, 0]])*n[i[:, 0]]).sum() < 0) else i; b = lambda x, t: base64.b64encode(np.ascontiguousarray(x).astype(t).tobytes()).decode(); J.append(dict(name=name, p=b(p, 'f4'), n=b(n, 'f4'), c=b(c, 'f4'), i=b(tri, 'u4')))
-        lab, k = nd.label(A < 0); print(path, 'pieces', k, 'low', s.X[A < 0].min(0).round(1), 'high', s.X[A < 0].max(0).round(1)); json.dump(J, open(path, 'w'))
+        lab, k = nd.label(A < 0); print(path, 'pieces', k, [(int((lab == i).sum()), s.X[lab == i].mean(0).round(1).tolist()) for i in range(1, k+1)] if k > 1 else '', 'low', s.X[A < 0].min(0).round(1), 'high', s.X[A < 0].max(0).round(1)); json.dump(J, open(path, 'w'))
         if grip is not None:
-            hd = np.array(json.load(open(os.path.join(os.path.dirname(path), 'hand.json')))['p']).reshape(-1, 3); Z = nz(V(1, 0, grip[2])); X = V(.05, -.28, 1); X = nz(X-Z*(X@Z)); P = V(grip[0], 0, grip[1])+hd@np.stack([X, np.cross(Z, X), Z]); P = P[P[:, 2] < s.lo[2]+(s.n[2]-1)*s.h]; d = f(A, P); print('  hand: deepest', d.min().round(2), 'cm, points deeper than .1:', (d < -.1).sum(), 'of', len(d))
+            hd = np.array(json.load(open(os.path.join(os.path.dirname(path), 'hand.json')))['p']).reshape(-1, 3); Z = nz(V(*grip[1])); X = V(*grip[2]); X = nz(X-Z*(X@Z)); P = V(*grip[0])+hd@np.stack([X, np.cross(Z, X), Z]); P = P[P[:, 2] < s.lo[2]+(s.n[2]-1)*s.h]; d = f(A, P); print('  hand: deepest', d.min().round(2), 'cm, points deeper than .1:', (d < -.1).sum(), 'of', len(d))
 def smin(a, b, k): h = np.clip(.5+.5*(b-a)/k, 0, 1); return b*(1-h)+a*h-k*h*(1-h)
 def bark(seed, amp=.035, ridges=3):
     g = np.random.default_rng(seed); K = [(g.integers(1, ridges+1), g.uniform(.15, .6), g.uniform(0, 6.3), g.uniform(.4, 1)) for _ in range(5)]
