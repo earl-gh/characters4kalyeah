@@ -1,12 +1,13 @@
 # Splitter, work scripts
 
-State: gray shape, version 5, waiting for the user. What the user said:
+State: gray shape, version 6, waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
 - on version 4, a fork with a push bar, a foot ledge and a flat blade: "not necessarily shovel". The punch deep into the ground stays, the shovel look goes.
+- on version 5, a fork held with two fists: "not necessarily with 2 handles try a single grip"
 
-Version 5 is a thick guava fork with a twisted, ridged spike. Two fists on the two arms punch it down. Four notches on the ridges hold it in the ground. Rubber bands and any purple are proposals.
+Version 6 is one crooked branch: the twisted, notched spike below, a straight grip right above the point, one hard corner between them. A first try with a soft curve looked like a snake and was not sent. Rubber bands and any purple are proposals.
 
 | Script | Does |
 |---|---|
@@ -16,7 +17,9 @@ Version 5 is a thick guava fork with a twisted, ridged spike. Two fists on the t
 | `shape_v3.py`, `gray_v3.js`, `touch_v3.py` | The crook, replaced. `shape.py` still uses its outline tools |
 | `beside.js` | The gray prop planted beside Narda, for size |
 | `shape_v4.py`, `gray_v4.js` | The fork with a flat blade, replaced |
-| `shape.py` | The fork with the twisted spike. Writes `gray.json` |
+| `shape_v5.py`, `gray_v5.js` | The fork for two fists, replaced |
+| `touch.py` | How deep the fist goes into the grip: 0.64 cm at the deepest, 41 of 997 points deeper than 0.1 |
+| `shape.py` | The twisted spike with one grip. Writes `gray.json` |
 | `gray.js`, `sling.py` | One gray picture with six views. Run `beside.js` first |
 | `ideas.js` | One picture: in the hand and planted. Set THREE to a `three.min.js` |
 
