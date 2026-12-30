@@ -5,9 +5,19 @@ a="  leg(q,g){this.rl=!!g.Q;";assert s.count(a)==1
 s=s.replace(a,"""  // the ankle is a hinge: up to K.ank[0] degrees bent up, K.ank[1] pointed, hardly any turn. With the knee low the shin lies flat, a sole flat on the floor would fold it to 90.
   // So the heel lifts round the ball of the foot until the ankle is inside its range, the toes stay flat on the floor and bend at their own joint, and the foot turns in line with the shin
   ankle(q){const s=mv(tr(this.R['foot_'+q]),nz(sub(this.P['calf_'+q],this.P['foot_'+q]))),r=nz(sub(this.h('calf_'+q),this.h('foot_'+q)));return[(Math.atan2(-s[1],s[2])-Math.atan2(-r[1],r[2]))/D2,(Math.asin(cl(s[0],-1,1))-Math.asin(cl(r[0],-1,1)))/D2]}
-  leg(q,g){const A=this.K&&this.K.ank;this.leg0(q,g);if(!A)return;const M=(this.kq=this.kq||{})[q]=this.kq[q]||{s:[0,0],b:g.ball.slice()},gz=g.gz||0,dt=this.dt||1/60,mv_=Math.hypot(g.ball[0]-M.b[0],g.ball[1]-M.b[1]),down=mv_<.3&&g.ball[2]-gz<.5;M.b=g.ball.slice();
-    // only a slow body kneels. In a run or a slide the knee is low for a few frames too: there the foot stays as it was
-    {const h=this.P.pelvis,b=M.h||h;const v=Math.hypot(h[0]-b[0],h[1]-b[1])/dt;M.h=h.slice();const t=1-sm((v-110)/90);M.v=M.v===undefined?t:M.v+(t-M.v)*(1-Math.exp(-dt*(t<M.v?25:9)))}
+  // the toes never tip into the floor. In a crouch: the front end of the sole (7 cm before the ball) stays on or above it
+  toes(q,g){if(g.Q)return;const R=this.R['ball_'+q],s=-mv(R,[0,-1,0])[2],a=Math.asin(cl(s,-1,1))/D2,z=this.P['ball_'+q][2]-(g.gz||0),w=this.kq[q].v,b=this.h('ball_'+q)[2];if(a<=0||w<=0||7*s+b*Math.cos(a*D2)<=z+.05)return;
+    let l=0,h=a;for(let i=0;i<9;i++){const m=(l+h)/2;if(7*Math.sin(m*D2)+b*Math.cos(m*D2)>z+.05)h=m;else l=m}this.kid('ball_'+q,mm(R,RX(-(a-l)*w)))}
+  // K.toe, the side outline of the toes (forward and up from the ball joint): in a run, a slide and a jump the toes bend up (a standing foot) or curl under the sole (a foot on its back) until the outline is free,
+  // and a foot that turns over on its tip is lifted by what is left
+  tip(q,g){if(g.Q)return;const T=this.K.toe,n='ball_'+q,low=R=>Math.min(...T.map(t=>mv(R,[0,-t[0],t[1]])[2])),gz=g.gz||0,f=this.R['foot_'+q][8],mx=f>0?-60*sm(f/.5):50*sm(-f/.35);
+    const go=()=>{const R=this.R[n],z=this.P[n][2]-gz,at=a=>low(mm(R,RX(a)));if(z+low(R)>=-.02)return 0;let b=0,v=low(R);for(let i=1;i<=12;i++){const a=mx*i/12,u=at(a);if(u>v){v=u;b=a}if(z+u>=0)break}
+      if(z+v>=0){let l=0,h=b;for(let i=0;i<8;i++){const m=(l+h)/2;if(z+at(m)>=0)h=m;else l=m}b=h}this.kid(n,mm(R,RX(b)));return Math.max(0,-z-v)};
+    const kp=this.kp[q];let u=go(),z=this.P[n][2]-gz;for(let i=0;i<3&&u>.05;i++){z+=u;this.kp[q]=kp;this.leg0(q,Object.assign({},g,{lf:z-this.h(n)[2]*.97,ball:[g.ball[0],g.ball[1],Math.max(g.ball[2],gz+z-this.h(n)[2])]}));u=go()}}
+  leg(q,g){this.legK(q,g);if(!(this.K&&this.K.ank))return;if(this.K.toe&&!(this.kq[q].v>0))return this.tip(q,g);this.toes(q,g)}
+  legK(q,g){const A=this.K&&this.K.ank;this.leg0(q,g);if(!A)return;const M=(this.kq=this.kq||{})[q]=this.kq[q]||{s:[0,0],b:g.ball.slice()},gz=g.gz||0,dt=this.dt||1/60,mv_=Math.hypot(g.ball[0]-M.b[0],g.ball[1]-M.b[1]),down=mv_<.3&&g.ball[2]-gz<.5;M.b=g.ball.slice();
+    // only a crouch kneels: from the way down until the body stands again. A jog, a run and a slide have a low knee for some frames too, there nothing changes
+    {const h=this.P.pelvis,b=M.h||h,v=Math.hypot(h[0]-b[0],h[1]-b[1])/dt;M.h=h.slice();M.c=this.kn>0?1:this.kn<0?0:Math.max(0,(M.c||0)-dt/.9);const t=this.kn>0?1:sm(M.c/.35)*(1-sm((v-110)/90));M.v=(M.v||0)+(t-(M.v||0))*(1-Math.exp(-dt*(t<(M.v||0)?25:14)));if(M.v<.002)M.v=0}
     if(g.Q||g.air>0){const k=Math.exp(-dt*20);M.s=M.s.map(v=>v*k);return}
     const K0=this.P['calf_'+q].slice(),F0=this.P['foot_'+q].slice(),w=sm((A[2]-(K0[2]-gz))/A[3])*M.v;let D=[0,0];const a0=this.ankle(q);
     // where the foot has to stand so that the knee stays in its place on the floor and the ankle is at its limit
@@ -23,4 +33,9 @@ s=s.replace(a,"""  // the ankle is a hinge: up to K.ank[0] degrees bent up, K.an
   leg0(q,g){this.rl=!!g.Q;""")
 b="mix(Math.max(g.pit-50,0),";assert s.count(b)==1
 s=s.replace(b,"mix(Math.max(g.pit-50-20*(g.tk||0),0),")
+a="this.cro=this.bs=='crouch'&&this.ground&&!this.dash}";assert s.count(a)==1
+s=s.replace(a,a+"this.B.kn=this.cro?1:this.ground&&!this.dash?0:-1;")
+# the lowest place of the ball of the foot, raised by g.lf for a foot that turns over on its tip
+a="g.gz+Math.max(hb[2]*.97+mv(";assert s.count(a)==2
+s=s.replace(a,"g.gz+Math.max(hb[2]*.97+(g.lf||0)+mv(")
 open(p,'w').write(s)

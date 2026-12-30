@@ -18,7 +18,9 @@ R('geo=new T3.BufferGeometry();','geo=window.geo=new T3.BufferGeometry();')
 R("mesh=window.nm=new T3.Mesh(geo,ms);","mesh=window.nm=(Tone.apply(T3,geo,N,ms),new T3.Mesh(geo,ms));{const f0=window.foldsOn,at=armpitShade(T3,geo,Sk,ms[0]);window.foldsOn=()=>{f0();at()}}")
 # round outlines, after all lists of the mesh are complete
 R('<script src="jopay.js"></script>','<script src="jopay.js"></script><script src="round.js"></script>');R("mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;S.add(mesh)","if(!location.search.includes('flat'))roundOut(T3,geo,Sk,N);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;S.add(mesh)")
-shutil.copy('round.js','site/round.js')
+R('<script src="round.js"></script>','<script src="round.js"></script><script src="slipper.js"></script>');R("if(!location.search.includes('flat'))roundOut","slipperFit(Sk,N);if(!location.search.includes('flat'))roundOut");shutil.copy('round.js','site/round.js');shutil.copy('slipper.js','site/slipper.js')
+# along an outline the picture catches slivers of triangles seen from just behind. Their light was turned round, that made a dotted line under the chin. Only a surface really seen from inside is turned
+R('ms=[mt(a,',"_fl=(()=>{const L=T3.ShaderLib.physical,c=T3.ShaderChunk.normal_fragment_begin,d=c.replace('gl_FrontFacing','( gl_FrontFacing || dot( normalize( vNormal ), normalize( vViewPosition ) ) > - 0.3 )');if(d==c||!L.fragmentShader.includes('#include <normal_fragment_begin>'))throw Error('shader');L.fragmentShader=L.fragmentShader.replace('#include <normal_fragment_begin>',d)})(),ms=[mt(a,")
 open('site/film.html','w').write(s);shutil.copy('drape_j.js','site/drape.js');shutil.copy('jopay.js','site/jopay.js')
 FL=Image.FLIP_TOP_BOTTOM
 h=np.asarray(Image.open('h_a_c.png').convert('RGB')).astype(float);l=h.mean(2,keepdims=True);h=h*(np.minimum(l,30+(l-30)*.45)/np.maximum(l,1))*.90;Image.fromarray(h.clip(0,255).astype('u1')).resize((2048,2048),Image.LANCZOS).transpose(FL).save('site/h.png')

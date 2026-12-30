@@ -26,7 +26,6 @@ hm=is_('head');m=np.where(hm)[0];h0=of['head'];HV=np.zeros((len(B['V']),3));HV[h
 lu_=c.mean(1);ax_=np.abs(PO_[:,0])
 k=.62*np.exp(-(((ax_-4.6)/3.6)**2+((PO_[:,2]-157.4)/2.6)**2)**2)*sm((lu_-50)/22);k=np.maximum(k,.5*np.exp(-((ax_/2.4)**2+((PO_[:,2]-159.5)/3.)**2)**2))*(PO_[:,1]<-5);c=c*(1-k[:,None])+SK*np.array([.96,.93,.90])*k[:,None]      # the lid is round itself, so its painted shadow is only half needed
 c=c*(1+sm((62-lu_)/20)[:,None]*np.array([.10,-.02,-.16]))
-for x_,z_ in((-5.35,148.35),(5.6,149.75)):k=(.75*np.exp(-(((PO_[:,0]-x_)/.75)**2+((PO_[:,2]-z_)/.75)**2)**2)*(PO_[:,1]<-5))[:,None];c=c*(1-k)+SK*np.array([.90,.84,.80])*k
 k=sm((PO_[:,2]-138.5)/3.)[:,None];C[m]=C[m]*(1-k)+c*k;tag=np.array([str(t) for t in HD['tag']])
 at=lambda A:pv(np.r_[np.zeros(h0),A,np.zeros(len(B['V'])-h0-len(A))])
 for q,s_ in(('l',1),('r',-1)):

@@ -20,4 +20,6 @@
 
 The film page shows the new hair in motion. It was checked for places that sink into skin or clothes over a take with running, jumping, shooting and reloading.
 
-Kneel: the back foot stands on its toes with the heel up. Before, the sole lay flat under a lying shin and the ankle bent 84 to 102 degrees. In the full kneel it now bends 27 to 40, on the way up it passes 75 for a moment. Switch `K.ank` in the json, code `ankle()` and `leg()` in `core.js` (written by `workshop/jopay_v2/kneel.py`). It works only when the body is slow and the knee is near the floor, so jog, run and jump are as before.
+Kneel: the back foot stands on its toes with the heel up. Before, the sole lay flat under a lying shin and the ankle bent 84 to 104 degrees. Now it bends 27 to 40 in the full kneel and at most 57 on the way down and up, and the toes stay on the floor. Switch `K.ank` in the json, code `ankle()`, `toes()` and `leg()` in `core.js` (written by `workshop/jopay_v2/kneel.py`). It works only in a crouch, every other move is as before.
+
+Slipper: `slipper.js` holds the band between the toes and at both edges of the sole and lays it tight over the bent foot. Before, it followed the folding skin, broke in the middle and sank in. On a flat foot only the edges that lay under the skin moved out.

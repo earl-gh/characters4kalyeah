@@ -4,6 +4,7 @@ from clothj import *
 import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components as CCs
 Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=Q['FI'];LMAP=Q['LMAP'];GR=pickle.load(open('gearj.pkl','rb'));HM_=np.load(os.environ.get('HAIR','h_c')+'_m.npz');HD=dict(np.load('headj.npz',allow_pickle=True));HD['V']=Q['HV'];SHN=Q['SHN'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz')
+from unfold import unfold;_h=P['head'];HD['V']=unfold(_h[0],_h[1],HD['tag']);P['head']=(HD['V'],)+tuple(_h[1:])
 b2=np.array([IX.get(b,-1) for b in bn])
 for k in('leg','head'):
     a=list(P[k]);w=a[3];wi=b2[a[2]];assert (wi[w>1e-4]>=0).all(),k;wi[wi<0]=0;P[k]=(a[0],a[1],wi,w)
@@ -214,7 +215,7 @@ hd['balls']=[[a,b_,sc(c),r*KH,w*KH] for a,b_,c,r,w in hd['balls']]
 for x in hd['flesh']['l']:q=x[0][-1];x[3]=((np.array(x[3])-Hn['hand_'+q])@RH[q].T*KH+H['hand_'+q]).round(4).tolist();x[4]=(np.array(x[4])@RH[q].T*KH).round(4).tolist()
 sl=N['K']['sl'];ns=dict(A=(R_@np.array(sl['A']).reshape(3,3)).ravel().tolist(),t=((np.array(sl['t'])-hl)@R_.T*KH+H['hand_l']).tolist(),roll=sl['roll'],tip=sc(sl['tip']),rest=sc(sl['rest']),pul=sc(sl['pul']),pin=sc(sl['pin']),eye=[-float(HD['CJ'][0]),float(HD['CJ'][1]-4.2),float(HD['CJ'][2])],pou=BG['mouth'].tolist())
 if os.path.exists('numj.json'):ns['num']=json.load(open('numj.json'))
-D['K']=dict(names=kk['names'],pa=kk['pa'],H=KH_.tolist(),spine=kk['spine'],neck=kk['neck'],A=A,flow=1,knee=70,heel=30,low=4,shr=6.5,hand=hd,sl=ns);D['K'].update(ank=[28,50,15,7,10,62,16],speed=1.075,tempo=1.07,size=round(D['S']/149.6817,4))   # the same rhythm as Narda, and run, jump and slide cover the same ground at 1.30 m
+D['K']=dict(names=kk['names'],pa=kk['pa'],H=KH_.tolist(),spine=kk['spine'],neck=kk['neck'],A=A,flow=1,knee=70,heel=30,low=4,shr=6.5,hand=hd,sl=ns);D['K'].update(toe=[[11.6,-0.6],[10.6,-3.1],[2,-3.25],[11.3,0.2],[3.1,3.0]],ank=[28,50,26,10,10,62,16],speed=1.075,tempo=1.07,size=round(D['S']/149.6817,4))   # the same rhythm as Narda, and run, jump and slide cover the same ground at 1.30 m
 D['FC']=FC;D['pou']=BG['pou'].tolist();D['bag']=dict(o=BG['o'].tolist())
 sl0=N['sl'];D['sl']=dict(o=int(off[gi['sling']]),co=sc(sl0['co']),pu=sc(sl0['pu']),w=sl0['w'],n0=sl0['n0'],n1=sl0['n1']);D['pg']=[int(off[gi['pouch']]),int(off[gi['pouch']+1])]
 D['rad']=N['rad'];D['skrest']=N['skrest']

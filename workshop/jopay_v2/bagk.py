@@ -1,6 +1,6 @@
 """Jopay's creature bag with the prop kit: a soft round cube, one net from the throat over the lips and the face to the back, wool as single overlapping locks,
 every lock a clean closed piece. Own space cm: middle 0, face -y, z up, +x away from her, the -x side is pressed flat by her hip. python3 bagk.py OUT"""
-import sys,glob,os;sys.path.insert(0,'../skill/kalyeah-prop-craft/scripts')
+import sys,glob,os;sys.path.insert(0,'/home/user/characters4kalyeah/workshop/skill/kalyeah-prop-craft/scripts')
 from propkit import *
 A_,AI,B_,C_,PW=11.0,9.4,11.2,10.9,2.7;rng=np.random.default_rng(5);O=V(0,0,0)
 def wid(d):return np.where(d[...,0]<0,AI,A_)

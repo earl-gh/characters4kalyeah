@@ -7,7 +7,7 @@ const cl=(x,a,b)=>x<a?a:x>b?b:x,sm=t=>t*t*(3-2*t);
 const SET={
   // Jopay: a wide tee to the hip, denim that is stiff, and a rolled cuff that stays round
   jop:[{p:'shorts',hard:3.2,z0:76.5,z1:60,N:4,A:.45,ax:s=>[s*12.5,1.2],legs:1,un:[],grip:.8,gap:.45,leg:[8.0,7.3,.45],cmp:.97,even:3,bend:.5,f:[1.1,4.2],top:0,lvl:2,zs:78.5,mx:2.5,ex:1.01},
-       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:.9,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],
+       {p:'tank',ease:[101,122,10],z0:86,z1:80.8,N:9,A:1.0,ax:()=>[0,1.0],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:89,mx:4,ex:1.04}],
   jum:[{p:'shorts',z0:69,z1:52,N:6,A:1.0,ax:s=>[s*11.6,-2.3],legs:1,un:[],grip:.7,gap:.45,leg:[7.7,5.0,.45],cmp:.94,even:3,bend:.4,f:[1.1,4.2],top:0,lvl:2,zs:73,mx:3,ex:1.03},
        {p:'tank',z0:84,z1:66.5,N:10,A:1.7,ax:()=>[0,-1.6],un:['shorts'],gap:.5,leg:[7.7,5.0,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:88,mx:8,ex:1.06}],
   // Inggo: a short sando, denim that is stiff, and a rolled cuff that stays round

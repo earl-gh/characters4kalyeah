@@ -77,3 +77,9 @@ Round outlines: `round.js` adds points on shirt, arms, legs and shoulders as the
 Speed: `speed.py` finds near points in a box grid. One step 187 to 80 ms in the same test where Inggo takes 143, shape the same (`same.js`, 0.0000 cm).
 Skin: `skinout.js` looks for covered skin outside the shirt. What `peek.js` reports at the collar (place 0,-8,128 and -4,-4,128) is the open neckline seen from the side, not a hole.
 Kneel: only for a slow body and a knee near the floor (`K.ank` 15, 7). Also given to Narda, Jumong and Inggo. `kdiff.js` compares old and new in every clip.
+
+Kneel, final: works only in a crouch (`K.ank` 26, 10), most bent ankle 56 to 60 degrees on all four, toes stay on the floor. `K.toe` is the side outline of Jopay's toes: in every move they bend or curl until they are free of the floor, and a foot that turns over on its tip in the slide is lifted. Jopay only. The three others have no `K.toe`, so their jog, run, slide and jump are as accepted. There the toes still tip under the floor in the slide (6 to 7 cm for some frames), and on Narda also up to 4 cm when stopping. Checks: `toe2.js`, `toediff.js`, `tipz.js`.
+
+Slippers: `slipper.js`, shared by all four, one step 1.2 ms. Checks: `strapin.js`, `gof.sh`.
+
+Face: `unfold.py` takes folded triangles out of the throat and the mouth corners, `headpaint.py` clears the marks at the mouth corners, the dotted line under the chin was the outline shader (`pagek.py`).
