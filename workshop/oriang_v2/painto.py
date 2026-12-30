@@ -69,6 +69,10 @@ BG=KP['BAG'];tag=np.asarray(BG['tag']);fo=np.where(np.arange(len(B['F']))>=0,0,0
 m=np.where(is_('bag'))[0];v=V[m];g=tt[m];lo_=(v-BG['cen'])@np.asarray(BG['R']);c=np.array([40,42,49.])*(1+.05*noi(2.5,v)+.03*noi(.3,v))[:,None];edge=sm((ao[m]-.80)/.2);c=c+(np.array([74,77,86.])-c)*(.35*edge)[:,None];c=np.where((g==2)[:,None],np.array([150,148,144.]),c);c=np.where((g==3)[:,None],np.array([34,35,41.]),c)
 C[m]=c;RO[m]=np.where(g==2,.34,.56);hh[m]+=.006*noi(.16,v)*(g!=2)
 m=np.where(is_('strap_b'))[0];v=V[m];ti=(T[m]-of['strap_b'])%8;a=np.array([-1,-1,-.72,.72,1,1,.72,-.72])[ti];a=(a*w[m]).sum(1);C[m]=np.array([54,55,60.])*(1+.03*noi(1.5,v)+.03*noi(.25,v))[:,None];RO[m]=.72;k=np.exp(-((np.abs(a)-.68)/.07)**2);C[m]*=(1+.22*k)[:,None];hh[m]-=.03*k
+# the purple shirt goes on under the light one: all of the chest below its collar, and the arm inside the sleeve
+co=V[is_('pcol')];ca=np.arctan2(co[:,0],-(co[:,1]-.2));B_=np.linspace(-np.pi,np.pi,25);cz=np.array([np.median(co[np.abs(np.angle(np.exp(1j*(ca-b))))<.25][:,2]) for b in B_]);va=np.arctan2(V[:,0],-(V[:,1]-.2))
+und=(is_('chest')&(V[:,2]<np.interp(va,B_,cz)))|(is_('arm_l','arm_r')&(np.abs(V[:,0])<24.5)&(V[:,2]>94))
+C[und]=FM.wantf(np.tile(np.array([88,32,60.]),(und.sum(),1)),1.45)*.8
 m=~sk;C[m]=FM.wantf(C[m].clip(2,247),1.45);C[is_('scalp')]=np.array([30,26,25.])
 # ---- folds, the same nine sets as on the first hero
 WIDE=2.5
