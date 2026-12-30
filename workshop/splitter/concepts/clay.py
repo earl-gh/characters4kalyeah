@@ -43,7 +43,7 @@ class Clay:
         """parts: (name, field, gray). gray: one number or a field"""
         parts = [(a, nd.gaussian_filter(np.asarray(b, np.float32), .10/s.h), c) for a, b, c in parts]; A = np.minimum.reduce([p[1] for p in parts]); J = []; f = lambda F, P, o=1: nd.map_coordinates(F, ((P-s.lo)/s.h).T, order=o, mode='nearest')
         for name, D, col in parts:
-            lb, m = nd.label(D < 0); z = np.bincount(lb.ravel()); D = np.where((lb > 0) & (z[lb] < 400), .05, D)      # crumbs go
+            lb, m = nd.label(D < 0); z = np.bincount(lb.ravel()); D = np.where((lb > 0) & (z[lb] < getattr(s, 'crumb', 400)), .05, D)      # crumbs go
             v, i, _, _ = marching_cubes(np.asarray(D, np.float32), 0, spacing=(s.h,)*3); p = v+s.lo; e = s.h*.8; n = nz(np.stack([f(D, p+e*np.eye(3)[k])-f(D, p-e*np.eye(3)[k]) for k in range(3)], -1)); ao = np.ones(len(p))
             for h, w in ((.5, .30), (1.1, .28), (2.2, .24), (3.6, .18)): ao -= w*np.clip((h-f(A, p+n*h))/h, 0, 1)
             c = (f(col, p, 1) if np.ndim(col) else np.full(len(p), float(col)))*np.clip(ao, .25, 1)

@@ -78,3 +78,7 @@ The user asked for the net and the texture like the slingshot and the other prop
 ## Three more concepts, dropped
 
 After the approval the user asked for three new concepts that could beat the root: split bamboo, tooth of the lightning, nail of the ancestors (`concepts/ideas2.py`, `concepts/sheet2.js`). The user: "why its always something to stab? why just a simple bamboo pole?" All three were a handle on top and a point below, so they were dropped. The approved root is unchanged.
+
+## Four plain concepts, waiting for the user
+
+The user: "i only used the term stab because you will force to push it to the bridge area and not literally necessary to be a sharp object. make more concepts like the bamboo pole", then "its not necessary to have something inside it can be normal". So `concepts/ideas3.py` makes four blunt, everyday objects with no stone and no light: stamping tubes, stilt, stick broom, fence post. Each is about 60 cm long, 14 cm of it in the ground.
