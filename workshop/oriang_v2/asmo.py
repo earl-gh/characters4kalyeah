@@ -1,3 +1,4 @@
+from scipy.spatial import cKDTree
 """joins all parts of Oriang: one list of points, UV islands packed in two sheets (A body, shirt, bag; B skirts, sash, trousers), and all data for the motion code. Same method as on the fourth hero"""
 import pickle,json,base64,collections,os,sys
 from clotho import *
@@ -209,4 +210,7 @@ for k in range(8):
             a=k*np.pi/4;d=np.array([np.sin(a),-np.cos(a)]);c=sB[np.abs(sB[:,2]-z)<1.5];x=(c[:,:2]-[0,-.6]);j=np.argmax((x@d)/np.maximum(np.linalg.norm(x,axis=1),1e-6));hull.append(np.array([*(d*np.linalg.norm(x[j])+[0,-.6]),float(z)]))
 hull=np.array(hull);a_,b_=torsoW(hull,.0,1.);D['hull']=dict(p=hull.round(3).tolist(),wi=a_.tolist(),ww=b_.round(4).tolist())
 D.update(n=int(off[-1]),nb=int(off[1]),v=b64(cat('v').astype('f4')),nn=b64(cat('n').astype('f4')),uv=b64(cat('uv').astype('f4')),src=b64(cat('src').astype('i4')),T=b64(T.astype('u2')),wi=b64(cat('wi').astype('u1')),ww=b64(cat('ww').astype('f4')),grp=grp);assert off[-1]<65536
+# it is dim inside the clothes: the shirt has a real inner layer (shade), everything else shows its back (inside)
+pa_=np.array([str(p) for p in D['part']]);sr_=cat('src').astype(int);hid=np.isin(pa_,['tank','psl_l','psl_r','pcol','skA','skB','pants','sash']);D['inside']=[[int(i),.45] for i in np.where(hid)[0]]
+vv_=cat('v');tk_=np.where((pa_=='tank')&(sr_-of['tank']>=NT))[0];od=cKDTree(vv_[(pa_=='tank')&(sr_-of['tank']<NT)]).query(vv_[tk_])[0];D['shade']=[[int(i),.62] for i,d in zip(tk_,od) if d>.12]
 json.dump(D,open('site/oriang.json','w'),default=float);print('points',D['n'],'triangles',len(T),[(g,n//3) for _,n,g in grp],os.path.getsize('site/oriang.json')//1024,'KB','height',cat('v')[:,2].max().round(1))

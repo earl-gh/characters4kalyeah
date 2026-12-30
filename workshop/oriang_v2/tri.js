@@ -1,0 +1,2 @@
+const d='./site/';for(const f of['core','narda','oriang'])require(d+f+'.js');const N=require(d+'oriang.json'),H=new OriangHero(N);for(const t of[65145,65121,65097])console.log(t,[0,1,2].map(e=>H.T[t*3+e]).map(i=>N.part[i]+' '+[0,1,2].map(c=>H.V[i*3+c].toFixed(1)).join()+' cov '+H.cov[i]+' '+H.cof[i].toFixed(2)).join(' | '));
+let n=0;N.part.forEach((p,i)=>{if(p=='chest'&&!H.cov[i])n++,process.stdout.write([0,1,2].map(c=>H.V[i*3+c].toFixed(0)).join()+' ')})

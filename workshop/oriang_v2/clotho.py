@@ -169,7 +169,10 @@ def sash(S):
     # it hangs loose under the arm at the hip: the lower edge bows out
     k=np.exp(-((uu-.52)/.12)**2)*sm((v[j]-.35)/.6);X=X+n*(k*.7)[:,None]
     # both long edges turn under
-    n2=n.reshape(nu,nv,3);Q=X.reshape(nu,nv,3);t0,t1=nz(Q[:,1]-Q[:,0]),nz(Q[:,-2]-Q[:,-1]);Y=np.concatenate([(Q[:,0]+t0*1.1-n2[:,0]*.55)[:,None],(Q[:,0]-n2[:,0]*.42+t0*.05)[:,None],Q,(Q[:,-1]-n2[:,-1]*.42+t1*.05)[:,None],(Q[:,-1]+t1*1.1-n2[:,-1]*.55)[:,None]],1);nw=nv+4;V=Y.reshape(-1,3)
+    n2=n.reshape(nu,nv,3);Q=X.reshape(nu,nv,3)
+    def tk(j,s):      # half a cm in along the real front, so the turned edge always lies under it, also where the front dips
+        a,b,c=Q[:,j],Q[:,j+s],Q[:,j+2*s];l=np.linalg.norm(b-a,axis=1)[:,None];l2=np.linalg.norm(c-b,axis=1)[:,None];p=np.where(l>.5,a+(b-a)/l*.5,b+(c-b)*np.clip((.5-l)/l2,0,1));low=np.minimum(((b-p)*n2[:,j]).sum(1),0)[:,None];return p+n2[:,j]*low
+    t0,t1=nz(Q[:,1]-Q[:,0]),nz(Q[:,-2]-Q[:,-1]);Y=np.concatenate([(tk(0,1)-n2[:,0]*.6)[:,None],(Q[:,0]-n2[:,0]*.42+t0*.05)[:,None],Q,(Q[:,-1]-n2[:,-1]*.42+t1*.05)[:,None],(tk(nv-1,-1)-n2[:,-1]*.6)[:,None]],1);nw=nv+4;V=Y.reshape(-1,3)
     F=np.array([[i*nw+j,((i+1)%nu)*nw+j,((i+1)%nu)*nw+j+1,i*nw+j+1] for i in range(nu) for j in range(nw-1)]);c=(A+B)/2;s_=np.r_[0,np.cumsum(np.linalg.norm(np.roll(c,-1,0)-c,axis=1))];w=np.r_[-1.6,-.4,v*23,23.4,24.6];w=w[None]*np.ones((nu+1,1))
     U=np.array([[[s_[i],w[i,j]],[s_[i+1],w[i+1,j]],[s_[i+1],w[i+1,j+1]],[s_[i],w[i,j+1]]] for i in range(nu) for j in range(nw-1)]);k=np.cross(V[F[:,2]]-V[F[:,0]],V[F[:,3]]-V[F[:,1]])
     m=((F%nw)>1).all(1)&((F%nw)<nw-2).all(1);cc=V[F].mean(1);d=(k*nz(cc-near(cc,low.V,low.T)[0]))[m].sum()
