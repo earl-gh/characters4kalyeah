@@ -198,7 +198,7 @@ for nm_ in('knee','elbow'):
 part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['cloth'];part[off[a]:off[a+1]]=np.array(BODY)[VPb[G[a][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';D['part']=part.tolist()
 D['nt']=int(NT);D['hair']={c:[dict(p=list(map(float,p)),w=[1.,0,0,0]) for p in CHN[c]] for c in 'lbr'}
 # rope ends lie on the shirt
-D['col']=[];D['of']={k:[int(of[k]),len(P[k][0])] for k in BODY};D['sk']={k:dict(R=Q['SKI'][k]['R'],C=Q['SKI'][k]['C']) for k in 'AB'};B_=Q['BAG'];D['bagb']=dict(c=B_['cen'].tolist(),R=np.asarray(B_['R']).ravel().tolist(),size=list(B_['size']),AF=B_['AF'].tolist(),AB=B_['AB'].tolist(),n=B_['n']);D['cuffz']=23.2
+D['K']['toe']=[[9.2,-.3],[8.9,-1.35],[7.9,-1.85],[2,-1.95],[9.0,.15],[3,1.7]];D['K']['ank']=[28,50,26,10,10,62,16];D['col']=[];D['of']={k:[int(of[k]),len(P[k][0])] for k in BODY};D['sk']={k:dict(R=Q['SKI'][k]['R'],C=Q['SKI'][k]['C']) for k in 'AB'};B_=Q['BAG'];D['bagb']=dict(c=B_['cen'].tolist(),R=np.asarray(B_['R']).ravel().tolist(),size=list(B_['size']),AF=B_['AF'].tolist(),AB=B_['AB'].tolist(),n=B_['n']);D['cuffz']=23.2
 # the inner side of the mouth of the bag, sash rows for the ride on the shirt
 D['sa']=dict(nu=Q['SA']['nu'],nw=Q['SA']['nw'])
 hz=[104,95,84,72,58];hull=[];sB=P['skA'][0]
