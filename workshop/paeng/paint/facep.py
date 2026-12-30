@@ -35,10 +35,10 @@ def lash():
 LU,LD=lash();TU,TD=cKDTree(LU),cKDTree(LD)
 def line_hair():
     """where the stubble begins: angle round the head and height"""
-    return np.array([(0,162.6),(12,162.6),(26,162.2),(38,161.6),(47,160.2),(53,157.6),(56.5,154.8),(62,152.6),(68,150.4),(73,149.0),(78,149.6),(83,152.0),(90,153.9),(98,154.3),(107,153.3),(116,150.6),(124,146.8),(134,143.4),(150,140.4),(165,138.8),(180,138.2)],float)
+    return np.array([(0,162.6),(12,162.6),(26,162.2),(38,161.6),(47,160.2),(53,157.6),(56.5,154.8),(62,152.0),(68,149.6),(73,147.8),(78,146.9),(84,147.2),(90,149.4),(96,150.6),(102,150.4),(108,148.4),(116,145.6),(126,142.8),(138,140.6),(150,139.0),(165,138.3),(180,138.0)],float)
 HLN=line_hair()
 def stubble(P,ear):
-    a=np.degrees(np.arctan2(np.abs(P[:,0]),-(P[:,1]-1.0)));r=np.hypot(P[:,0],P[:,1]-1.);k=.225;g=np.linspace(0,180,721);L=np.c_[g*k,PC(HLN[:,0],HLN[:,1])(g)];d,i=cKDTree(L).query(np.c_[a*k,P[:,2]]);d*=np.sign(P[:,2]-L[i,1]);wd=np.interp(a,[0,45,60,75,100,125,180],[6.2,5.2,4.2,4.0,6.0,10.5,14.]);t=np.clip(d/wd,0,1);return np.where(d>0,1-(1-t)**1.8,0)*sm((d+.02)/.5)*(1-ear),d
+    a=np.degrees(np.arctan2(np.abs(P[:,0]),-(P[:,1]-1.0)));r=np.hypot(P[:,0],P[:,1]-1.);k=.225;g=np.linspace(0,180,721);L=np.c_[g*k,PC(HLN[:,0],HLN[:,1])(g)];d,i=cKDTree(L).query(np.c_[a*k,P[:,2]]);d*=np.sign(P[:,2]-L[i,1]);wd=np.interp(a,[0,45,60,72,84,98,110,128,180],[6.2,5.2,4.2,4.4,3.6,3.2,5.4,10.,14.]);t=np.clip(d/wd,0,1);return np.where(d>0,1-(1-t)**1.8,0)*sm((d+.02)/.5)*(1-ear),d
 def freckles(P,N,D,rg,n,rad,lo=.35,hi=.8,seedpick=None):
     """soft round dots on the surface itself. D: how likely a place is. returns how strong the dot is at every point"""
     p=D/D.sum();i=rg.choice(len(P),n,replace=False,p=p);c=P[i];r=rad[0]*(rad[1]/rad[0])**(rg.uniform(0,1,n)**1.8);s=rg.uniform(lo,hi,n);o=np.zeros(len(P));t=cKDTree(P)

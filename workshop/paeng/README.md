@@ -37,3 +37,7 @@ What is his own in the motion class:
 ## Checks (`checks/`)
 
 The checks of hero 3 set to him. `__WORK__` stands for the work folder. `aimm.js` in `motion/` measures the hand against the face and the pouch.
+
+Head against the sheet: `head/sil2.py` lays the painted head on the sheet, `head/prof.py` measures the side view against `profile-study.md`. The stubble reaches the ears, as on both views of the sheet.
+
+Cloth: with a thigh at the belly (`fast` in the cloth file) the shorts lie on the leg and do not lag. `motion/_lb.txt` holds the rule that keeps the skin under the shorts behind the cloth.

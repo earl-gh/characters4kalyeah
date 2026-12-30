@@ -1,0 +1,2 @@
+if(N.part[i]=='leg'){const z=(Sk.V0||Sk.V)[i*3+2],u=Math.min(Math.max((z-48)/4,0),1);lb[i]=u*u*(3-2*u)}
+{const q=N.part[i],ow=Sk.DP&&Sk.DP.own,sk=q=='leg'||q=='hips'||q=='leg_cap'||(i>=N.n&&(!ow||ow[i]===undefined)&&(Sk.V0||Sk.V)[i*3+2]<84&&(Sk.V0||Sk.V)[i*3+2]>46);if(sk){const z=(Sk.V0||Sk.V)[i*3+2],u=Math.min(Math.max((z-47.6)/2.6,0),1);lb[i]=u*u*(3-2*u)}else if((q=='shorts'||(i>=N.n&&ow&&ow[i]===0))){const z=(Sk.V0||Sk.V)[i*3+2],u=Math.min(Math.max((z-69)/6,0),1);lb[i]=(window.LBS===undefined?.45:LBS)*u*u*(3-2*u)}}

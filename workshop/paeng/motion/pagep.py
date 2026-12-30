@@ -20,3 +20,16 @@ d=d.replace(a,a+"""  // Paeng: a loose sando and light sport shorts with a sewn 
        {p:'tank',ease:[98,123,10],z0:82.6,z1:75.2,N:9,A:1.0,ax:()=>[0,2.],un:['shorts'],gap:.6,deep:9,over:'shorts',leg:[8.6,5.7,1.1],cmp:.985,even:3,f:[2.3,.7],top:0,lvl:2,zs:85.6,mx:4,ex:1.04}],
 """)
 open('site/drape.js','w').write(d)
+
+# hidden skin under the shorts: hips, leg cap and the fine points between them step back in depth too
+_f=open('site/film.html').read();_a,_b=open('_lb.txt').read().split('\n');assert _f.count(_a)==1;open('site/film.html','w').write(_f.replace(_a,_b))
+# with a thigh at the belly the cloth lies on the leg and does not lag behind it. After that it gets loose again in a third of a second
+d=open('site/drape.js').read();a="if(s.over)this.over(L,a);this.norms(a.x,a.tri,a.N);this.follow(a)}";assert d.count(a)==1
+d=d.replace(a,"if(s.fast)this.fast(L,a,dt);"+a);a="  run(dt){const h=this.h";assert d.count(a)==1
+d=d.replace(a,"""  fast(L,a,dt){const s=L.s,h=this.h,X=h.ix,R=h.R[X.pelvis],P=h.P[X.pelvis],W=a.fw||(a.fw=[0,0]);['l','r'].forEach((q,k)=>{const A=h.P[X['thigh_'+q]],B=h.P[X['calf_'+q]],d=[0,1,2].map(c=>B[c]-A[c]),y=R[1]*d[0]+R[4]*d[1]+R[7]*d[2],z=R[2]*d[0]+R[5]*d[1]+R[8]*d[2],f=Math.atan2(-y,-z)*57.2958;a.fx=a.fx||[];a.fx[k]=f;W[k]=Math.max(sm(cl((f-s.fast[0])/s.fast[1],0,1)),W[k]-dt/s.fast[2])});if(!(W[0]>0||W[1]>0))return;
+    if(!a.fs)a.fs=a.of.map(k=>sm(cl(this.X[L.of[k]][0]/s.fast[3]*.5+.5,0,1)));
+    for(let i=0;i<a.n;i++){const j=i*3,u=a.fs[i],w=sm(cl(W[0]*u+W[1]*(1-u),0,1));if(w<=0)continue;for(let k=0;k<3;k++)a.x[j+k]+=(a.t[j+k]-a.x[j+k])*w;const x=a.x[j]-P[0],y=a.x[j+1]-P[1],z=a.x[j+2]-P[2];for(let k=0;k<3;k++){a.xp[j+k]=R[k]*x+R[k+3]*y+R[k+6]*z;a.vp[j+k]*=1-w}}}
+"""+a)
+d=d.replace("pae:[{p:'shorts',","pae:[{p:'shorts',fast:[108,8,.35,4],")
+assert d.count('fast:[')==1
+open('site/drape.js','w').write(d)
