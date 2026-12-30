@@ -6,27 +6,29 @@ def r(a,b,n=1):
 def cut(a,b,new):
     global s
     i=s.index(a);j=s.index(b,i+1);s=s[:i]+new+s[j:]
-r("site/inggo.json","site/jopay.json");r("SK=np.array([168,114,72.])","SK=np.array([168,117,72.])")
+r("site/inggo.json","site/jopay.json");r("SK=np.array([168,114,72.])","SK=np.array([156,110,71.])")
 r("q_=V[cb];X_=np.abs(q_[:,0]);","q_=V[cb]-[0,0,1.9];X_=np.abs(q_[:,0]);")
 r("KH=1.30","KH=D['K']['hand']['K']['index'][0] and float(np.linalg.norm(H['middle_01_l']-H['hand_l'])/7.2)" if 0 else "KH=1.36")
 # face: heights and widths of the clean head in the size of hero 3, so the soft tones sit in the same places
 r("fr=hm&(V[:,1]<-6)","fr=hm&(V[:,1]<-6);Zf=137.5+(V[:,2]-142.2)/np.where(V[:,2]<142.2,1.13,1.10);axf=ax/1.16")
 r("blush=np.exp(-(((ax-6.7)/2.9)**2+((V[:,2]-133.4)/1.9)**2))*fr*.7+np.exp(-((ax/2.0)**2+((V[:,2]-133.9)/1.5)**2))*fr*.55+hm*sm((ax-10.8)/1.8)*sm((V[:,2]-128)/2)*sm((140.6-V[:,2])/1.6)*.75*(V[:,1]>-5)",
-  "blush=np.exp(-(((axf-6.7)/2.9)**2+((Zf-133.4)/1.9)**2))*fr*.55+np.exp(-((axf/2.0)**2+((Zf-133.9)/1.5)**2))*fr*.5+hm*sm((ax-12.2)/1.8)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.6)*.75*(V[:,1]>-4)")
+  "blush=np.exp(-(((axf-6.7)/2.9)**2+((Zf-133.4)/1.9)**2))*fr*.55+np.exp(-((axf/2.0)**2+((Zf-133.9)/1.5)**2))*fr*.5+hm*sm((ax-12.2)/1.8)*sm((V[:,2]-134)/2)*sm((147-V[:,2])/1.6)*.42*sm((V[:,1]+5.5)/3)")
 r("np.interp(az_,[0,60,125,150,180],[2.4,2.4,2.4,.4,.2])","np.interp(az_,[0,60,125,150,180],[2.0,1.6,1.2,.4,.2])");r("np.array([58,34,24.])*k;RO[m]=.8;hs_","np.array([34,30,29.])*k;RO[m]=.8;hs_")
 r("import trace as TR","import tracep as TR");r("import refface as RFF","import reffacep as RFF")
 cut("xz=np.where(hm","# lips, brows","""xz=np.where(hm&(V[:,1]<-3)&(V[:,2]>125)&(V[:,2]<150))[0];mid=sm((7.6-np.abs(V[xz,0]))/1.7);w_=np.maximum(sm((-nr[xz,1]+.05)/.42),mid)*sm((RFF.outline(MV[xz,2])-.3-np.abs(MV[xz,0]))/3.4)*sm((V[xz,2]-126.6)/2.8)*sm((145.6-V[xz,2])/2.);cs=RFF.sample(MV[xz,0],MV[xz,2]);lum=cs.mean(1)
-w_=w_*.86;C[xz]=C[xz]*(1-w_[:,None])+cs*w_[:,None];RFW=np.zeros(n);RFW[xz]=w_
+ao[xz]=np.maximum(ao[xz],ao[xz]+(.8-.8*ao[xz])*sm((-V[xz,1]-3)/6));cs=SK*(np.clip(lum/118.,.3,1.8)**.42)[:,None]*(cs/np.maximum(lum,1)[:,None]/(SK/SK.mean()))**.35;C[xz]=C[xz]*(1-w_[:,None])+cs*w_[:,None];RFW=np.zeros(n);RFW[xz]=w_
 """)
 r("(np.abs(PX[:,0]-720)<520)&(PX[:,1]>90)&(PX[:,1]<900)","(np.abs(PX[:,0]-720)<600)&(PX[:,1]>40)&(PX[:,1]<960)")
-r("for (x_,y_,a_,b_,g_) in((500,714,26,20,.36),(968,664,24,24,.40),(514,719,16,8,.75),(958,687,16,8,.80))","for (x_,y_,a_,b_,g_) in((474,790,24,18,.34),(956,790,24,18,.34),(488,793,15,8,.72),(942,793,15,8,.72))")
+r("for (x_,y_,a_,b_,g_) in((500,714,26,20,.36),(968,664,24,24,.40),(514,719,16,8,.75),(958,687,16,8,.80))","for (x_,y_,a_,b_,g_) in((474,790,26,20,.22),(958,790+TR.smile(958),26,22,.26),(488,793,15,8,.5),(942,793+TR.smile(942),15,8,.5))")
 r("no=np.sqrt(((ax-.95)/.55)**2+((V[:,2]-132.25)/.32)**2)","no=np.sqrt(((ax-1.25)/.68)**2+((V[:,2]-136.0)/.36)**2)")
 r("s_=1 if q_=='l' else -1;u_=(p_[:,0]-720)*s_","s_=1 if q_=='l' else -1;u_=(p_[:,0]-715)*s_")
-r("(74,43,28),.92","(62,38,27),.94")
+r("(74,43,28),.92","(58,38,29),.92")
+r("10+8*sm((135-u_)/40)","17+12*sm((135-u_)/40)");r("off=(hair-.5)*1.2","off=(hair-.5)*3-3")
 r("(ax<10.)&(np.abs(V[:,2]-c0[2])<3.4)","(ax<12.6)&(np.abs(V[:,2]-c0[2])<4.0)")
 r("e=j[ball];r=nz(V[e]-c0);RR=float(HD['RJ']);x_,zz=r[:,0]*RR,r[:,2]*RR-(137.58-c0[2]);","e=j[ball];r=nz(V[e]-c0);RR=float(HD['RJ'])/1.14;x_,zz=r[:,0]*RR,r[:,2]*RR-(142.36-c0[2])/1.14;")
-r("IR=1.54;","IR=1.60;");r("ic=np.array([126,72,24.])*(1-g)+np.array([60,33,17.])*g","ic=np.array([128,78,18.])*(1-g)+np.array([64,38,16.])*g");r("(ro-1.28)/.30","(ro-1.34)/.30")
-cut("for (x_,y_,a_,b_,g_,c_) in((516,720","te=np.where(is_('teeth')","for (x_,y_,a_,b_,g_,c_) in((486,792,9,6,.95,(78,42,28)),(944,792,9,6,.95,(78,42,28))):k=(sm(1.5-np.sqrt(((p_[:,0]-x_)/a_)**2+((p_[:,1]-y_)/b_)**2))*g_*(at(np.char.startswith(tag,'ball')*1.)[fc]<.5))[:,None];C[fc]=C[fc]*(1-k)+np.array(c_,float)*k\n")
+r("IR=1.54;","IR=1.60;");r("ic=np.array([126,72,24.])*(1-g)+np.array([60,33,17.])*g","ic=np.array([98,58,22.])*(1-g)+np.array([50,30,16.])*g;fib=.5+(fib-.5)*.45");r("(ro-1.28)/.30","(ro-1.34)/.30")
+cut("for (x_,y_,a_,b_,g_,c_) in((516,720","te=np.where(is_('teeth')","for (x_,y_,a_,b_,g_,c_) in((486,792,7,5,.7,(78,42,28)),(944,792+TR.smile(944),7,5,.7,(78,42,28))):k=(sm(1.5-np.sqrt(((p_[:,0]-x_)/a_)**2+((p_[:,1]-y_)/b_)**2))*g_*(at(np.char.startswith(tag,'ball')*1.)[fc]<.5))[:,None];C[fc]=C[fc]*(1-k)+np.array(c_,float)*k\n")
+r("lay(shape(TR.LIPT,UE)(p_),7,(136,76,46),.85)","lay(shape(TR.LIPT,UE)(p_),12,(122,72,48),.72)");r("lay(shape(LE,TR.LIPB)(p_),8,(140,76,44),.80)","lay(shape(LE,TR.LIPB)(p_),16,(156,96,66),.62)")
 r("xx=(p3[:,0]-725)/205","xx=(p3[:,0]-715)/215")
 r("k=hm*sm((-nr[:,2]-.22)/.55)*sm((127.6-V[:,2])/2.)*sm((V[:,2]-119.5)/2.5)","k=hm*sm((-nr[:,2]-.22)/.55)*sm((130.4-V[:,2])/2.)*sm((V[:,2]-121.5)/2.5)")
 cut("def SUPER():","# plain undershorts",'''def WORDS():
@@ -64,7 +66,7 @@ YEL=np.array([224,178,34.])*(1+.018*noi(3,v))[:,None];pr_=np.clip(hard*crk,0,1);
 TR_=rims('tank',NTT);dd,ii=cKDTree(TR_).query(v);ez=TR_[ii];col_=(ez[:,2]>112)&(np.abs(ez[:,0])<18.4);hem_=ez[:,2]<80;ins_=(T[m]-of['tank']>=NTT).any(1);wd=np.where(col_,1.25,np.where(hem_,1.5,1.35))
 k=np.exp(-((dd-wd)/.09)**2)*~ins_;c=c*(1-.20*k)[:,None];hh[m]+=-.06*k+.04*sm((wd-dd)/.2)*~ins_      # the step of the folded edge
 dsh=sm((np.sin(np.where(hem_|col_,np.arctan2(v[:,0],-(v[:,1]-.4))*17,v[:,1]*1.3+v[:,2])*2*np.pi/.6)+.35)/.35);k=(np.exp(-((dd-wd+.25)/.06)**2)*dsh*~ins_*~col_)[:,None];c=c+(np.array([146,92,172.])-c)*.55*k
-rb=np.sin(np.arctan2(v[:,0],-(v[:,1]-3.))*300*.5)*(dd<1.1)*col_*~ins_;c*=(1+.035*rb)[:,None];hh[m]+=.016*rb;dp_=((T[m]-of['tank']>=NTT+(len(BV[of['tank']:of['shorts']])-NTT)//2)*w[m]).sum(1);C[m]=c*(1-.38*dp_*ins_)[:,None]
+rb=np.sin(np.arctan2(v[:,0],-(v[:,1]-3.))*300*.5)*(dd<1.1)*col_*~ins_;c*=(1+.035*rb)[:,None];hh[m]+=.016*rb;dp_=((T[m]-of['tank']>=NTT+(len(BV[of['tank']:of['shorts']])-NTT)//2)*w[m]).sum(1);C[m]=c*(1-0*dp_)[:,None]
 # ---- denim: twill with small light and dark threads; one rolled hem shows the pale inside
 import pickle;SG=np.load('srg.npz');rg0=SG['r'];NL_=int(SG['NL']);m=np.where(is_('shorts'))[0];v=V[m];z=v[:,2];s=np.sign(v[:,0]);al=np.arctan2((v[:,0]-11.4*s)*s,-(v[:,1]-.4));fr3=rg0[T[m]-of['shorts']];cu=(fr3>=NL_+2).all(1);rf=np.where(cu,(fr3*w[m]).sum(1),-9.)
 tw=np.sin((al*9.5+z)*2*np.pi/.16)*.5;fade=np.exp(-((al)/.75)**2)*np.exp(-((z-62)/6.)**2);DN=np.array([44,74,100.]);DP=np.array([84,118,146.]);c=DN*(1+.035*noi(4,v)+.025*noi(.35,v)+.035*tw)[:,None];c+=(np.array([78,110,136.])-c)*(.24*fade)[:,None];c=np.where(cu[:,None],DP*(1+.035*noi(3,v)+.05*noi(.3,v)-.06*tw)[:,None],c)
@@ -123,6 +125,7 @@ r("er=hm*sm((ax-10.9)/1.6)*(V[:,1]>-5.5)*sm((V[:,2]-127)/2)*sm((140.4-V[:,2])/1.
 r("sd_=hm*sm((V[:,2]-134)/3)","sd_=hm*sm((V[:,2]-138)/3)");r("(((ax-5.2)/3.4)**2+((V[:,2]-138.2)/2.6)**2)**2","(((ax-6.3)/4.0)**2+((V[:,2]-142.9)/3.0)**2)**2")
 r("AOs=np.where(is_('lens','frame'),.5+.5*AOs,AOs);","AOs=np.where(is_('strap_b'),.35+.65*AOs,np.where(is_('band_w','band_r'),1.,AOs));")
 r("is_('tank','shorts','ribbon')","is_('tank','shorts')")
+r("er*.45*sm((.86","er*.16*sm((.86");r("np.maximum(AOs,.66),AOs)","np.maximum(AOs,.90),np.where(is_('head')&(V[:,2]>147),np.maximum(AOs,.86),np.maximum(AOs,.62*er)))")
 open('paintp.py','w').write(s)
 s=open('../ing/painthi.py').read();r("[0,2.5,0]","[0,1.6,0]");r("np.array([76,45,31.])","np.array([47,41,40.])");r("np.array([34,11,3.])","np.array([24,19,17.])");r("(200,5)","(300,5)");r("0,.045,200","0,.055,300");open('painthp.py','w').write(s)
 s=open('../ing/rasj.py').read();r('site/inggo.json','site/jopay.json');open('rasp.py','w').write(s)

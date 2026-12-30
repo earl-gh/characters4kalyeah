@@ -1,0 +1,16 @@
+// small patches of skin that look out through the shirt or between the locks. node peek.js clip step [last frame] [first frame]
+// every view is a plain drawing of part numbers from 12 sides at two heights; a patch counts when nearly all of its edge is shirt, or hair
+const d='./site/';for(const f of['core','narda','drape','armpit','jopay'])require(d+f+'.js');const N=require(d+'jopay.json'),CS=[...require('../nrd/clips_nf.js'),...require('../nrd/clips_shot.js')],[,,k,stp,to,fr]=process.argv,c=CS[k],ST=+stp||10;
+const P=new KidPlayer(N.K,[]),H=new JopayHero(N).fine('jop'),st=i=>{P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},i),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))};
+const pt=N.part,cls=i=>{const p=pt[i];return p=='tank'?2:p=='hair'||p=='scalp'?3:p=='head'||p=='chest'||p=='arm_l'||p=='arm_r'?1:4};
+const S=.3,W=360,HH=400,zb=new Float32Array(W*HH),id=new Uint8Array(W*HH),tr=new Int32Array(W*HH);const T=(H.TF_||H.T),C=new Uint8Array(T.length/3);for(let t=0;t<C.length;t++){const a=T[t*3];C[t]=a<pt.length?cls(a):4}
+const own=H.DP&&H.DP.own;if(own)for(let t=0;t<C.length;t++){const a=T[t*3];if(a>=N.n)C[t]=2}
+const best={},seen=(f)=>{const p=H.pos,h=H.P[H.ix.head];for(const el of[0,28])for(let q=0;q<12;q++){const a=q*Math.PI/6,e=el*Math.PI/180,u=[Math.cos(a),Math.sin(a),0],w=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)],v=[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)];zb.fill(-1e9);id.fill(0);
+  const ox=h[0]*u[0]+h[1]*u[1]-W*S/2,oy=h[0]*v[0]+h[1]*v[1]+(h[2]-22)*v[2]-HH*S/2;
+  for(let t=0;t<C.length;t++){const g=[0,1,2].map(m=>{const i=T[t*3+m]*3,x=p[i],y=p[i+1],z=p[i+2];return[(x*u[0]+y*u[1]-ox)/S,(x*v[0]+y*v[1]+z*v[2]-oy)/S,x*w[0]+y*w[1]+z*w[2]]}),[A,B,D]=g,de=(B[0]-A[0])*(D[1]-A[1])-(D[0]-A[0])*(B[1]-A[1]);if(Math.abs(de)<1e-7)continue;
+   const x0=Math.max(0,Math.ceil(Math.min(A[0],B[0],D[0]))),x1=Math.min(W-1,Math.floor(Math.max(A[0],B[0],D[0]))),y0=Math.max(0,Math.ceil(Math.min(A[1],B[1],D[1]))),y1=Math.min(HH-1,Math.floor(Math.max(A[1],B[1],D[1])));
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const r=((x-A[0])*(D[1]-A[1])-(D[0]-A[0])*(y-A[1]))/de,s=((B[0]-A[0])*(y-A[1])-(x-A[0])*(B[1]-A[1]))/de;if(r<0||s<0||r+s>1)continue;const z=A[2]*(1-r-s)+B[2]*r+D[2]*s,o=y*W+x;if(z>zb[o]){zb[o]=z;id[o]=C[t];tr[o]=t}}}
+  const vis=new Uint8Array(W*HH);for(let o=0;o<W*HH;o++)if(id[o]==1&&!vis[o]){const l=[o],e=[0,0,0,0,0];vis[o]=1;for(let n=0;n<l.length;n++){const x=l[n]%W;for(const g of[x?l[n]-1:-1,x<W-1?l[n]+1:-1,l[n]-W,l[n]+W]){if(g<0||g>=W*HH){e[0]++;continue}if(id[g]==1){if(!vis[g]){vis[g]=1;l.push(g)}}else e[id[g]]++}}
+    const su=e[0]+e[1]+e[2]+e[3]+e[4],ar=l.length*S*S;if(ar>12||l.length<3)continue;const ty=e[2]>.9*su?'shirt':e[3]>.9*su?'hair':'';if(!ty)continue;const i=T[tr[l[l.length>>1]]*3],V=H.V,key=ty+' '+pt[i]+' '+[0,1,2].map(m=>Math.round(V[i*3+m]/4)*4).join();const b=best[key]||(best[key]={a:0,n:0});b.n++;if(ar>b.a){b.a=ar;b.w=f+' side '+q*30+' up '+el}}}};
+for(let i=0;i<20;i++)st({});const F=Math.min(Math.round(c.T*60),+to||1e9),f0=+fr||0;for(let f=0;f<=F;f++){st(c.fn(f/60+1e-7));if(f>=f0&&f%ST==0)seen(f)}
+console.log('clip',k,c.n||'shots','frames',F);for(const[a,b]of Object.entries(best).sort((x,y)=>y[1].a-x[1].a).slice(0,14))console.log(' ',a,'| cm2',b.a.toFixed(1),'| views',b.n,'| worst at frame',b.w)

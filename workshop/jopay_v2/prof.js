@@ -1,0 +1,2 @@
+// where the time goes, by line. node prof.js FILE.cpuprofile
+const p=JSON.parse(require('fs').readFileSync(process.argv[2])),dt=p.timeDeltas,S={},L={};const id=new Map(p.nodes.map(n=>[n.id,n]));p.samples.forEach((s,i)=>{const n=id.get(s),f=n.callFrame,k=f.functionName+' '+f.url.split('/').pop()+':'+f.lineNumber;S[k]=(S[k]||0)+dt[i]});const T=dt.reduce((a,b)=>a+b);for(const[k,v]of Object.entries(S).sort((a,b)=>b[1]-a[1]).slice(0,16))console.log((v/T*100).toFixed(1)+'%',k)

@@ -170,7 +170,7 @@ for nm_ in('knee','elbow'):
 part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';part[off[gi['bag']]:off[gi['bag']+1]]='bag';D['part']=part.tolist()
 D['nt']=int(NT);nl_=len(SHN['rings'][0]);D['roll']=dict(p='shorts',i=[]);SRG=np.full(len(P['shorts'][0]),-1);m_=SHN['cols'];fo=SHN['first'];nr_=(len(P['shorts'][0])-fo)//(2*m_);SRG[fo:fo+2*nr_*m_]=np.tile(np.repeat(np.arange(nr_),m_),2);D['roll']['i']=(np.where(SRG>=SHN['NL']+2)[0]+of['shorts']).tolist();np.savez('srg.npz',r=SRG,NL=SHN['NL'],cols=m_);print('rings of a leg of the shorts',nr_)
 # hair for the motion: which lock and which row every point has. The strap: its middle line and frame at rest
-from hairmove import places;D['lk']=dict(o=int(off[gi['hair']]),n=len(HP['v']),**places(HP['v']))
+from hairmove import places;D['bag']['cap']=30.;D['lk']=dict(o=int(off[gi['hair']]),n=len(HP['v']),**places(HP['v']))
 C_,u_,w_=STRC;D['stp']=dict(C=np.round(C_,3).tolist(),u=np.round(u_,4).tolist(),w=np.round(w_,4).tolist(),o=int(of['strap_b']),n=len(P['strap_b'][0]),M=10);_g=dict(G)['bag'];D['fur']=b64(BGC['COL'][_g['id']].astype('f4'));D['cb']=dict(C=BGC['C0'].tolist(),fw=BGC['fw'].tolist(),rt=BGC['rt'].tolist(),o=int(off[gi['bag']]))
 # rope ends lie on the shirt
 # solid balls of the shorts for the hem, of the arms and the neck for the towel

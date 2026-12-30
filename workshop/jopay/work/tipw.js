@@ -1,0 +1,5 @@
+for(const f of['core','narda','jopay'])require('./site/'+f+'.js');const N=JSON.parse(require('fs').readFileSync('./site/jopay.json')),by=require('./eye.js');
+const P=new KidPlayer(N.K,[]),H=new JopayHero(N).fine('jop'),K=N.lk;for(let f=0;f<=48;f++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},by.shoot.fn(f/60)),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))}
+const V=H.V0||H.V,X=H.ix,Rc=H.R[X.spine_05],c=H.P[X.spine_05],pl=[];const L=[];for(let k=0;k<K.n;k++){const i=(K.o+k)*3;if(V[i+2]<130)L.push(i)}H.around(L.map(i=>[H.pos[i],H.pos[i+1],H.pos[i+2]]));const al=H.NT;
+for(const i of L){const p=[H.pos[i],H.pos[i+1],H.pos[i+2]],d=p.map((x,k)=>x-c[k]),l=[0,1,2].map(k=>Rc[k]*d[0]+Rc[3+k]*d[1]+Rc[6+k]*d[2]);if(l[1]>-4||l[0]<3)continue;H.NT=al.filter(t=>Math.hypot(H.pos[t[0]*3]-p[0],H.pos[t[0]*3+1]-p[1],H.pos[t[0]*3+2]-p[2])<5);const z=H.NT.length?H.push(p,0):0;pl.push([V[i].toFixed(1),V[i+1].toFixed(1),V[i+2].toFixed(1),'now',l.map(x=>x.toFixed(1)).join(','),'in',z?Math.hypot(...z).toFixed(1):0].join(' '))}
+console.log(pl.length);console.log(pl.sort().filter((_,i)=>i%Math.ceil(pl.length/60)==0).join('\n'))

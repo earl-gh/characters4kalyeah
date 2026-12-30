@@ -1,0 +1,4 @@
+// hand and sling against the bag: worst depth and moment. node hand.js clip from to
+const d='./site/';for(const f of['core','narda','drape','armpit','jopay'])require(d+f+'.js');const N=require(d+'jopay.json'),CS=[...require('../nrd/clips_nf.js'),...require('../nrd/clips_shot.js')],[,,k,a,b]=process.argv,c=CS[+k];
+const P=new KidPlayer(N.K,[]),H=new JopayHero(N);H.hems=()=>{};H.cloth=()=>{};H.shapes=H.shapes;const st=i=>{P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},i),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))};for(let i=0;i<20;i++)st({});
+let o='';for(let f=0;f<Math.min(+b,c.T*60);f++){st(c.fn(f/60+1e-7));if(f<+a)continue;let w=0;for(const[bn,p]of H.tp.l){const q=[0,1,2].map(e=>H.P[H.ix[bn]][e]+H.R[H.ix[bn]][e*3]*p[0]+H.R[H.ix[bn]][e*3+1]*p[1]+H.R[H.ix[bn]][e*3+2]*p[2]);w=Math.min(w,H.offBag(q))}const A=[...(H.ao&&H.ao.l||[]),H.aw||0];if(1)o+=f+':'+w.toFixed(1)+'('+A.map(x=>(+x).toFixed(0)).join(',')+') '}console.log(c.n,o)

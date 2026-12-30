@@ -1,0 +1,4 @@
+// the four heroes, same light, same camera, same moment. node cmp4.js out.png
+const {open}=require('./shot.js');(async()=>{const{b,pg,s}=await open(560,560);await pg.addInitScript(()=>{window.film=true});await pg.waitForFunction('window.ready||window.err',null,{timeout:100000});
+const im=await pg.evaluate(()=>{setupAll({at:[200,2600],t0:0});for(let i=0;i<40;i++)stepAll({mx:0,my:0,yaw:0,pitch:-7});const o=[];const L=HS.slice();for(const v of[[0,-2,62],[35,-2,62],[0,-62,190]])for(const h of L){const sv=HS[3];const vis=[];for(const q of L)if(q!=h)for(const x of q.obj){vis.push([x,x.visible]);x.visible=false}HS[3]=h;o.push(cl_(v[0],v[1],v[2]));HS[3]=sv;for(const[x,y]of vis)x.visible=y}return o});
+await pg.setViewportSize({width:2240,height:1680});await pg.setContent('<body style="margin:0;font-size:0">'+im.map(i=>`<img src="${i}" width=560>`).join(''));await pg.screenshot({path:process.argv[2]});await b.close();s.close()})()
