@@ -82,3 +82,5 @@ After the approval the user asked for three new concepts that could beat the roo
 ## Four plain concepts, waiting for the user
 
 The user: "i only used the term stab because you will force to push it to the bridge area and not literally necessary to be a sharp object. make more concepts like the bamboo pole", then "its not necessary to have something inside it can be normal". So `concepts/ideas3.py` makes four blunt, everyday objects with no stone and no light: stamping tubes, stilt, stick broom, fence post. Each is about 60 cm long, 14 cm of it in the ground.
+
+The user: "more concepts please". `concepts/ideas4.py`: sugar cane, boat paddle, plunger, street sign. Also plain and blunt, each with its own outline. The plunger sits on the Bridge, the other three go 14 cm deep. Waiting for the user.
