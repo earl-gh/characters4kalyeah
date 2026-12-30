@@ -1,19 +1,21 @@
 # Splitter, work scripts
 
-State: gray shape, version 3, waiting for the user. What the user said:
+State: gray shape, version 4, waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
-- on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side. A forked rod with a ledge failed the same way and was not sent.
+- on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
+- on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
 
-Version 3 is one guava crook used like a hand pick: the trunk is the spike, the side branch is the handle. Real one: tools with a haft from a natural crooked branch ([adze](https://www.wikipedia.com/wiki/Adze), read in a search extract). Rubber bands and any purple are proposals.
+Version 4 is a guava fork with a push bar tied across it, a thick shaft, a ledge for the foot and a flat pointed blade. Real one: foot ploughs have a handle on top, a foot rest near the bottom and tied parts ([foot plough](https://en.wikipedia.org/wiki/Foot_plough), read in a search extract). Rubber bands and any purple are proposals.
 
 | Script | Does |
 |---|---|
 | `grab.js`, `hand.py` | Take the closed hand from Narda's film page and lay it on the grip line |
 | `ideas.py` | The three gray shapes: guava stake, trumpo, rift thorn |
 | `shape_v1.py` | The rejected straight stake |
-| `shape.py` | The crook. Writes `gray.json` |
-| `gray.js`, `sling.py` | One gray picture: hand, slingshot, planted, ground |
-| `touch.py` | How deep the hand goes into the wood |
+| `shape_v3.py`, `gray_v3.js`, `touch_v3.py` | The crook, replaced. `shape.py` still uses its outline tools |
+| `beside.js` | The gray prop planted beside Narda, for size |
+| `shape.py` | The fork that is pushed down. Writes `gray.json` |
+| `gray.js`, `sling.py` | One gray picture with six views. Run `beside.js` first |
 | `ideas.js` | One picture: in the hand and planted. Set THREE to a `three.min.js` |
 
 `grab.js FOLDER 1.95` closes the hand on the thicker grip. It copies the distances of flesh to wood from the approved slingshot grip.

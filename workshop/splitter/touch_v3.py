@@ -1,5 +1,5 @@
 """how deep the skin of the hand goes into the wood, in cm. python3 touch.py FOLDER"""
-import sys,json;from shape import *
+import sys,json;from shape_v3 import *
 from scipy.spatial import cKDTree
 h=np.array(json.load(open(sys.argv[1]+'/hand.json'))['p']).reshape(-1,3);C,T,P=soft(HANDLE,.05);d=[]
 for q in h:                                                    # distance to the flat cuts of the handle, across the middle line
