@@ -1,0 +1,107 @@
+"""Oriang, sheet A: paint of skin, face, hands, feet, cream shirt, purple undershirt, bag and strap. Method of the other heroes"""
+import json,pickle,numpy as np
+from geo_ import *
+from PIL import Image,ImageDraw
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+import film as FM
+R=2048;Z=np.load('rasA.npz');B=np.load('sheetA.npz');nm=[str(x) for x in B['parts']];of=dict(zip(nm,B['of']));I=Z['I'].astype(int);P=Z['part'];V=Z['pos'].astype(float);nr=Z['nr'].astype(float);ao=Z['ao'].astype(float);n=len(P);HD=np.load('headj.npz',allow_pickle=True);is_=lambda *a:np.isin(P,[nm.index(x) for x in a])
+rng=np.random.default_rng(7);noi=lambda s,q:(lambda a:(a-a.mean())/a.std())(sum(np.sin(q@(rng.normal(size=3)/s)+rng.uniform(0,6.3)) for _ in range(9)))
+D=json.load(open('site/oriang.json'));H=dict(zip(D['names'],np.array(D['H'],float)))
+T=Z['T'][Z['t']];w=Z['w'].astype(float);pv=lambda A:(A[T]*w).sum(1)
+C=np.zeros((n,3));hh=np.zeros(n);RO=np.full(n,.85);GL,LI=1.10,1.35;SK=FM.want(np.array([[176,119,75.]])*GL,LI)[0]
+sk=is_('head','arm_l','arm_r','leg','chest','hips','leg_cap');v=V[sk];C[sk]=SK*(1+.016*noi(6,v)+.005*noi(1.6,v))[:,None];RO[sk]=.60
+red=np.zeros(n)
+for q in 'lr':
+    red+=.5*np.exp(-(np.linalg.norm(V-(H['calf_'+q]+[0,-5,0]),axis=1)/3.2)**2)*is_('leg');e=H['lowerarm_'+q];bk=nz(nz(e-H['upperarm_'+q])-nz(H['hand_'+q]-e));red+=.6*np.exp(-(np.linalg.norm(V-(e+bk*4),axis=1)/2.6)**2)*is_('arm_'+q)
+# ---- hands: knuckles, folds, palms, nails
+HK=D['K']['hand'];KH=D['K']['size']
+for q in 'lr':
+    m=np.where(is_('arm_'+q))[0];v=V[m];nn=nr[m];Q='_'+q;M=np.array(HK['M'][q]);HN=H['hand'+Q];up=M[:,2];L=(v-HN)@M;palm=sm((-(nn@up)-.1)/.5)*sm((L[:,0]+.3)/1.2);C[m]*=1+palm[:,None]*np.array([.12,.17,.20])
+    ii=np.abs(L[:,0]);hh[m]-=.045*(np.exp(-((L[:,0]+.1)/.10)**2)+.7*np.exp(-((L[:,0]+.75)/.09)**2))*sm((-(nn@up)-.2)/.3)
+    kI,kP=np.array(HK['K']['index']),np.array(HK['K']['pinky']);X=(L-kI)@nz(kP-kI)/np.linalg.norm(kP-kI);Y=L[:,0]/HK['K']['middle'][0]
+    for cur in(lambda x:.80-.10*x+.10*(x-.5)**2,lambda x:.72-.42*x+.05*np.sin(3*x),lambda x:.80-1.25*np.clip(x,0,.55)**.8):g=np.exp(-((Y-cur(X))/.02)**2)*palm*((X>-.1)&(X<1.05)&(Y<.98));hh[m]-=.05*g;C[m]*=1-.10*g[:,None]
+    FN=['thumb','index','middle','ring','pinky'];JJ={f:np.array(HK['J'][f]) for f in FN}
+    def dist(J):
+        b=np.full(len(v),1e9)
+        for a_,b_ in zip(J[:-1],J[1:]):t=np.clip((L-a_)@(b_-a_)/((b_-a_)@(b_-a_)),0,1);b=np.minimum(b,np.linalg.norm(L-a_-np.outer(t,b_-a_),axis=1))
+        return b
+    DD=np.stack([dist(JJ[f]) for f in FN],1);own=DD.argmin(1)
+    for k,f in enumerate(FN):
+        J=JJ[f];fg=(own==k)&(DD[:,k]<1.78);Dd=[nz(J[i+1]-J[i]) for i in range(3)];dor=np.array(HK['UP'][f][2]);nl=nn@M;sd=np.cross(Dd[2],dor);x=(L-J[2])@Dd[2];y=(L-J[2])@sd;e_=x[fg].max()
+        for p_,dj,ud in((J[1],nz(Dd[0]+Dd[1]),HK['UP'][f][1]),(J[2],nz(Dd[1]+Dd[2]),HK['UP'][f][2])):
+            a_=(L-p_)@dj;top=sm((nl@np.array(ud)-.1)/.5)*fg;bot=sm((-(nl@np.array(ud))-.1)/.5)*fg;red[m]+=.55*np.exp(-(a_/.55)**2)*top;hh[m]+=-.010*np.cos(a_*2*np.pi/.28)*np.exp(-(a_/.36)**2)*top-.045*np.exp(-(a_/.075)**2)*bot
+        if f!='thumb':red[m]+=.4*np.exp(-(np.linalg.norm(L-J[0],axis=1)/1.3)**2)*sm((nn@up-.2)/.5)
+        red[m]+=.5*sm((x/e_-.45)/.5)*fg
+        hw=(.46 if f=='thumb' else .37 if f!='pinky' else .31)*KH;x0,x1=e_*.42,e_*.93;xc,hl=(x0+x1)/2,(x1-x0)/2;kk=(np.abs(y/hw)**2.6+np.abs((x-xc)/hl)**2.6)**(1/2.6);ds=(1-kk)*hw;on_=sm((nl@dor-.02)/.22)*fg;na=(sm(ds/.11+.5)*on_)[:,None];ri=np.exp(-((ds+.05)/.06)**2)*on_
+        moon=sm((x0+.17-x)/.12)[:,None];fre=sm((x-(x1-.10))/.11)[:,None];ca=np.array([172,114,88.])*(1-moon*.5)+np.array([190,150,130.])*moon*.5;ca=ca*(1-fre)+np.array([194,164,146.])*fre;C[m]=C[m]*(1-na)+ca*na;red[m]*=1-na[:,0];hh[m]+=.035*na[:,0]-.05*ri*(1-na[:,0]*.5);C[m]*=(1-.16*ri*(1-na[:,0]))[:,None];RO[m]=RO[m]*(1-na[:,0])+.36*na[:,0]
+C[sk]*=1-np.clip(red[sk],0,1)[:,None]*np.array([0,.08,.09])
+# ---- face: colours of her own sheet, looked up at the place where each dot lay when it was traced
+import headpaint as HPT
+hm=is_('head');m=np.where(hm)[0];h0=of['head'];HV=np.zeros((len(B['V']),3));HV[h0:h0+len(HD['V'])]=HD['V'];PO_=np.stack([pv(HV[:,k]) for k in range(3)],1)[m];c=FM.want(HPT.face(PO_[None],nr[m][None])[0]*GL,LI)
+lu_=c.mean(1);ax_=np.abs(PO_[:,0])
+k=.62*np.exp(-(((ax_-4.6)/3.6)**2+((PO_[:,2]-132.4)/2.6)**2)**2)*sm((lu_-50)/22);k=np.maximum(k,.5*np.exp(-((ax_/2.4)**2+((PO_[:,2]-134.2)/3.)**2)**2))*(PO_[:,1]<-5);c=c*(1-k[:,None])+SK*np.array([.96,.93,.90])*k[:,None]      # the lid is round itself, so its painted shadow is only half needed
+c=c*(1+sm((62-lu_)/20)[:,None]*np.array([.10,-.02,-.16]))
+k=sm((PO_[:,2]-114.5)/3.)[:,None];C[m]=C[m]*(1-k)+c*k;tag=np.array([str(t) for t in HD['tag']])
+at=lambda A:pv(np.r_[np.zeros(h0),A,np.zeros(len(B['V'])-h0-len(A))])
+for q,s_ in(('l',1),('r',-1)):
+    e=at((tag=='ball'+q)*1.)[m]>.98;C[m[e]]=FM.want(HPT.eye(PO_[e][None],HD['CJ']*[s_,1,1],float(HD['RJ']),s_)[0]*1.06,LI);RO[m[e]]=.25;ao[m[e]]=1
+# skin at temple and ear lies under the side locks, the scalp under the hair: root colour, strictly behind the face
+m=np.where(is_('head'))[0];k=.94*(sm((V[m,1]+3.)/2.2)*sm((V[m,2]-136.)/2.5))[:,None];C[m]=C[m]*(1-k)+np.array([30,26,25.])*k;RO[m]=np.where(k[:,0]>.5,.8,RO[m])
+m=is_('scalp');C[m]=np.array([30,26,25.]);RO[m]=.8;ao[m]=np.maximum(ao[m],.7)
+A=np.arctan2(V[:,0],-(V[:,1]-.2))
+# dark red cloth on the body inside the trousers, so an open cuff shows no skin above the shin
+m=is_('hips','leg');z=V[m,2];k=sm((z-44)/.3)[:,None];C[m]=C[m]*(1-k)+np.array([62,17,17.])*k;RO[m]=np.where(k[:,0]>.5,.92,RO[m])
+# ---- feet: nails, folds of the toes, a little red at toes and heel, dust-free sole a little paler
+exec(open('feeto.py').read())
+# ---- cream shirt
+KP=pickle.load(open('parts.pkl','rb'));m=np.where(is_('tank'))[0];v=V[m];c=np.array([213,196,168.])*(1+.014*noi(5,v)+.010*noi(.5,v))[:,None];c+=(noi(9,v)*.5).clip(-1,1)[:,None]*np.array([3,0,-4.]);out_=(T[m]-of['tank']<D['nt']).all(1)
+C[m]=c;RO[m]=.93;TV=B['V'][of['tank']:of['tank']+D['nt']];TF=KP['RG'];dash=lambda t:sm((np.sin(t*2*np.pi/.62)+.35)/.35)
+for l,wds in((TF['collar'],(1.75,)),(TF['cuff_l'],(1.7,2.05)),(TF['cuff_r'],(1.7,2.05)),(TF['hem'],(1.8,2.15))):
+    q=TV[np.r_[l,l[:1]]];S=np.concatenate([a+(b-a)*np.linspace(0,1,12,False)[:,None] for a,b in zip(q[:-1],q[1:])]);dd,ii=cKDTree(S).query(v);t_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(S,axis=0),axis=1))][ii]
+    for wd in wds:k=np.exp(-((dd-wd)/.07)**2)*dash(t_)*out_;C[m]=C[m]*(1-.55*k)[:,None]+np.array([176,140,104.])*.55*k[:,None];hh[m]+=-.05*np.exp(-((dd-wd)/.14)**2)*out_
+    k=np.exp(-((dd-wds[-1]-.25)/.16)**2)*out_;C[m]*=(1-.13*k)[:,None];hh[m]+=-.05*k+.04*sm((wds[0]-dd)/.3)*out_
+# ---- purple undershirt
+m=np.where(is_('pcol','psl_l','psl_r'))[0];v=V[m];C[m]=np.array([88,32,60.])*(1+.03*noi(3,v)+.02*noi(.4,v))[:,None];RO[m]=.92;hi=sm((ao[m]-.75)/.25)[:,None];C[m]=C[m]*(1+.18*hi)
+m=np.where(is_('pcol'))[0];U0=KP['P']['pcol'][0];nq=56;r_=(T[m]-of['pcol'])//nq;r_=(r_*w[m]).sum(1);k=np.exp(-((r_-2.35)/.10)**2);C[m]*=(1-.22*k)[:,None];hh[m]-=.05*k
+# ---- black leather bag, dark strap
+BG=KP['BAG'];tag=np.asarray(BG['tag']);fo=np.where(np.arange(len(B['F']))>=0,0,0);bf=np.where(B['FP']==nm.index('bag'))[0];ftag=np.zeros(len(B['F']),int);ftag[bf]=tag[:len(bf)];q4=np.where(B['F'][:,3]>=0)[0];tt=np.r_[ftag,ftag[q4]][Z['t']]
+m=np.where(is_('bag'))[0];v=V[m];g=tt[m];lo_=(v-BG['cen'])@np.asarray(BG['R']);c=np.array([40,42,49.])*(1+.05*noi(2.5,v)+.03*noi(.3,v))[:,None];edge=sm((ao[m]-.80)/.2);c=c+(np.array([74,77,86.])-c)*(.35*edge)[:,None];c=np.where((g==2)[:,None],np.array([150,148,144.]),c);c=np.where((g==3)[:,None],np.array([34,35,41.]),c)
+C[m]=c;RO[m]=np.where(g==2,.34,.56);hh[m]+=.006*noi(.16,v)*(g!=2)
+m=np.where(is_('strap_b'))[0];v=V[m];ti=(T[m]-of['strap_b'])%8;a=np.array([-1,-1,-.72,.72,1,1,.72,-.72])[ti];a=(a*w[m]).sum(1);C[m]=np.array([54,55,60.])*(1+.03*noi(1.5,v)+.03*noi(.25,v))[:,None];RO[m]=.72;k=np.exp(-((np.abs(a)-.68)/.07)**2);C[m]*=(1+.22*k)[:,None];hh[m]-=.03*k
+# ---- folds, the same nine sets as on the first hero
+WIDE=2.5
+def fold(p,a,b,w,amp,bow=0.,per=None):
+    a,b=np.array(a,float),np.array(b,float);q=p-a;w=w*WIDE*1.15;amp=amp*1.25
+    if per:q[:,0]=(q[:,0]+per/2)%per-per/2
+    d=b-a;L=np.linalg.norm(d);d/=L;t=q@d/L;s=q@np.array([-d[1],d[0]])-bow*4*t*(1-t);k=np.exp(-(s/w)**2)-.55*np.exp(-((s-1.55*w)/(.8*w))**2)-.25*np.exp(-((s+1.6*w)/(.9*w))**2);return amp*k*sm(t/.22)*sm((1-t)/.45)
+F9=np.zeros((n,9));r3=np.random.default_rng(3);m=np.where(is_('tank'))[0];v=V[m];ph=A[m];K_=14.5;PER=2*np.pi*K_;p=np.c_[ph*K_,v[:,2]];acc=np.zeros((len(m),9))
+for r,z in enumerate((86.,93.)):
+    for j in range(2):c=(-1)**(r+j)*r3.uniform(3.,11.);l=r3.uniform(3.5,7.5);t_=r3.uniform(.4,2.6)*np.sign(c);acc[:,1]+=fold(p,(c-l,z-t_),(c+l,z+t_),r3.uniform(.7,1.2),r3.uniform(.16,.34),-.7,PER);c=PER/2+(-1)**(r+j)*r3.uniform(1.5,6.5);acc[:,2]+=fold(p,(c-l,z+.9),(c+l,z+r3.uniform(.2,1.6)),r3.uniform(.55,.8),r3.uniform(.25,.4),-.9,PER)
+for r,s0 in enumerate(np.arange(-PER/2,PER/2,PER/4)+r3.uniform(-3,3,4)):
+    for j in range(1):z=90+j*10.5+r3.uniform(-3,3);l=r3.uniform(4,9);k=r3.uniform(.45,1.05);w_,a_=r3.uniform(.75,1.5),r3.uniform(.22,.5);c=s0+r3.uniform(-4.2,4.2)+j*3.5;acc[:,3]+=fold(p,(c-l*.8,z-l*k),(c+l*.8,z+l*k),w_,a_,.5,PER);acc[:,4]+=fold(p,(-(c-l*.8),z-l*k),(-(c+l*.8),z+l*k),w_,a_,-.5,PER)
+for S,ch in((1,5),(-1,6)):
+    for s0,dirs in((16.0,(228,246)),(24.5,(-52,-68))):
+        for a in dirs:a=np.radians(a+r3.uniform(-5,5));l=r3.uniform(9,14);h0=96.;acc[:,ch]+=fold(p,(S*(s0+np.cos(a)),h0+np.sin(a)),(S*(s0+np.cos(a)*l),h0+np.sin(a)*l),r3.uniform(.75,1.05),r3.uniform(.16,.28),r3.uniform(-.7,.9)*S,PER)
+# the rope gathers the cloth: short upright folds above and under it, always there; they grow with the hips
+for i in range(9):
+    s0=-PER/2+(i+.5+r3.uniform(-.34,.34))*PER/9;l=r3.uniform(6,12);x=fold(p,(s0,79.3),(s0+r3.uniform(-1.2,1.2),79.3+l),r3.uniform(.5,.8),r3.uniform(.14,.26),.3,PER);s1=s0+r3.uniform(-.8,.8);x+=fold(p,(s1,76.9),(s1+r3.uniform(-1.6,1.6),76.9-l*.5),r3.uniform(.5,.9),r3.uniform(.18,.34),-.4,PER);acc[:,0]+=x;acc[:,7]+=.8*x
+acc[:,0]+=.35*(acc[:,5]+acc[:,6])+.2*acc[:,1];zt=v[:,2];lo=71.4;acc*=(sm((zt-lo-.2)/1.8)*.8+.2)[:,None];acc*=(1-sm((zt-104)/6))[:,None];F9[m]=acc
+F9=np.clip(F9,-.6,.6)*.8
+k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
+def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
+AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
+cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.18*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
+im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
+Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
+for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):
+    q_=e[...,list(c)].copy()
+    if i==2:q_[...,2]=127      # this layer belongs to crunch.py: run it now, a bake empties it
+    Image.fromarray(q_).save(f'site/w{i}.png')
+hb=nd.gaussian_filter(put(F9[:,0]+hh,0.)[...,0],.6)
+# weave of the cloth in the sheet itself: threads of 4 dots, very low
+yy,xx=np.mgrid[0:R,0:R];cl=put((is_('tank','pcol','psl_l','psl_r'))*1.,0.)[...,0];hb+=cl*.0045*(np.sin(xx*np.pi/1.5)*np.sin(yy*np.pi/1.5))
+gy,gx=np.gradient(hb);gy=-gy;TU=Z['TU'];Vv=B['V'];Tt=Z['T'];e1,e2=Vv[Tt[:,1]]-Vv[Tt[:,0]],Vv[Tt[:,2]]-Vv[Tt[:,0]];a,b=TU[:,1]-TU[:,0],TU[:,2]-TU[:,0];Dt=a[:,0]*b[:,1]-a[:,1]*b[:,0];Dt=np.where(np.abs(Dt)<1e-14,1e-14,Dt)[:,None];cu=np.linalg.norm((e1*b[:,1:2]-e2*a[:,1:2])/Dt,axis=1)/R;cv=np.linalg.norm((e2*a[:,:1]-e1*b[:,:1])/Dt,axis=1)/R;sc=put(np.c_[np.clip(cu[Z['t']],.02,1),np.clip(cv[Z['t']],.02,1)],(.11,.11))
+nx,ny=np.clip(-gx/sc[...,0],-1.6,1.6),np.clip(-gy/sc[...,1],-1.6,1.6);N=np.stack([nx,ny,np.ones_like(nx)],-1);N/=np.linalg.norm(N,axis=-1,keepdims=True);Image.fromarray(((N+1)*127.5).round().astype(np.uint8)).save('site/n.png')
+Image.fromarray((put(RO,.8)[...,0].clip(0,1)*255).astype(np.uint8)).resize((1024,1024),Image.BOX).save('site/r.png')
+print('painted A')
