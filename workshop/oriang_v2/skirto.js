@@ -20,7 +20,9 @@ class Sheet{
   lay(H,g,S,Rp,Pp,floor){const C=this.C,R=this.R,n=this.n,x0=this.x,X=H.ix,D=H.D.H;
     // where a leg swings out, the cloth in front of it (or behind it) rides on that thigh, so the hem ends at the knee as it does standing
     const Tq=['l','r'].map(q=>({h:D[X['thigh_'+q]],p:H.P[X['thigh_'+q]],R:H.R[X['thigh_'+q]]})),ca=(z,v)=>add(z.p,mv(z.R,sub(v,z.h)));
-    const rd=this.rd||(this.rd=new Float64Array(n));let q=g.map((p,i)=>{const v=this.X0[i],l=sm(cl((v[0]+4.5)/9,0,1)),t=add(mul(ca(Tq[0],v),l),mul(ca(Tq[1],v),1-l)),o=mv(Rp,this.o[i]),d=dot(sub(t,p),o),w=sm(cl((d+.5)/4,0,1))*sm(cl((this.dr[i]-1)/5,0,1))*sm(cl((Math.abs(this.o[i][1])-.25)/.45,0,1));rd[i]=w;
+    // past level the thigh goes up, not forward
+    const up=[Rp[2],Rp[5],Rp[8]],hi=[S[0],S[4]].map(z=>sm(cl((dot(nz(sub(z.b,z.a)),up)+.35)/.3,0,1)));
+    const rd=this.rd||(this.rd=new Float64Array(n));let q=g.map((p,i)=>{const v=this.X0[i],l=sm(cl((v[0]+4.5)/9,0,1)),t=add(mul(ca(Tq[0],v),l),mul(ca(Tq[1],v),1-l)),o=mv(Rp,this.o[i]),d=Math.max(dot(sub(t,p),o),this.o[i][1]<0?dot(sub(t,p),up)*(l*hi[0]+(1-l)*hi[1]):0),w=sm(cl((d+.5)/4,0,1))*sm(cl((this.dr[i]-1)/5,0,1))*sm(cl((Math.abs(this.o[i][1])-.25)/.45,0,1));rd[i]=w;
       // it lies down on the thigh, it does not stand off it like a bell
       const y=add(p,mul(sub(t,p),w));if(w>.02)for(const[z,u]of[[S[0],l],[S[4],1-l]]){const a=sub(y,z.a),k=cl(dot(a,z.d)/z.l2,0,1.15),c=sub(a,mul(z.d,k)),L=len(c),m=z.r0+1.6;if(L>m){const f=(1-m/L)*w*u*.9;for(let e=0;e<3;e++)y[e]-=c[e]*f}}return y});
     this.x=q;this.cp=30;for(let t=0;t<4;t++){for(let i=0;i<n;i++)this.hit(i,S);this.belt(H,q,Rp,Pp);if(t<3){const b=q.map(p=>p.slice());for(let r=1;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c,a=b[r*C+(c+1)%C],d=b[r*C+(c+C-1)%C];for(let e=0;e<3;e++)q[i][e]=b[i][e]*.5+(a[e]+d[e])*.25}}}
