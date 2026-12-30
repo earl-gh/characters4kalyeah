@@ -97,6 +97,8 @@ k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
 AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
 cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.18*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
+for S in(-1,1):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
+    d=np.linalg.norm(V-np.array([S*3.85,-14.05,124.72]),axis=1);q=is_('head')&(V[:,1]<-11);ring=q&(d>.7)&(d<1.2)&(V[:,0]*S>4.1);cs=np.median(C[ring],axis=0);g=(q*sm((.85-d)/.5)*sm((V[:,0]*S-3.3)/.35))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
 Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
 for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):
