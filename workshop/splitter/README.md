@@ -97,3 +97,13 @@ What the study gave (from what search results quote of guides and wikis; the wik
 - Not found: how it looks on the back and how it opens while planting.
 
 What the concepts take from it is only the logic, no shape: closed when carried, open when it works, more open as time runs out, closed step by step when it is pulled, with a stop half way.
+
+## The bamboo pole with a homemade mechanism
+
+The user: "it must have realistic parts and some revised improvised mechanism". `concepts/machine.py` (states), `concepts/sheet3.js` (pictures, `PARTS=1` for the names of the parts). Waiting for the user.
+
+- One handle, two moves. Down: the pole goes in, the wheel hub on the pipe goes down, iron bars push five bamboo strips open. Up: the bars pull them shut.
+- Inner tube rubber pulls the hub down, so it opens more by itself as time runs out. The handle sinks with it.
+- A nail on a string goes through a hole in the pipe: one hole for shut (yellow mark), one for half way (red mark).
+- A piece of old tire stops the pole at the ground. Bottle caps rattle.
+- All parts are stiff and only turn or slide. The bars are 11 cm in every state. Hub height: shut 32.1, half 29.3, planted 24.4, wide open 17.6 cm. Forces are not worked out, only the lengths.
