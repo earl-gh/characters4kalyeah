@@ -22,10 +22,14 @@ class Sheet{
     const Tq=['l','r'].map(q=>({h:D[X['thigh_'+q]],p:H.P[X['thigh_'+q]],R:H.R[X['thigh_'+q]]})),ca=(z,v)=>add(z.p,mv(z.R,sub(v,z.h)));
     // past level the thigh goes up, not forward
     const up=[Rp[2],Rp[5],Rp[8]],hi=[S[0],S[4]].map(z=>sm(cl((dot(nz(sub(z.b,z.a)),up)+.35)/.3,0,1)));
-    const rd=this.rd||(this.rd=new Float64Array(n));let q=g.map((p,i)=>{const v=this.X0[i],l=sm(cl((v[0]+4.5)/9,0,1)),t=add(mul(ca(Tq[0],v),l),mul(ca(Tq[1],v),1-l)),o=mv(Rp,this.o[i]),d=Math.max(dot(sub(t,p),o),this.o[i][1]<0?dot(sub(t,p),up)*(l*hi[0]+(1-l)*hi[1]):0),w=sm(cl((d+.5)/4,0,1))*sm(cl((this.dr[i]-1)/5,0,1))*sm(cl((Math.abs(this.o[i][1])-.25)/.45,0,1));rd[i]=w;
+    // how far each thigh is really lifted: standing, nothing changes
+    const li=[S[0],S[4]].map(z=>sm(cl((dot(nz(sub(z.b,z.a)),up)+.48)/.24,0,1))),lm=Math.max(li[0],li[1]);this.fr=this.o.map(o=>lm*sm(cl((-o[1]+.25)/.45,0,1)));
+    const rd=this.rd||(this.rd=new Float64Array(n));let q=g.map((p,i)=>{const v=this.X0[i],l=sm(cl((v[0]+4.5)/9,0,1)),t=add(mul(ca(Tq[0],v),l),mul(ca(Tq[1],v),1-l)),o=mv(Rp,this.o[i]),d=Math.max(dot(sub(t,p),o),this.o[i][1]<0?dot(sub(t,p),up)*(l*hi[0]+(1-l)*hi[1]):0),w=sm(cl((d+.5)/4,0,1))*sm(cl((this.dr[i]-1)/5,0,1))*sm(cl((-this.o[i][1]-.25)/.45,0,1))*(l*li[0]+(1-l)*li[1]);rd[i]=w;
       // it lies down on the thigh, it does not stand off it like a bell
       const y=add(p,mul(sub(t,p),w));if(w>.02)for(const[z,u]of[[S[0],l],[S[4],1-l]]){const a=sub(y,z.a),k=cl(dot(a,z.d)/z.l2,0,1.15),c=sub(a,mul(z.d,k)),L=len(c),m=z.r0+1.6;if(L>m){const f=(1-m/L)*w*u*.9;for(let e=0;e<3;e++)y[e]-=c[e]*f}}return y});
     this.x=q;this.cp=30;for(let t=0;t<4;t++){for(let i=0;i<n;i++)this.hit(i,S);this.belt(H,q,Rp,Pp);if(t<3){const b=q.map(p=>p.slice());for(let r=1;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c,a=b[r*C+(c+1)%C],d=b[r*C+(c+C-1)%C];for(let e=0;e<3;e++)q[i][e]=b[i][e]*.5+(a[e]+d[e])*.25}}}
+    // the back, and a standing figure, keep the plain guide
+    for(let i=0;i<n;i++){const f=this.fr[i];if(f<1)q[i]=add(g[i],mul(sub(q[i],g[i]),f))}
     this.cp=0;this.x=x0;for(const p of q)if(p[2]<floor+ST.fl)p[2]=floor+ST.fl;return q}
   // no cloth of its own: it stays where the bones carry it and only gives way outward, softly spread over its neighbours. It can not fly off
   give(H,dt,S,floor,cap,top){const{C,R,n}=this,Rp=H.R[H.ix.pelvis];this.guide(H);const A=new Float64Array(n);for(let i=0;i<n;i++){const o=mv(Rp,this.o[i]),p=this.g[i];let m=0;for(let z=0;z<S.length;z++){const s=S[z],ap=sub(p,s.a),t=cl(dot(ap,s.d)/s.l2,0,1),c=sub(ap,mul(s.d,t)),r=s.r0+(s.r1-s.r0)*t+this.pd[i][z],l2=dot(c,c);if(l2>=r*r)continue;const h=dot(c,o),w=Math.max(l2-h*h,0);m=Math.max(m,Math.sqrt(Math.max(r*r-w,0))-h)}A[i]=cap*Math.tanh(m/cap)*this.gv[i]}
@@ -53,12 +57,12 @@ class Sheet{
         this.belt(H,x,Rp,pc);
         // the waistband can go up over a raised leg, never down off the hips
         for(let i=0;i<2*C;i++){const u1=1-u,g=[0,1,2].map(e=>this.gp[i][e]*u1+g1[i][e]*u),d=dot(sub(x[i],g),up),lo=i<C?-.2:-1.4;if(d<lo)x[i]=add(x[i],mul(up,lo-d));else if(d>(i<C?2:3.5))x[i]=add(x[i],mul(up,(i<C?2:3.5)-d))}}
-      for(let i=0;i<n;i++){const o=[0,1,2].map(e=>x[i][e]-this.g2[i][e]*(1-u)-g2[i][e]*u),l=len(o),D=(1.5+ST.far*this.dr[i])*(1-.75*this.rd[i]);if(l>D){const f=D/l-1;for(let e=0;e<3;e++)x[i][e]+=o[e]*f}}
+      for(let i=0;i<n;i++){const o=[0,1,2].map(e=>x[i][e]-this.g2[i][e]*(1-u)-g2[i][e]*u),l=len(o),D=(1.5+ST.far*this.dr[i])*(1-.75*this.rd[i])+30*(1-this.fr[i]);if(l>D){const f=D/l-1;for(let e=0;e<3;e++)x[i][e]+=o[e]*f}}
       for(let i=0;i<n;i++)for(let e=0;e<3;e++){const q_=(x[i][e]-y[i][e])/h;v[i][e]=cl(q_,-ST.vmax,ST.vmax)*(jump?.9:1)}}
     this.gp=g1;this.g2=g2;this.pp=Pp.slice();this.R0=Rp;
     // what is shown follows the sheet in the frame of the hips a moment later, so no point ever jumps from one picture to the next
     const Rt=tr(Rp),kk=jump?1:1-Math.exp(-dt*ST.sh),mx=ST.st*dt;if(!this.y||jump){this.y=x.map(p=>mv(Rt,sub(p,Pp)));this.vy=x.map(()=>[0,0,0])}const sx=this.sx||(this.sx=x.map(()=>[0,0,0]));for(let i=0;i<n;i++){const t=mv(Rt,sub(x[i],Pp)),y_=this.y[i],V=this.vy[i];if(jump){this.y[i]=t}else{const w=ST.sh,m=4,h_=dt/m;for(let q=0;q<m;q++)for(let e=0;e<3;e++){V[e]+=((t[e]-y_[e])*w*w-2*w*V[e])*h_;y_[e]+=V[e]*h_}}{const w=1-Math.min(Math.floor(i/C)/4,1);if(w>0)for(let e=0;e<3;e++)this.y[i][e]+=(t[e]-this.y[i][e])*w}sx[i]=add(Pp,mv(Rp,this.y[i]));if(sx[i][2]<floor+ST.fl)sx[i][2]=floor+ST.fl}
-    if(!jump)for(let i=0;i<n;i++){const o=sub(sx[i],g2[i]),l=len(o),D=(2+ST.far*this.dr[i])*(1-.75*this.rd[i]);if(l>D)sx[i]=add(g2[i],mul(o,D/l))}
+    if(!jump)for(let i=0;i<n;i++){const o=sub(sx[i],g2[i]),l=len(o),D=(2+ST.far*this.dr[i])*(1-.75*this.rd[i])+30*(1-this.fr[i]);if(l>D)sx[i]=add(g2[i],mul(o,D/l))}
     // the late sheet still gives way to the legs at once, neighbours share the push
     if(!jump){const x0=this.x,D=this.D||(this.D=x.map(()=>[0,0,0]));for(let q=0;q<3;q++){this.belt(H,sx,Rp,Pp);const b=sx.map(p=>p.slice());this.x=sx;this.cp=8;for(let z=0;z<3;z++)for(let i=0;i<n;i++)this.hit(i,S1);this.cp=0;this.x=x0;for(let i=0;i<n;i++)D[i]=sub(sx[i],b[i]);for(let r=0;r<R;r++)for(let c_=0;c_<C;c_++){const i=r*C+c_,a=D[r*C+(c_+1)%C],e_=D[r*C+(c_+C-1)%C],t=D[r?i-C:i],f=D[r+1<R?i+C:i],m=[0,1,2].map(e=>(a[e]+e_[e]+t[e]+f[e])/4),d=D[i];if(dot(m,m)>dot(d,d))sx[i]=add(b[i],mul(m,.9))}}for(let i=0;i<n;i++)this.y[i]=mv(Rt,sub(sx[i],Pp))}
     // how much is left of the folds: less where the sheet is stretched round, almost none where it lies on a leg
