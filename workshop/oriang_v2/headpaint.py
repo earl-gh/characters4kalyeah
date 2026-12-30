@@ -1,5 +1,5 @@
 """Oriang's face paint: the sheet inside the traced outline, plain skin around it, eyes on their balls. face(P,N) and eye(P,C,R,s) give colors for points in space"""
-import numpy as np,cv2
+import numpy as np,cv2,earo
 from bake import *
 from PIL import Image
 from scipy.spatial import cKDTree
@@ -12,7 +12,8 @@ def samp(img,x,z):
 def skin(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];c=np.ones(P.shape)*SKIN;u=np.abs(x)
     warm=np.exp(-(((u-6.6)/2.6)**2+((z-127.8)/2.4)**2))*(y<-6);c*=1+warm[...,None]*np.array([.03,-.05,-.05])
-    ear=sm((u-10.6)/1.2)*(z>125)*(z<135.5)*(y>-6);return c*(1+ear[...,None]*np.array([.05,-.03,-.03]))
+    ear=sm((u-10.0)/.8)*sm((z-125.3)/.8)*(z<135.5)*sm((y+6.2)/.8);d,l=earo.shade(y,z);o=np.clip(N[...,0]*np.sign(x)*2+.2,0,1)*ear;c=c*(1+ear[...,None]*np.array([.02,-.05,-.04]))
+    c=c*(1-(o*d)[...,None]*np.array([.36,.50,.56]));return c*(1+(o*l)[...,None]*np.array([.07,.08,.09]))
 LUP=np.array([(2.6,131.45),(2.75,131.6),(3.0,131.98),(3.3,132.5),(3.6,132.98),(4.0,133.42),(4.5,133.75),(5.0,133.88),(5.5,133.92),(6.0,133.87),(6.5,133.72),(7.0,133.48),(7.5,133.2),(8.0,132.93),(8.5,132.72),(8.75,132.72)])
 def face(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];u=np.abs(x);b=skin(P,N);f=samp(FP,x,z);ho=np.interp(z,OZ,OX)
@@ -21,7 +22,7 @@ def face(P,N):
     w=w*(1-sm((u-8.5)/.7)*sm((z-133.0)/.6))      # hair shadow of the sheet beside the brow is no skin
     w=np.where(u<1.9,w*(1-.75*sm((z-133.4)/1.6)),w)
     # rested eyes: half of the shade under them goes. No marks outside the corners of the mouth, soft wings of the nose
-    q=.55*np.exp(-(((u-5.6)/3.2)**2+((z-130.55)/.75)**2)**2)*(z<131.45);w=w*(1-q)
+    q=.55*np.exp(-(((u-5.6)/3.2)**2+((z-130.55)/.75)**2)**2)*(z<131.45);w=w*(1-q);q=.8*np.exp(-((u-8.0)/1.3)**2-((z-130.9)/.8)**2)*(z<np.interp(u,[7,8.45,9],[131.7,132.5,132.6]));w=w*(1-q)
     q=np.maximum(np.exp(-(((x-5.75)/.72)**2+((z-125.25)/.8)**2)**1.5),np.exp(-(((x+4.95)/.72)**2+((z-124.7)/.8)**2)**1.5));w=w*(1-.8*q)
     c=b*(1-w[...,None])+f*w[...,None]
     # lash line of the sheet, thin at the nose, thicker to the outside

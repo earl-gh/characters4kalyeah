@@ -146,9 +146,9 @@ for it in range(5):
     d=np.interp(q,OX[:6],OZ[:6])-np.array(lz);d=np.convolve(np.pad(d,2,'edge'),[.1,.2,.4,.2,.1],'valid');W[:,2]+=.8*np.interp(np.abs(W[:,0]),q,d)*sm((124.5-W[:,2])/4.5)*sm((-W[:,1]-7.5)/3)
 print('chin off',d.round(2)[::4])
 # ---- depth: the face hangs under the forehead, near the ear. Only the depth moves, the front view stays
-FD,ED=0.,0.
+FD,ED=1.25,.8
 def depth(P,earpart):
-    o=P.copy();o[:,1]+=np.where(earpart,-ED,FD*sm((-P[:,1]-1.0)/9.5)*sm((P[:,2]-137.5)/4.));return o
+    o=P.copy();o[:,1]+=np.where(earpart,-ED,FD*sm((-P[:,1]-1.0)/9.5)*sm((P[:,2]-114.5)/4.));return o
 rig=np.zeros(len(W),bool)
 ew=isear.astype(float)
 for _ in range(6):ew=np.maximum(isear*1.,.5*ew+.5*(G@ew))
@@ -170,7 +170,7 @@ ze=fr_&~(eyeR&(row>=2))&(((ax_-5.7)/4.6)**2+((W[:,2]-132.7)/2.9)**2<1)
 zm=fr_&~(mou&(row>=1))&(((ax_-4.8)/2.4)**2+((W[:,2]-124.8)/2.2)**2<1)
 W=sheet_(W,ze|zm,.03);ch=fr_&~mou&(W[:,2]<122.6)&(W[:,2]>116.5)&(ax_<8);W=sheet_(W,ch,.06)
 def nose(W):
-    W=W.copy();x,z=W[:,0],W[:,2];f=(W[:,1]<-13.2)&~mou
+    W=W.copy();x,z=W[:,0],W[:,2];f=(W[:,1]<-13.2+FD)&~mou
     for s in(1,-1):
         g=np.exp(-((x-2.0*s)/.75)**2-((z-127.75)/.75)**2)*f;W[:,0]+=s*.22*g;W[:,1]-=.10*g
         g=np.exp(-((x-3.2*s)/.55)**2-((z-128.0)/.9)**2)*f;W[:,1]+=.12*g
@@ -179,11 +179,11 @@ W=nose(W)
 # from the side: lips a little back, chin a little forward, so nose base, lips and chin hang in one soft line
 def prof(W):
     z=W[:,2];c=np.exp(-(W[:,0]/5.)**2)*(W[:,1]<-8);W=W.copy();W[:,1]+=c*(LIPB*np.exp(-((z-124.3)/1.9)**2)-CHINF*np.exp(-((z-120.6)/1.9)**2));return W
-LIPB,CHINF=.35,.60;W=prof(W)
+LIPB,CHINF=.30,.80;W=prof(W)
 # the nose from the side: a round small tip instead of a point, the root a little fuller
 def side(W):
     fr=TN[(W[TN][:,:,1].max(1)<-8)];zz=np.linspace(126.6,136,48);q=np.c_[np.full(48,.02),np.full(48,-60.),zz];y=-60+ray(W,fr,q,np.tile([0,1.,0],(48,1)),'near')
-    T=np.interp(zz,[126.6,127.2,127.8,128.4,129,129.6,130.3,131,132,133,134.5,136],[-16.45,-16.88,-17.22,-17.36,-17.26,-16.95,-16.5,-16.13,-15.8,-15.68,-15.75,-15.95]);d=np.convolve(np.pad(T-y,2,'edge'),[.1,.2,.4,.2,.1],'valid');W=W.copy();z=W[:,2]
+    T=np.interp(zz,[126.6,127.2,127.8,128.4,129,129.6,130.3,131,132,133,134.5,136],[-16.45,-16.88,-17.22,-17.36,-17.26,-16.95,-16.5,-16.13,-15.8,-15.68,-15.75,-15.95])+FD*sm((zz-126)*0+1);d=np.convolve(np.pad(T-y,2,'edge'),[.1,.2,.4,.2,.1],'valid');W=W.copy();z=W[:,2]
     W[:,1]+=np.interp(z,zz,d,left=0,right=0)*np.exp(-(np.abs(W[:,0])/np.interp(z,[127,129,133],[1.7,1.7,2.0]))**2.5)*(W[:,1]<-11)*sm((z-126.4)/.6)*sm((136-z)/1.5)*~mou*~eyeR*~ball;return W
 for _ in range(4):W=side(W)
 # no skin inside an eyeball, open or shut
@@ -209,6 +209,12 @@ for q,sg in(('l',1),('r',-1)):
     k=(tg=='eye'+q)&(row==4);c=CJ*[sg,1,1];tuck=lambda P:c+(P-c)*((RJ-.28)/np.linalg.norm(P-c,axis=1))[:,None]
     B_h=[tuck(W[k]+BJ[h][k]) if np.abs(BJ[h][k]).max()>.05 else None for h in(0,1)];W[k]=tuck(W[k])
     for h in(0,1):BJ[h][k]=B_h[h]-W[k] if B_h[h] is not None else 0
+# the corner where the jaw meets the neck under the ear is soft: a child has no hard jaw edge
+k=np.exp(-(((W[:,1]+2.6)/2.3)**2+((W[:,2]-122.8)/3.4)**2)**1.5)*(np.abs(W[:,0])>4)*~isear;k=(1.3*k).clip(0,1)
+for _ in range(16):W=W+.5*k[:,None]*(G@W-W)
+# the ear gets its form: rim, groove, fold and bowl
+import earo
+en=nrm(W);k=isear&(np.abs(W[:,0])>9.5)&(en[:,0]*np.sign(W[:,0])>.15);W[k,0]+=np.sign(W[k,0])*earo.h(W[k,1],W[k,2])*np.clip(en[k,0]*np.sign(W[k,0])*1.6,0,1)
 np.savez('headj.npz',V=W,F=F,wi=wi,ww=ww,bl=BJ,tag=tg,row=row,ids=ids,CJ=CJ,RJ=RJ,ear=isear)
 np.savez('h0.npz',W=W,V0=V,F=F,TV=TV,TT=TT)
 if __name__=='__main__':
