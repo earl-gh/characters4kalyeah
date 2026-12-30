@@ -1,6 +1,6 @@
 # Splitter, work scripts
 
-State: gray shape, version 6, waiting for the user. What the user said:
+State: three concepts in gray, in `concepts/`. Version 6 of the shape is on hold. Waiting for the user. What the user said:
 - "it must be a thicker guava branch than the slingshot"
 - on version 1, a straight stake: "improve its shape, make it ergonomic and cool at the same time", and it must not look like an adult toy. So: no straight rod, no round ends, no soft bulge, no small nub on the side.
 - on version 3, a crook held like a hand pick: "make its mechanism something like needs to be punch deep to the ground like shovel"
@@ -28,3 +28,15 @@ Version 6 is one crooked branch: the twisted, notched spike below, a straight gr
 Sizes are in the units of the slingshot (23 cm high). 0 is the middle of the grip, z goes up, the point looks down.
 
 Source for the trumpo: Philippine tops are egg shaped with an iron nail driven in, and one way to play is to damage the top of the other player ([NCCA](https://ncca.gov.ph/?p=1756), read in a search extract).
+
+## Concepts
+
+After version 6 the user said: "think of a concept first before making the object", then "render each concept in gray blockout so i can check it out", and that nothing half baked should be shown.
+
+| Concept | What it is | Fist in the wood, deepest |
+|---|---|---|
+| 1 Two worlds, one branch | Two branches cross at the grip, are tied there, and twist into one point. The tear runs between them | 0.26 cm |
+| 2 The hungry root | A young guava tree. Its roots hold a shard of the Bridge and twist into the spike | 0.48 cm |
+| 3 The broken giant slingshot | The fork of a big slingshot. The snapped handle is the spike, the whole arm is the grip | 0.60 cm |
+
+`concepts/clay.py` makes solid clay shapes, `concepts/ideas.py FOLDER [1 2 3]` holds the three, `concepts/sheet.js` draws a sheet. `GRID=.14` gives the fine version. It needs scipy and scikit-image, and hand.json from `grab.js` and `hand.py`. The clay is for choosing only: it is far too heavy for the game, the clean net comes after the choice.
