@@ -37,11 +37,11 @@ def border(p,y0,seed):      # hem band: pale line, wave, nested roofs, small mar
     r=np.random.default_rng(seed);W=p.W;n_=int(round(W/2.95));L=W/n_;h=2.9;x=np.linspace(0,W,1600);ph=x/L*2*np.pi;f=np.sin(ph)+.16*np.sin(3*ph);p.line(np.c_[x,y0+h/2+.70*f],.15,WH)
     for i in range(n_):
         for up in(0,1):
-            xc=L*(i+(.25 if up else .75));s=-1 if up else 1;b=y0+h/2+(-.62 if up else .62)
-            for k,(a,g) in enumerate(((.62,.0),(.34,.0))):
-                q=np.array([[-a,0],[0,a*1.0],[a,0]])*[1,s]+[xc+r.normal()*.03,b-s*.42-s*k*.10-s*a*.35];p.line(np.r_[np.linspace(q[0],q[1],8),np.linspace(q[1],q[2],8)[1:]],.09-.015*k,WH)
-            if r.random()<.8:p.line(np.array([[-.12,0],[.12,.05]])+[xc,b-s*.98],.09,WH)
-        for u in(0,.5):xc=L*(i+u);p.line(np.array([[-.10,-.16],[.10,.16]])+[xc+.46,y0+h/2+(.95 if u else -.95)],.07,(214,196,214))
+            xc=L*(i+(.25 if up else .75));d=1 if up else -1;mid=y0+h/2
+            for k,(a,ap) in enumerate(((.60,.10),(.30,-.28))):
+                q=np.array([[xc-a,mid+d*(ap-a*.95)],[xc+r.normal()*.03,mid+d*ap],[xc+a,mid+d*(ap-a*.95)]]);p.line(np.r_[np.linspace(q[0],q[1],8),np.linspace(q[1],q[2],8)[1:]],.095-.02*k,WH)
+            if r.random()<.8:p.line(np.array([[-.12,0],[.12,.05]])+[xc,mid+d*1.12],.08,(214,196,214))
+        for u in(0,.5):p.line(np.array([[-.10,-.16],[.10,.16]])+[L*(i+u)+.02,y0+h/2+(.8 if u else -.8)],.07,(214,196,214))
 def skirtA(W,H,hem):
     p=Pic(W,H,OR);r=np.random.default_rng(4);n_=4;L=W/n_;v=hem-4.75
     for i in range(140):      # brushed lines of the wax
@@ -108,6 +108,11 @@ C[m]=c;RO[m]=.93
 # ---- to the sheet
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<14
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
+import film as FM
+ck=is_('sash','pants','skA','skB');C=FM.wantf(C.clip(2,247),1.45)
+# folds: soft shade in the valleys of the skirts, a breath of light on the ridges
+for k_ in('skA','skB'):
+    X=Q[k_][0];S=KP['SKI'][k_[-1]];g=X[:S['R']*72].reshape(-1,72,3);r=np.hypot(g[...,0],g[...,1]+.6);f=np.fft.rfft(r,axis=1);f[:,4:]=0;d=r-np.fft.irfft(f,72,axis=1);d=np.r_[d.ravel(),np.tile(d[-1],3)][:len(X)];m=np.where(is_(k_))[0];q=(d[T[m]-of[k_]]*w[m]).sum(1);C[m]*=(1-.30*sm(-q/1.1)+.06*sm(q/1.1))[:,None]
 sh=.58+.42*np.clip(ao/.85,0,1);C*=sh[:,None]*(np.array([1,1,1.])+(1-sh)[:,None]*np.array([.08,-.02,.02]));im=put(C,(120,60,40));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a2.png')
 hb=nd.gaussian_filter(put(hh,0.)[...,0],.9);yy,xx=np.mgrid[0:R,0:R];hb+=.0025*(np.sin(xx*np.pi/2)*np.sin(yy*np.pi/2))*MK
 gy,gx=np.gradient(hb);gy=-gy;TU=Z['TU'];Vv=B['V'];Tt=Z['T'];e1,e2=Vv[Tt[:,1]]-Vv[Tt[:,0]],Vv[Tt[:,2]]-Vv[Tt[:,0]];a,b=TU[:,1]-TU[:,0],TU[:,2]-TU[:,0];Dt=a[:,0]*b[:,1]-a[:,1]*b[:,0];Dt=np.where(np.abs(Dt)<1e-14,1e-14,Dt)[:,None];cu=np.linalg.norm((e1*b[:,1:2]-e2*a[:,1:2])/Dt,axis=1)/R;cv=np.linalg.norm((e2*a[:,:1]-e1*b[:,:1])/Dt,axis=1)/R;sc=put(np.c_[np.clip(cu[Z['t']],.01,1),np.clip(cv[Z['t']],.01,1)],(.05,.05))

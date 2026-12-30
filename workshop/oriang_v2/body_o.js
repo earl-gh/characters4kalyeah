@@ -1,10 +1,14 @@
 class Oriang extends PH{
-  constructor(N){N.part=N.part.map(p=>p=='skA'?'skirt':p);super(N);this.V=dec(N.v,Float32Array);this.hair=new Hair(N);this.slim();this.DP={T:this.T,grp:N.grp,run(){}};
+  constructor(N){N.shape={};N.part=N.part.map(p=>p=='skA'?'skirt':p);super(N);this.V=dec(N.v,Float32Array);this.hair=new Hair(N);this.under();this.slim();this.DP={T:this.T,grp:N.grp,run(){}};
     const O=[...Array(8).keys()].map(i=>[Math.sin(i*Math.PI/4),-Math.cos(i*Math.PI/4),0]),z4=()=>O.map(()=>[0,0,0,0]),me=this;
     this.skirt={P:null,S:O.map(()=>[1,1,1,1]),O,a:z4(),f0:z4(),pv:[0,0],reset:()=>{me.MB=null;me.pp=null;me.CB=null},step:B=>{const X=me.ix,Rp=B.R.pelvis,Pp=B.P.pelvis;me.skirt.P=C8.map(q=>[1,2,3].map(j=>add(Pp,mv(Rp,sub(N.H[X['skirt_'+q+'_0'+j]],N.H[X.pelvis])))));return C8.map(()=>[Rp,Rp,Rp,Rp])}}}
+  // skin and purple sleeves under the shirt take the bones of the shirt over them, so both bend alike
+  under(){const{V,D,wi,ww}=this,o=D.of.tank[0],src=this.src,A=[],rim=[],T=this.T,at=i=>[V[i*3],V[i*3+1],V[i*3+2]],isT=i=>D.part[i]=='tank',out=i=>src[i]-o<D.nt;D.part.forEach((p,i)=>{if(p=='tank'&&src[i]>=0&&out(i))A.push(i)});for(let e=0;e<T.length;e+=3){const t=[T[e],T[e+1],T[e+2]];if(!isT(t[0]))continue;const k=t.filter(i=>src[i]>=0&&out(i));if(k.length&&k.length<3)rim.push(...k)}const Rm=[...new Set(rim)].map(at),Ap=A.map(at);
+    const wi1=wi.slice(),ww1=ww.slice(),memo=new Map;let n=0;D.part.forEach((p,i)=>{if(!/^(chest|arm_|psl_)/.test(p))return;const v=at(i),key=v.map(q=>q.toFixed(3)).join();let r=memo.get(key);if(r===undefined){r=null;const N=[];Ap.forEach((q,k)=>{const d=(q[0]-v[0])**2+(q[1]-v[1])**2+(q[2]-v[2])**2;if(d<25)N.push([d,A[k]])});if(N.length){N.sort((a,b)=>a[0]-b[0]);const e=N[0][1],nn=[this.N0?this.N0[e*3]:0,this.N0?this.N0[e*3+1]:0,this.N0?this.N0[e*3+2]:0];let rd=1e9;for(const q of Rm)rd=Math.min(rd,len(sub(q,v)));const f=sm(cl((rd-.8)/3,0,1));if(f>0&&dot(sub(at(e),v),nn)>-.1){const m=new Map;let s=0;for(const[d,k]of N.slice(0,6)){const g=1/(d+.05);for(let c=0;c<4;c++)if(ww1[k*4+c]){m.set(wi1[k*4+c],(m.get(wi1[k*4+c])||0)+g*ww1[k*4+c]);s+=g*ww1[k*4+c]}}for(const[b,w]of m)m.set(b,w/s*f);let so=0;for(let c=0;c<4;c++)so+=ww1[i*4+c];for(let c=0;c<4;c++)if(ww1[i*4+c])m.set(wi1[i*4+c],(m.get(wi1[i*4+c])||0)+ww1[i*4+c]/so*(1-f));const l=[...m].sort((a,b)=>b[1]-a[1]).slice(0,4),t=l.reduce((a,b)=>a+b[1],0);r=l.map(([b,w])=>[b,w/t])}}memo.set(key,r)}if(r){n++;for(let c=0;c<4;c++){wi[i*4+c]=r[c]?r[c][0]:0;ww[i*4+c]=r[c]?r[c][1]:0}}});this.nu=n}
   // the body inside the clothes is a little slimmer than the skin that shows, so it never looks out. Only where cloth covers it at rest
   slim(){const{V,D}=this,H=D.H,X=this.ix,g=(i,a,b,k)=>{const j=i*3,p=[V[j],V[j+1],V[j+2]],u=sub(b,a),t=cl(dot(sub(p,a),u)/dot(u,u),-.2,1),c=add(a,mul(u,t)),d=sub(p,c),l=len(d)||1,m=Math.min(k,l*.35);for(let e=0;e<3;e++)V[j+e]-=d[e]/l*m};
-    D.part.forEach((p,i)=>{const z=V[i*3+2],q=V[i*3]>0?'l':'r';if(p=='leg'&&z>21)z>H[X.calf_l][2]?g(i,H[X['thigh_'+q]],H[X['calf_'+q]],1.7):g(i,H[X['calf_'+q]],H[X['foot_'+q]],1.7*sm(cl((z-21)/9,0,1)))})}
+    D.part.forEach((p,i)=>{const z=V[i*3+2],q=V[i*3]>0?'l':'r';if(p=='chest'&&z<111){const j=i*3,w=.9*sm(cl((111-z)/4,0,1)),l=Math.hypot(V[j],V[j+1])||1;V[j]-=V[j]/l*w;V[j+1]-=V[j+1]/l*w}if(p=='leg'&&z>21)z>H[X.calf_l][2]?g(i,H[X['thigh_'+q]],H[X['calf_'+q]],1.7):g(i,H[X['calf_'+q]],H[X['foot_'+q]],1.7*sm(cl((z-21)/9,0,1)));
+      const m=/^(arm|psl)_([lr])$/.exec(p);if(m){const S=H[X['upperarm_'+q]],E=H[X['lowerarm_'+q]],W=H[X['hand_'+q]],v=[V[i*3],V[i*3+1],z],t=dot(sub(v,S),sub(E,S))/dot(sub(E,S),sub(E,S)),k=dot(sub(v,E),sub(W,E))/dot(sub(W,E),sub(W,E));if(p[0]=='a'){if(k<.12)k>0&&t>1?g(i,E,W,1.0*sm((.12-k)/.1)):g(i,S,E,1.7)}else if(t<.66)g(i,S,E,1.3*sm(cl((.66-t)/.1,0,1)))}})}
   hull(dt){const{p,wi,ww}=this.D.hull,H=this.D.H,q=p.map((v,i)=>{let o=[0,0,0];for(let e=0;e<4;e++){const w=ww[i][e];if(!w)continue;const b=wi[i][e];o=add(o,mul(add(this.P[b],mv(this.R[b],sub(v,H[b]))),w))}return o}),c=this.P[this.ix.pelvis];
     // the lower lines of the hull are the real skirt of the moment before
     if(this.MB&&this.MB.sk.gp){const S=this.MB.sk,d=sub(c,this.pp||c);for(let k=0;k<8;k++){q[k*5+3]=add(S.x[2*S.C+k*5],add(d,mul(mv(this.R[this.ix.pelvis],this.skirt.O[k]),1.6)));q[k*5+4]=add(S.x[5*S.C+k*5],add(d,mul(mv(this.R[this.ix.pelvis],this.skirt.O[k]),1.6)))}}
@@ -12,7 +16,7 @@ class Oriang extends PH{
   chin(dt){const S=this.sh,w=S&&(S.wl>.02||S.sq>.02||S.open>.02||S.gw>.02&&S.s)?0:1,h=this.ix.head;this.cu=(this.cu===undefined?w:this.cu+(w-this.cu)*(1-Math.exp(-dt*9)));if(this.cu>.002)this.R[h]=mm(this.R[h],rod([1,0,0],-OT.chin*D2*this.cu))}
   run(B,dt,gz){dt=dt||1/60;this.dt=dt;this.sh=B.sh;this.fl=gz?gz(B.P.pelvis[0],B.P.pelvis[1],B.P.pelvis[2]):0;B.R.bag_root=B.R.bag_01=B.R.bag_02=B.R.pelvis;this.bones(B,dt,gz);this.chin(dt);this.hull(dt);this.arms(dt);this.folds(dt);this.skin();this.bag(dt,B);this.ground()}
   // legs, hips and the edge of the rolled cuff as round solids
-  solids(){const X=this.ix,P=this.P,R=this.R,S=[];for(const q of'lr'){const h=P[X['thigh_'+q]],k=P[X['calf_'+q]],f=P[X['foot_'+q]],b=P[X['ball_'+q]],Rt=R[X['thigh_'+q]],Rc=R[X['calf_'+q]],m=add(mul(k,.38),mul(f,.62));S.push({a:h,b:k,r0:9.6,r1:9.4,R:Rt},{a:k,b:m,r0:9.3,r1:9.6,R:Rc,up:1},{a:m,b:add(mul(k,.2),mul(f,.8)),r0:9.8,r1:9.8,R:Rc,up:1},{a:f,b,r0:4.6,r1:3.8,R:Rc,up:1})}
+  solids(P=this.P,R=this.R){const X=this.ix,S=[];for(const q of'lr'){const h=P[X['thigh_'+q]],k=P[X['calf_'+q]],f=P[X['foot_'+q]],b=P[X['ball_'+q]],Rt=R[X['thigh_'+q]],Rc=R[X['calf_'+q]],m=add(mul(k,.38),mul(f,.62));S.push({a:h,b:k,r0:9.6,r1:9.4,R:Rt},{a:k,b:m,r0:9.3,r1:9.6,R:Rc,up:1},{a:m,b:add(mul(k,.2),mul(f,.8)),r0:9.8,r1:9.8,R:Rc,up:1},{a:f,b,r0:4.6,r1:3.8,R:Rc,up:1})}
     const Rp=R[X.pelvis],o=add(P[X.pelvis],mv(Rp,[0,1.4,-8.5])),s=mv(Rp,[4.6,0,0]);S.push({a:add(o,s),b:sub(o,s),r0:9.9,r1:9.9,R:Rp});for(const s of S){s.d=sub(s.b,s.a);s.l2=dot(s.d,s.d)||1;s.u=nz(s.d)}return S}
   build(){const D=this.D,V0=this.V0||this.V,N0=this.N0,X=this.ix,b0={};D.part.forEach((p,i)=>{const s=this.src[i];if(s>=0)(b0[p]=b0[p]||new Map).set(s,i)});this.bp=b0;const at=i=>[V0[i*3],V0[i*3+1],V0[i*3+2]],M=this.MB={};
     // the smooth sheet: the green skirt without its folds, only the slow outline round the body stays
@@ -23,27 +27,33 @@ class Oriang extends PH{
     const T=[];for(const[s,i]of b0.tank)if(s-D.of.tank[0]<D.nt)T.push(at(i));const zs=[71,74,77,80,83,86,89,92],Q=[];for(const z of zs)for(let c=0;c<40;c++){const a=c*2*Math.PI/40;let w=0,l=0;for(const p of T){if(Math.abs(p[2]-z)>4.5||Math.hypot(p[0],p[1])>19)continue;let d=Math.atan2(p[0],-(p[1]-.2))-a;d=Math.atan2(Math.sin(d),Math.cos(d))*14;const g=Math.exp(-(d*d+(p[2]-z)**2)/3.5);w+=g;l+=g*Math.hypot(p[0],p[1]-.2)}l/=w;Q.push([Math.sin(a)*l,.2-Math.cos(a)*l,z])}
     // the same bones as the shirt: mean of the near shirt points
     const TI=[];for(const[s,i]of b0.tank)if(s-D.of.tank[0]<D.nt)TI.push(i);const wq=Q.map(p=>{const m=new Map;let s=0;for(const i of TI){const d=len(sub(at(i),p));if(d>5)continue;const g=Math.exp(-d*d/5);for(let e=0;e<4;e++){const w=this.ww[i*4+e];if(w){m.set(this.wi[i*4+e],(m.get(this.wi[i*4+e])||0)+w*g);s+=w*g}}}return[...m].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([b,w])=>[b,w/s])});
-    M.sh=new Sheet(40,Q,wq,{pad:3.0,wx:16,wind:.35,w0:Q.map((p,i)=>1+cl((p[2]-74)/4,0,1)*3+cl((p[2]-82)/6,0,1)*20),fr:Q.map(p=>.45*sm(cl((83-p[2])/10,0,1)))});M.sh.o=Q.map(p=>nz([p[0],p[1]-.2,0]));
+    M.sh=new Sheet(40,Q,wq,{pad:3.0,wx:16,wind:.35,w0:Q.map((p,i)=>1+cl((p[2]-74)/4,0,1)*3+cl((p[2]-82)/6,0,1)*20),fr:Q.map(p=>.45*sm(cl((83-p[2])/10,0,1)))});M.sh.gv=Q.map(p=>1-sm(cl((p[2]-80)/11,0,1)));M.sh.o=Q.map(p=>nz([p[0],p[1]-.2,0]));
+    {const S=this.solids(D.H,D.H.map(()=>I));M.sk.room(S);M.sh.room(S)}
     // every point of both skirts: its place on the sheet and its height over it
     const zr=[...Array(nr).keys()].map(r=>G[r*40][2]),row=z=>{let r=0;while(r<nr-2&&zr[r+1]>z)r++;return r+(zr[r]-z)/(zr[r]-zr[r+1])};M.v=[];
     for(const[nm,id,Cn]of[['skB','B',72],['skirt','A',72]]){const o=D.of['sk'+id][0],Rn=D.sk[id].R,zz=id=='A'?r=>76-(76-53.2)*r/(Rn-1):r=>76-(76-40.6)*r/(Rn-1),L=[];for(const[s]of b0[nm]){const k=s-o,r=k<Rn*Cn?Math.floor(k/Cn):Rn-1,c=k%Cn,sp=spot(40,nr,c*40/Cn,row(zz(r))),[p,a,n,t]=evalAt(sp,G),d=sub(at(b0[nm].get(s)),p);L.push({s,sp,a:dot(d,a),n:dot(d,n),t:dot(d,t),r,k})}
       // height = middle of the row + fold
       for(let r=0;r<Rn;r++){const q=L.filter(e=>e.k<Rn*Cn&&e.r==r),m=q.reduce((a,e)=>a+e.n,0)/q.length;L.forEach(e=>{if(e.r==r)e.m=m})}
-      const by=new Map(L.map(e=>[e.s,e]));this.D.part.forEach((p,i)=>{if(p!=nm||this.src[i]<0)return;const e=by.get(this.src[i]);M.v.push([i,e])});L.forEach(e=>{e.p=null;e.f=e.n-e.m;e.A=id=='A'});M[id]=L}
+      const by=new Map(L.map(e=>[e.s,e]));this.D.part.forEach((p,i)=>{if(p!=nm||this.src[i]<0)return;const e=by.get(this.src[i]);M.v.push([i,e])});L.forEach(e=>{e.p=null;e.f=e.n-e.m;e.A=id=='A'});M[id]=L;if(id=='A'){const g=[...Array(Rn)].map((_,r)=>{const e=L.find(e=>e.r==r&&e.k<Rn*Cn);return e.m+.8});M.gA=r=>{const z=zr[r],k=(76-z)/(76-53.2)*(Rn-1);return k>Rn-1?.6:g[Math.round(k)]}}}
     // everything that lies on the shirt moves with its lower part
-    M.on=[];const wrap=i=>{const p=at(i);if(p[2]>=92)return;const u=(Math.atan2(p[0],-(p[1]-.2))/(2*Math.PI)*40+40)%40;M.on.push([i,spot(40,8,u,(cl(p[2],71,92)-71)/3),1])};
+    M.on=[];const wrap=i=>{const p=at(i);if(p[2]>=92)return;const u=(Math.atan2(p[0],-(p[1]-.2))/(2*Math.PI)*40+40)%40;M.on.push([i,spot(40,8,u,(cl(p[2],71,92)-71)/3),sm(cl((92-p[2])/9,0,1))])};
     D.part.forEach((p,i)=>{if((p=='tank'&&Math.hypot(V0[i*3],V0[i*3+1])<19.2)||p=='sash'||p=='strap_b'||p=='rope')wrap(i)});
     // nets for the light
-    this.nets=['skB','skirt','tank','sash','strap_b','rope'].map(p=>this.net(p));
+    this.nets=['skB','skirt','tank','sash','strap_b','rope','pants'].map(p=>this.net(p));
     this.pt=[];D.part.forEach((p,i)=>{if(p=='pants')this.pt.push(i)})}
+  // the trousers stay under the skirt: what would come through goes back in along the cloth
+  inside(x,F){const{pos}=this,V0=this.V0||this.V,C=40,n=x.length,N=[];this.sN=N;if(!this.pi)this.pi=this.pt.filter(i=>V0[i*3+2]>36);for(let i=0;i<n;i++){const r=Math.floor(i/C),c=i%C,a=x[r*C+(c+1)%C],b=x[r*C+(c+C-1)%C],u=x[r?i-C:i],d=x[r<n/C-1?i+C:i];N.push(nz(cross(sub(u,d),sub(a,b)).map(v=>-v)))}if(!this.ns){let s=0;for(let i=0;i<n;i++)s+=dot(N[i],mv(this.R[this.ix.pelvis],this.MB.sk.o[i]));this.ns=s>0?1:-1}
+    for(const i of this.pi){const j=i*3,a=pos[j],b=pos[j+1],c=pos[j+2];let B=64,k=-1;for(let q=0;q<n;q++){const y=x[q],d=(a-y[0])**2+(b-y[1])**2+(c-y[2])**2;if(d<B){B=d;k=q}}if(k<0)continue;const y=x[k],m=N[k],s=this.ns,h=((a-y[0])*m[0]+(b-y[1])*m[1]+(c-y[2])*m[2])*s,t=B-h*h;if(t>9)continue;const g=h+.95*F[k]+.25;if(g>0){pos[j]-=m[0]*s*g;pos[j+1]-=m[1]*s*g;pos[j+2]-=m[2]*s*g}}}
   net(nm){const D=this.D,V=this.V0||this.V,T=this.T,id=new Map,g=new Int32Array(this.n).fill(-1),v=[];let n=0;D.part.forEach((p,i)=>{if(p!=nm)return;const k=this.src[i]>=0?'s'+this.src[i]:[0,1,2].map(e=>V[i*3+e].toFixed(2)).join();let j=id.get(k);if(j===undefined)id.set(k,j=n++);g[i]=j;v.push(i)});const t=[];for(let e=0;e<T.length;e+=3)if(g[T[e]]>=0)t.push(T[e],T[e+1],T[e+2]);return{nm,n,g,v,t,N:new Float64Array(n*3)}}
   light(q){const{pos,nor}=this,{g,t,N,v}=q;N.fill(0);for(let e=0;e<t.length;e+=3){const a=t[e]*3,b=t[e+1]*3,c=t[e+2]*3,ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(let k=0;k<3;k++){const j=g[t[e+k]]*3;N[j]+=x;N[j+1]+=y;N[j+2]+=z}}for(const i of v){const j=g[i]*3,l=Math.sqrt(N[j]*N[j]+N[j+1]*N[j+1]+N[j+2]*N[j+2])||1;nor[i*3]=N[j]/l;nor[i*3+1]=N[j+1]/l;nor[i*3+2]=N[j+2]/l}}
   cloth(){const dt=Math.min(this.dt||1/60,1/20),{pos}=this;if(!this.MB)this.build();const M=this.MB,S=this.solids(),S0=this.S0||S;this.S0=S;M.sk.step(this,dt,S0,S,this.fl);
     // the shirt lies on what the skirt lies on, one step further out
-    M.sh.step(this,dt,S0,S,this.fl);
+    M.sh.give(this,dt,S,this.fl,5.5,M.sk.x);
     const x=M.sk.x,F=M.sk.F;for(const L of[M.B,M.A])for(const e of L){const[p,a,n,t]=evalAt(e.sp,x);let f=0;for(let k=0;k<e.sp.i.length;k++)f+=e.sp.w[k]*F[e.sp.i[k]];f=cl(f,.1,1.32);const h=e.m+e.f*f;e.p=[p[0]+a[0]*e.a+n[0]*h+t[0]*e.t,p[1]+a[1]*e.a+n[1]*h+t[1]*e.t,p[2]+a[2]*e.a+n[2]*h+t[2]*e.t];if(e.p[2]<this.fl+.25)e.p[2]=this.fl+.25}
     for(const[i,e]of M.v){pos[i*3]=e.p[0];pos[i*3+1]=e.p[1];pos[i*3+2]=e.p[2]}
-    const d=M.sh.x.map((p,i)=>sub(p,M.sh.g[i]));for(const[i,s]of M.on){let a=0,b=0,c=0;for(let k=0;k<s.i.length;k++){const q=d[s.i[k]],w=s.w[k];a+=w*q[0];b+=w*q[1];c+=w*q[2]}pos[i*3]+=a;pos[i*3+1]+=b;pos[i*3+2]+=c}
+    const d=M.sh.x.map((p,i)=>sub(p,M.sh.g[i]));for(const[i,s,f]of M.on){let a=0,b=0,c=0;for(let k=0;k<s.i.length;k++){const q=d[s.i[k]],w=s.w[k];a+=w*q[0];b+=w*q[1];c+=w*q[2]}pos[i*3]+=a*f;pos[i*3+1]+=b*f;pos[i*3+2]+=c*f}
+    this.inside(x,F);
     for(const i of this.pt){const h=pos[i*3+2]-this.fl-.4;if(h<0)pos[i*3+2]=this.fl+.4*Math.exp(h/.4)}
-    for(const q of this.nets)this.light(q)}
+    this.black(dt,this.sN);for(const q of this.nets)this.light(q)}
+//BAG
 }

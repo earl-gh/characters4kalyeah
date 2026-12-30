@@ -1,17 +1,28 @@
 // ---- cloth of the waist: one smooth sheet of 40 columns under both skirts, one for the lower part of the shirt.
 // The folds are not simulated: they sit on the sheet as height and give way when the sheet is stretched or lies on a leg, as real folds do. So nothing crumples and the two layers can never cross
-const ST={wx:9.5,z:.55,g:900,ki:.72,kr:.7,air:.9,it:4,h:1/200,pad:1.0,up:1.02,lo:.86,hs:1.13,hl:.84,sm:.16,vmax:420,fl:.7,flat:.16,wsh:26,shp:1.0};
+const ST={wx:9.5,z:.55,g:900,ki:.72,kr:.7,air:.9,it:4,h:1/200,pad:1.0,up:1.02,lo:.86,hs:1.13,hl:.9,sm:.26,vmax:420,fl:.7,flat:.30,wsh:26,shp:1.0};
 class Sheet{
   constructor(C,X0,W,o){this.C=C;this.R=X0.length/C;this.X0=X0;this.W=W;Object.assign(this,o);const n=this.n=X0.length;this.x=X0.map(p=>p.slice());this.v=X0.map(()=>[0,0,0]);this.g=X0.map(p=>p.slice());this.gp=null;const R=this.R,E=this.E=[],d=(a,b)=>len(sub(X0[a],X0[b]));
     for(let r=0;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c,j=r*C+(c+1)%C;E.push([i,j,d(i,j),ST.hs,ST.hl,.45]);if(r+1<R){E.push([i,i+C,d(i,i+C),ST.up,ST.lo,1]);E.push([i,j+C,d(i,j+C),1.14,.84,.3]);E.push([j,i+C,d(j,i+C),1.14,.84,.3])}}
     this.o=X0.map(p=>nz([p[0],p[1]+.6,0]))}
   // where the bones would carry every point
   guide(H){for(let i=0;i<this.n;i++){const p=[0,0,0];for(const[b,w]of this.W[i]){const q=mv(H.R[b],sub(this.X0[i],H.D.H[b]));for(let e=0;e<3;e++)p[e]+=w*(H.P[b][e]+q[e])}this.g[i]=p}}
+  // standing straight nothing pushes: beside a solid that is near at rest the free space is smaller
+  room(S){this.pd=this.X0.map(p=>S.map(s=>{const ap=sub(p,s.a),t=cl(dot(ap,s.d)/s.l2,0,1);return Math.min(this.pad,len(sub(ap,mul(s.d,t)))-s.r0-(s.r1-s.r0)*t-.05)}))}
   // out of the legs. The way out is the outside of the leg on this side of the cloth, never through the leg
-  hit(i,S){const p=this.x[i],n0=this.o[i];let hit=0;for(const s of S){const ab=s.d,ap=sub(p,s.a);let t=dot(ap,ab)/s.l2;if(t<0)t=0;else if(t>1)t=1;const c=[ap[0]-ab[0]*t,ap[1]-ab[1]*t,ap[2]-ab[2]*t],r=s.r0+(s.r1-s.r0)*t+this.pad,l=len(c);if(l>=r)continue;
+  hit(i,S){const p=this.x[i],n0=this.o[i],pd=this.pd[i];let hit=0;for(let z=0;z<S.length;z++){const s=S[z];const ab=s.d,ap=sub(p,s.a);let t=dot(ap,ab)/s.l2;if(t<0)t=0;else if(t>1)t=1;const c=[ap[0]-ab[0]*t,ap[1]-ab[1]*t,ap[2]-ab[2]*t],r=s.r0+(s.r1-s.r0)*t+pd[z],l=len(c);if(l>=r)continue;
       let o=mv(s.R,n0);if(s.up)o=add(mul(o,.55),mul(add(mv(this.Rp,n0),[0,0,.45]),1));o=sub(o,mul(s.u,dot(o,s.u)));const ol=len(o);if(ol<.05)continue;o=mul(o,1/ol);const f=l>1e-3?dot(c,o)/l:0;let q;
       if(f>.15)q=mul(c,(r-l)/l);else{const h=dot(c,o),w=Math.sqrt(Math.max(l*l-h*h,0)),k=Math.sqrt(Math.max(r*r-w*w,0))-h;q=mul(o,Math.min(k,2.2))}
       p[0]+=q[0];p[1]+=q[1];p[2]+=q[2];hit=1}return hit}
+  // no cloth of its own: it stays where the bones carry it and only gives way outward, softly spread over its neighbours. It can not fly off
+  give(H,dt,S,floor,cap,top){const{C,R,n}=this,Rp=H.R[H.ix.pelvis];this.guide(H);const A=new Float64Array(n);for(let i=0;i<n;i++){const o=mv(Rp,this.o[i]),p=this.g[i];let m=0;for(let z=0;z<S.length;z++){const s=S[z],ap=sub(p,s.a),t=cl(dot(ap,s.d)/s.l2,0,1),c=sub(ap,mul(s.d,t)),r=s.r0+(s.r1-s.r0)*t+this.pd[i][z],l2=dot(c,c);if(l2>=r*r)continue;const h=dot(c,o),w=Math.max(l2-h*h,0);m=Math.max(m,Math.sqrt(Math.max(r*r-w,0))-h)}A[i]=cap*Math.tanh(m/cap)*this.gv[i]}
+    for(let q=0;q<4;q++){const B=A.slice();for(let r=0;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c,a=B[r*C+(c+1)%C],b=B[r*C+(c+C-1)%C],u=B[r?i-C:i],d=B[r+1<R?i+C:i];A[i]=Math.max(B[i]*(q<2?.94:.7),(a+b+u+d)/4*.98)}}
+    const F=this.am||(this.am=A.slice()),k=1-Math.exp(-dt*14);for(let i=0;i<n;i++){F[i]=A[i]>F[i]?A[i]:F[i]+(A[i]-F[i])*k;this.x[i]=add(this.g[i],mul(mv(Rp,this.o[i]),F[i]));if(this.x[i][2]<floor+.8)this.x[i][2]=floor+.8}
+    // the hem always covers the top of the skirt
+    const up=[Rp[2],Rp[5],Rp[8]],L=new Float64Array(C);for(let c=0;c<C;c++)L[c]=Math.max(0,dot(sub(this.x[c],top[c]),up)+3.2);for(let q=0;q<3;q++){const B=L.slice();for(let c=0;c<C;c++)L[c]=Math.max(B[c],(B[(c+1)%C]+B[(c+C-1)%C])/2*.97)}for(let i=0;i<n;i++){const r=Math.floor(i/C),w=1-sm(r/(R-1));if(w>0)this.x[i]=sub(this.x[i],mul(up,L[i%C]*w))}
+    // and lies outside of it
+    const Pp=H.P[H.ix.pelvis],Rt=tr(Rp),q0=top.slice(0,4*C).map(p=>mv(Rt,sub(p,Pp))),O=new Float64Array(n),cy=.2-H.D.H[H.ix.pelvis][1];for(let i=0;i<n;i++){const q=mv(Rt,sub(this.x[i],Pp)),o=this.o[i];let m=0;for(let dc=-1;dc<2;dc++)for(let r=0;r<4;r++){const t=q0[r*C+(i%C+dc+C)%C],dz=q[2]-t[2];if(dz>4||dz<-4)continue;const e=((t[0]-q[0])*o[0]+(t[1]-q[1])*o[1])+1.9*sm(cl((4-Math.abs(dz))/2.5,0,1))-(dc?1.2:0);if(e>m)m=e}O[i]=Math.min(m,7)}
+    for(let q=0;q<3;q++){const B=O.slice();for(let r=0;r<R;r++)for(let c=0;c<C;c++){const i=r*C+c;O[i]=Math.max(B[i]*(q?.9:1),(B[r*C+(c+1)%C]+B[r*C+(c+C-1)%C]+B[r?i-C:i]+B[r+1<R?i+C:i])/4)}}for(let i=0;i<n;i++)if(O[i]>0)this.x[i]=add(this.x[i],mul(mv(Rp,this.o[i]),O[i]*(1-sm(cl((Math.floor(i/C)-4)/3,0,1)))))}
   step(H,dt,S0,S1,floor){const{C,R,n,x,v,X0}=this,Rp=H.R[H.ix.pelvis],Pp=H.P[H.ix.pelvis];this.guide(H);const g1=this.g.map(p=>p.slice());this.Rp=Rp;
     let jump=!this.gp||len(sub(Pp,this.pp))>60;if(jump){for(let i=0;i<n;i++){x[i]=g1[i].slice();v[i]=[0,0,0]}this.gp=g1;this.pp=Pp.slice();this.R0=Rp;this.S=S1;S0=S1;this.vp=[0,0,0]}
     const pv=mul(sub(Pp,this.pp),1/dt);this.vp=add(this.vp,mul(sub(pv,this.vp),1-Math.exp(-dt*12)));
@@ -23,11 +34,13 @@ class Sheet{
       // neighbours move alike
       if(ST.sm){const D=this.D||(this.D=x.map(()=>[0,0,0]));for(let i=0;i<n;i++)for(let e=0;e<3;e++)D[i][e]=x[i][e]-(this.gp[i][e]*(1-u)+g1[i][e]*u);for(let r=0;r<R;r++)for(let c_=0;c_<C;c_++){const i=r*C+c_,a=D[r*C+(c_+1)%C],b=D[r*C+(c_+C-1)%C],t=r?D[i-C]:D[i],f=r+1<R?D[i+C]:D[i];for(let e=0;e<3;e++)x[i][e]+=ST.sm*((a[e]+b[e]+t[e]+f[e])/4-D[i][e])}}
       for(let it=0;it<ST.it;it++){for(const[a,b,l,hi,lo,s]of this.E){const A=x[a],B=x[b],dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],L=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,t=L>l*hi?l*hi:L<l*lo?l*lo:0;if(!t)continue;const f=(L-t)/L*s*.5;A[0]+=dx*f;A[1]+=dy*f;A[2]+=dz*f;B[0]-=dx*f;B[1]-=dy*f;B[2]-=dz*f}
-        for(let i=0;i<n;i++){this.hit(i,Sq);const fl=floor+ST.fl;if(x[i][2]<fl){x[i][2]=fl}}}
+        for(let i=0;i<n;i++){this.hit(i,Sq);const fl=floor+ST.fl;if(x[i][2]<fl){x[i][2]=fl}}
+        // the waistband can go up over a raised leg, never down off the hips
+        for(let i=0;i<2*C;i++){const u1=1-u,g=[0,1,2].map(e=>this.gp[i][e]*u1+g1[i][e]*u),d=dot(sub(x[i],g),up),lo=i<C?-.2:-1.4;if(d<lo)x[i]=add(x[i],mul(up,lo-d))}}
       for(let i=0;i<n;i++)for(let e=0;e<3;e++){const q_=(x[i][e]-y[i][e])/h;v[i][e]=cl(q_,-ST.vmax,ST.vmax)*(jump?.9:1)}}
     this.gp=g1;this.pp=Pp.slice();this.R0=Rp;
     // how much is left of the folds: less where the sheet is stretched round, almost none where it lies on a leg
-    const F=this.F||(this.F=new Float64Array(n).fill(1)),F1=new Float64Array(n);for(let r=0;r<R;r++)for(let c_=0;c_<C;c_++){const i=r*C+c_,a=r*C+(c_+1)%C,b=r*C+(c_+C-1)%C,s=(len(sub(x[a],x[i]))+len(sub(x[b],x[i])))/(len(sub(X0[a],X0[i]))+len(sub(X0[b],X0[i])));let k_=Math.sqrt(cl(1-(s-1)/ST.flat,0,1.7)),d=99;for(const q of S1){const ap=sub(x[i],q.a);let t=cl(dot(ap,q.d)/q.l2,0,1);d=Math.min(d,len(sub(ap,mul(q.d,t)))-q.r0-(q.r1-q.r0)*t)}F1[i]=Math.min(k_,Math.max(.12,(d-.35)/1.5))}
+    const F=this.F||(this.F=new Float64Array(n).fill(1)),F1=new Float64Array(n);for(let r=0;r<R;r++)for(let c_=0;c_<C;c_++){const i=r*C+c_,a=r*C+(c_+1)%C,b=r*C+(c_+C-1)%C,s=(len(sub(x[a],x[i]))+len(sub(x[b],x[i])))/(len(sub(X0[a],X0[i]))+len(sub(X0[b],X0[i])));let k_=Math.sqrt(cl(1-(s-1)/ST.flat,0,1.7)),d=99;for(const q of S1){const ap=sub(x[i],q.a);let t=cl(dot(ap,q.d)/q.l2,0,1);d=Math.min(d,len(sub(ap,mul(q.d,t)))-q.r0-(q.r1-q.r0)*t)}F1[i]=Math.min(k_,Math.max(.30,(d-.2)/1.2))}
     for(let q=0;q<2;q++){const o=F1.slice();for(let r=0;r<R;r++)for(let c_=0;c_<C;c_++){const i=r*C+c_;F1[i]=Math.min(o[i]*1.15,.4*o[i]+.2*(o[r*C+(c_+1)%C]+o[r*C+(c_+C-1)%C])+.1*(o[r?i-C:i]+o[r+1<R?i+C:i]))}}
     const kf=jump?1:1-Math.exp(-dt*22);for(let i=0;i<n;i++)F[i]+=(Math.min(F1[i],F1[i])-F[i])*(F1[i]<F[i]?1:kf)}
 }
