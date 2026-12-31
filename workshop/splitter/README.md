@@ -113,3 +113,7 @@ The user: "it must have realistic parts and some revised improvised mechanism". 
 The user on the bamboo pole that opens: "it must have realistic parts and not some revised improvised mechanism". So only real objects from here on, with the parts and the movement they really have. `concepts/jack.py`: a small scissor jack, used upright in a crack of the Bridge. The screw drives foot and head apart, and that opens the crack. Nothing about the mechanism is invented: four arms of 17 cm, pin to pin, a bearing block, a nut block, one screw of fixed length, gear teeth where the arms meet. All positions follow from the opening width: 10, 15.5, 31 and 22 cm in the four pictures. The screw stays where you stop, so half of the pulling is kept without a trick.
 
 Measures of real small jacks from shop pages: about 37 to 46 cm long, 9 to 12 cm shut, 32 to 39 cm open. The crack in the pictures only shows the use. It is not part of the prop.
+
+## The plain bamboo pole, waiting for the user
+
+The user: "what if just a normal 1 pole of bamboo like for just poking the bridge area", then "no twigs just straight pole". `concepts/pole.py`: one straight pole, 96 cm, 4 to 5 cm thick, hollow on top, closed by a joint at the bottom. Nothing moves in it. Idea for the four states: only the depth changes, 14 cm when planted, 47 cm when time runs out, and up again when it is pulled. The joints are the marks.
