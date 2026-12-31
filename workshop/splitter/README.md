@@ -117,3 +117,7 @@ Measures of real small jacks from shop pages: about 37 to 46 cm long, 9 to 12 cm
 ## The plain bamboo pole, waiting for the user
 
 The user: "what if just a normal 1 pole of bamboo like for just poking the bridge area", then "no twigs just straight pole". `concepts/pole.py`: one straight pole, 96 cm, 4 to 5 cm thick, hollow on top, closed by a joint at the bottom. Nothing moves in it. Idea for the four states: only the depth changes, 14 cm when planted, 47 cm when time runs out, and up again when it is pulled. The joints are the marks.
+
+## The short bamboo pole, waiting for the user
+
+The user asked how the hero can carry it out of sight, as in Valorant, then: "its not necessary to be seen on the character". So the pole is never drawn on a hero while it is carried. The reason in the story: tucked into the back of the waistband, under the shirt, and pulled out from behind the back. 96 cm is too long for that, so `pole.py OUT short` makes it 40 cm, 5 to 6 cm thick, older yellow bamboo. Suggested depth: 10 cm planted, 24 cm when time runs out, 17 cm in the picture of the pulling. Only a concept: no game mesh yet, and the clothes of the heroes are not checked.
