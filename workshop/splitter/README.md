@@ -107,3 +107,9 @@ The user: "it must have realistic parts and some revised improvised mechanism". 
 - A nail on a string goes through a hole in the pipe: one hole for shut (yellow mark), one for half way (red mark).
 - A piece of old tire stops the pole at the ground. Bottle caps rattle.
 - All parts are stiff and only turn or slide. The bars are 11 cm in every state. Hub height: shut 32.1, half 29.3, planted 24.4, wide open 17.6 cm. Forces are not worked out, only the lengths.
+
+## The jack, waiting for the user
+
+The user on the bamboo pole that opens: "it must have realistic parts and not some revised improvised mechanism". So only real objects from here on, with the parts and the movement they really have. `concepts/jack.py`: a small scissor jack, used upright in a crack of the Bridge. The screw drives foot and head apart, and that opens the crack. Nothing about the mechanism is invented: four arms of 17 cm, pin to pin, a bearing block, a nut block, one screw of fixed length, gear teeth where the arms meet. All positions follow from the opening width: 10, 15.5, 31 and 22 cm in the four pictures. The screw stays where you stop, so half of the pulling is kept without a trick.
+
+Measures of real small jacks from shop pages: about 37 to 46 cm long, 9 to 12 cm shut, 32 to 39 cm open. The crack in the pictures only shows the use. It is not part of the prop.
