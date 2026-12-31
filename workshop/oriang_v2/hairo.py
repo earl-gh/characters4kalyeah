@@ -55,7 +55,7 @@ PNT=([0,.08,.3,.52,.70,.86,1],[.45,.75,1.,.95,.74,.44,.0])      # locks of the f
 E0=(-.75,-.05,.1,.05,-.1);FK=dict(prof=PNT,split=.40,fan=.75,tip=1.5,short=(.80,1.),soft=2.)
 _F=F
 def F(q,*a,**k):      # the ends stop over the brow, so the eyes stay free when the head goes down in a run
-    return _F([(p[0],p[1]-.26*max(p[1]-370,0),*p[2:]) for p in q],*a,**k)
+    return _F([(p[0],p[1]-.13*max(p[1]-370,0),*p[2:]) for p in q],*a,**k)
 FR=[  # bangs, her right: drawn along the locks of the sheet
  F([(566,140),(440,235),(335,360),(250,480),(165,540,-5.0),(115,610,-2.2),(105,700,-.8)],2.0,.95,up=.35,seed=1,n=2,split=.62),
  F([(568,146),(450,260),(375,370),(328,470),(302,575)],1.9,.8,up=.05,seed=2,n=3,hs=E0,lift=.8,**FK),

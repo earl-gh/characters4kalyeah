@@ -100,15 +100,21 @@ import pleat
 m=np.where(is_('sash'))[0];s,q=UV[m].T;v=V[m];X_=Q['sash'];nw=KP['SA']['nw'];nu=KP['SA']['nu'];SL=float(UV[m,0].max());per=lambda x,L:(x+L/2)%L-L/2;band=lambda x,c,w_,e=.35:sm((w_-np.abs(x-c))/e+.5)
 uu=s/SL;vv=np.clip(q/23,0,1);rg=pleat.ridge(uu,vv);dp=pleat.depth(uu,vv);nb=noi(2.2,v);ns_=noi(.7,v)
 # gray with a breath of lavender; soft green bars across the folds, a thinner green line along two of them, both washed out in places
-c=np.array([137,131,131.])*(1+.035*noi(3.,v)+.03*ns_)[:,None];cr=band(per(s+.8*np.sin(q*.7)-3.4,9.2),0,.95,1.0)*(.62+.25*nb.clip(-1,1));t=pleat.t_(uu,vv);al=(band(t,.92,.10,.12)+band(t,2.9,.10,.12))*(.42+.25*nb.clip(-1,1))
-k=(1-(1-.95*cr.clip(0,1))*(1-.9*al.clip(0,1)))[:,None];c=c*(1-k)+np.array([42,78,56.])*k
-wl=np.exp(-((np.abs(per(s+.8*np.sin(q*.7)-3.4,9.2))-2.0)/.16)**2)*.22;c=c+(np.array([184,174,178.])-c)*wl[:,None]
+c=np.array([131,121,114.])*(1+.035*noi(3.,v)+.03*ns_)[:,None];cr=band(per(s+.8*np.sin(q*.7)-3.4,9.2),0,.95,1.0)*(.62+.25*nb.clip(-1,1));t=pleat.t_(uu,vv);al=(band(t,.92,.10,.12)+band(t,2.9,.10,.12))*(.42+.25*nb.clip(-1,1))
+k=(1-(1-.95*cr.clip(0,1))*(1-.9*al.clip(0,1)))[:,None];c=c*(1-k)+np.array([46,78,58.])*k
+wl=np.exp(-((np.abs(per(s+.8*np.sin(q*.7)-3.4,9.2))-2.0)/.16)**2)*.22;c=c+(np.array([176,164,158.])-c)*wl[:,None]
 va=(1-rg)**1.6*dp;hi=sm((rg-.72)/.28)*dp;c*=(1-.42*va)[:,None]*(1-va[:,None]*np.array([.0,.03,.0]));c=c+(c*1.16-c)*hi[:,None]
 fi=np.sin(t*2*np.pi*3.3+2.*np.sin(uu*9)+nb);c*=(1+.035*fi)[:,None];tw=np.sin(s*2*np.pi/.22)*np.sin(q*2*np.pi/.22);c*=(1+.03*tw)[:,None];ed=np.exp(-(np.minimum(np.abs(q),np.abs(q-23))/.35)**2);c*=(1-.14*ed)[:,None];C[m]=c;RO[m]=.95;hh[m]+=.008*tw+.03*ed+.035*fi
 # ---- trousers: dark red cotton, the roll shows its paler inner side
-m=np.where(is_('pants'))[0];v=V[m];PI=KP['PI'];vi=T[m]-of['pants'];cu=(PI['cuff'][vi]*w[m]).sum(1);c=np.array([104,25,24.])*(1+.03*noi(5,v)+.025*noi(.4,v))[:,None];k=sm((cu-.5)/.1)[:,None];c=c*(1-k)+np.array([128,38,32.])*(1+.03*noi(4,v)+.03*noi(.35,v))[:,None]*k
+m=np.where(is_('pants'))[0];v=V[m];PI=KP['PI'];vi=T[m]-of['pants'];cu=(PI['cuff'][vi]*w[m]).sum(1);c=np.array([90,19,21.])*(1+.03*noi(5,v)+.025*noi(.4,v))[:,None];k=sm((cu-.5)/.1)[:,None];c=c*(1-k)+np.array([112,33,30.])*(1+.03*noi(4,v)+.03*noi(.35,v))[:,None]*k
 sx=np.sign(v[:,0]);z=v[:,2];cx=np.interp(z,[8,39,73],[19.,12.6,7.6]);a_=np.arctan2(v[:,0]*sx-cx,-(v[:,1]-.4));sd=(a_-np.pi/2)*8.8;on_=(z<62);k=np.exp(-(sd/.09)**2)*on_;c*=(1-.30*k)[:,None];hh[m]-=.06*k;dash=lambda t:sm((np.sin(t*2*np.pi/.62)+.35)/.35);k=np.exp(-((sd-.45)/.07)**2)*dash(z)*on_*(cu<.5);c=c*(1-.6*k[:,None])+np.array([168,84,66.])*.6*k[:,None]
 for z0 in(21.4,16.4):k=np.exp(-((z-z0-.0)/.07)**2)*dash(a_*8.8)*(cu>.5)*(nr[m,2]<.7);c=c*(1-.55*k[:,None])+np.array([178,96,76.])*.55*k[:,None];hh[m]-=.05*np.exp(-((z-z0)/.14)**2)*(cu>.5)
+# long slanting folds, traced from the sheet: angle round the leg (0 front, 90 outside), height, to angle, height, half width, depth
+adg=np.degrees(a_);FO=((-62,52,8,41,1.0,1.),(-72,45,2,35.5,1.1,1.),(72,50,22,40,.9,.8),(82,34,24,29,.9,.9),(-52,31.5,14,27.5,.8,.8),(18,33.5,66,26.5,.8,.8),(118,51,172,41,1.1,.9),(-112,47,-172,38,1.1,.9),(112,35,164,29,.9,.9),(-122,33,-166,28,.9,.7),(58,45,112,37,1.0,.8),(-95,39,-60,30,.9,.7))
+sg=np.zeros(len(v));lt=np.zeros(len(v))
+for i_,(a0,z0,a1,z1,wi_,dp_) in enumerate(FO):
+    a0,a1=a0+4*sx*((i_%3)-1),a1-5*sx*((i_%2)-.5);da=((adg-a0+180)%360-180)*.150;dz=z-z0;lx=(((a1-a0+180)%360-180)*.150);lz_=z1-z0;ln=np.hypot(lx,lz_);lx,lz_=lx/ln,lz_/ln;t_=(da*lx+dz*lz_)/ln;p_=(dz*lx-da*lz_)*np.sign(lx)+.7*np.sin(np.clip(t_,0,1)*np.pi)*(1 if i_%2 else -1);tp=sm(t_/.25)*sm((1-t_)/.35);sg=np.maximum(sg,dp_*tp*np.exp(-(p_/(wi_*.62))**2));lt=np.maximum(lt,dp_*tp*np.exp(-((p_-wi_*1.25)/(wi_*.7))**2))
+fr_=(cu<.5)*1.;c*=(1-.38*sg*fr_)[:,None];c=c+(c*1.20-c)*(lt*fr_*(1-sg))[:,None];hh[m]-=.10*sg*fr_
 C[m]=c;RO[m]=.93
 # ---- to the sheet
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<14
@@ -117,7 +123,7 @@ import film as FM
 ck=is_('sash','pants','skA','skB');C=FM.wantf(C.clip(2,247),1.45)
 # folds: soft shade in the valleys of the skirts, a breath of light on the ridges
 for k_ in('skA','skB'):
-    X=Q[k_][0];S=KP['SKI'][k_[-1]];g=X[:S['R']*72].reshape(-1,72,3);r=np.hypot(g[...,0],g[...,1]+.6);f=np.fft.rfft(r,axis=1);f[:,4:]=0;d=r-np.fft.irfft(f,72,axis=1);d=np.r_[d.ravel(),np.tile(d[-1],3)][:len(X)];m=np.where(is_(k_))[0];q=(d[T[m]-of[k_]]*w[m]).sum(1);C[m]*=(1-.30*sm(-q/1.1)+.06*sm(q/1.1))[:,None]
+    X=Q[k_][0];S=KP['SKI'][k_[-1]];g=X[:S['R']*72].reshape(-1,72,3);r=np.hypot(g[...,0],g[...,1]+.6);f=np.fft.rfft(r,axis=1);f[:,4:]=0;d=r-np.fft.irfft(f,72,axis=1);d=np.r_[d.ravel(),np.tile(d[-1],3)][:len(X)];m=np.where(is_(k_))[0];q=(d[T[m]-of[k_]]*w[m]).sum(1);C[m]*=(.97-.40*sm(-q/1.1)+.06*sm(q/1.1))[:,None]
 sh=.58+.42*np.clip(ao/.85,0,1);C*=sh[:,None]*(np.array([1,1,1.])+(1-sh)[:,None]*np.array([.08,-.02,.02]));im=put(C,(120,60,40));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a2.png')
 hb=nd.gaussian_filter(put(hh,0.)[...,0],.9);yy,xx=np.mgrid[0:R,0:R];hb+=.0025*(np.sin(xx*np.pi/2)*np.sin(yy*np.pi/2))*MK
 gy,gx=np.gradient(hb);gy=-gy;TU=Z['TU'];Vv=B['V'];Tt=Z['T'];e1,e2=Vv[Tt[:,1]]-Vv[Tt[:,0]],Vv[Tt[:,2]]-Vv[Tt[:,0]];a,b=TU[:,1]-TU[:,0],TU[:,2]-TU[:,0];Dt=a[:,0]*b[:,1]-a[:,1]*b[:,0];Dt=np.where(np.abs(Dt)<1e-14,1e-14,Dt)[:,None];cu=np.linalg.norm((e1*b[:,1:2]-e2*a[:,1:2])/Dt,axis=1)/R;cv=np.linalg.norm((e2*a[:,:1]-e1*b[:,:1])/Dt,axis=1)/R;sc=put(np.c_[np.clip(cu[Z['t']],.01,1),np.clip(cv[Z['t']],.01,1)],(.05,.05))

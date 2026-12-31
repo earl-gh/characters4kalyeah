@@ -112,7 +112,9 @@ def pants():
         def put(P,pr):
             q=list(range(len(V),len(V)+m));V.extend(P*[s,1,1]);F.extend([[pr[j],pr[(j+1)%m],q[(j+1)%m],q[j]] for j in range(m)]);return q
         def wav(z,j0):      # loose cloth sinks a little: soft slanting folds, deepest behind the knee and over the cuff
-            u=.30*np.sin(2*ae+z*.36+s*.7)*sm((56-z)/8)+.42*np.exp(-((z-37)/6.)**2)*np.sin(z*1.05+ae*1.0+s)*(.55-.45*np.cos(ae+0))+.34*np.exp(-((z-26.5)/3.2)**2)*np.sin(z*1.3+2*ae+s*.5);return u
+            u=.30*np.sin(2*ae+z*.36+s*.7)*sm((56-z)/8)+.42*np.exp(-((z-37)/6.)**2)*np.sin(z*1.05+ae*1.0+s)*(.55-.45*np.cos(ae+0))+.34*np.exp(-((z-26.5)/3.2)**2)*np.sin(z*1.3+2*ae+s*.5)
+            # the cloth sinks over the cuff like on the sheet: a soft belly above it, then in under the roll. Long folds run slanting from the inner thigh to the outer knee
+            u=u+(.95+.25*np.sin(2*ae+1+s))*np.exp(-((z-27.2)/3.1)**2)-.45*np.exp(-((z-22.2)/1.2)**2);f=np.sin(z*.42+1.5*ae+.8*s);return u+.42*np.sign(f)*np.abs(f)**1.4*sm((52-z)/6)*sm((z-29)/4)
         H1=ring(52.5,0)
         for i,z in enumerate(lz):
             P=ring(z,0,wav(z,0))
