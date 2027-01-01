@@ -16,9 +16,23 @@ def skin(P,N):
     c=c*(1-(o*d)[...,None]*np.array([.36,.50,.56]));c=c*(1+(o*l)[...,None]*np.array([.07,.08,.09]))
     # the roots of the hair on the skin, soft at the edge: temple, sideburn, behind the ear, nape. So no bare skin shows between hair and ear
     yl=np.interp(z,[127.2,128.5,131,134,137,140,143],[-5.2,-6.1,-6.7,-7.2,-8.0,-9.4,-11.5])+.35*np.sin(z*5.1+y*1.3)*.5;e=(u<np.interp(z,[126,130,134,136],[11.2,11.0,11.2,12.5]))*(u>5)
-    t=sm((y-yl)/1.1)*sm((z-129.0)/1.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.2)/1.3)*sm((z-118.5)/3.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
+    t=sm((y-yl)/1.1)*sm((z-129.0)/1.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.0)/3.2)*sm((z-119.6-.7*np.cos(x*1.1)-.35*np.sin(x*4.3))/7.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
     st=1+.10*np.sin(y*9+z*2.1)*np.sin(z*.9);return c*(1-.93*t[...,None])+np.array([44,30,27.])*st[...,None]*.93*t[...,None]
 LUP=np.array([(2.62,131.48),(2.78,131.6),(3.0,131.95),(3.3,132.4),(3.6,132.84),(4.0,133.24),(4.5,133.6),(5.0,133.77),(5.5,133.82),(6.0,133.75),(6.5,133.55),(7.0,133.24),(7.5,132.92),(8.05,132.68),(8.6,132.72)])
+import os
+SHADE=np.load('shade.npy') if os.path.exists('shade.npy') else None      # light and shadow of the sheet (shademap.py)
+NECK=np.array([-.44,-.60,-.70])      # warm shadow under the chin; painto.py puts the same one on the body part of the neck
+def light(P,N,k=.95):
+    from scipy.ndimage import map_coordinates as mc
+    x,y,z=P[...,0],P[...,1],P[...,2];lx=np.interp(z,OZ,OX)-1.1;xs_=np.where(np.abs(x)<lx*.8,x,np.sign(x)*(lx*.8+lx*.2*np.tanh((np.abs(x)-lx*.8)/(lx*.2))));R=np.stack([mc(SHADE[...,i],[((142-z)*20-.5).ravel(),((xs_+14)*20-.5).ravel()],order=1,mode='nearest').reshape(x.shape) for i in range(3)],-1)
+    fr=sm((-N[...,1]+.15)/.75);side=np.array([-.17,-.24,-.26]);R=np.clip(R,[-.62,-.72,-.76],[.03,.03,.03])
+    up=sm((z-136.5)/3.);R=R*(1-.6*up[...,None]);R=R*fr[...,None]+np.maximum(R,side)*(1-fr[...,None])      # from the side the edge of the front view is no edge: calm warm skin there
+    al=sm((z-124.9)/.5)*sm((127.-z)/.5)*(1-sm((np.abs(x)-3.5)/1.5));R=np.where(R>0,R*(1-al[...,None]),R)
+    low=sm((z-118.2)/2.2);R=R*low[...,None]+NECK*(1-low)[...,None]*sm((z-105.)/12.)[...,None];bk=sm((2.-y)/5.)
+    u=np.abs(x);g=lambda cx,cz,sx,sz:np.exp(-((u-cx)/sx)**2-((z-cz)/sz)**2)
+    w=.16*g(5.4,129.9,3.2,1.5)+.09*g(0,131.6,1.3,2.0)+.05+.17*g(5.4,131.2,2.7,.55)      # the game light is strongest and coldest on cheekbone and bridge: warmer and deeper there, as on the sheet
+    R=R-(w*fr*low)[...,None]*np.array([.75,1.05,1.35])
+    return np.exp(k*R*bk[...,None])
 def face(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];u=np.abs(x);b=skin(P,N);f=samp(FP,x,z);ho=np.interp(z,OZ,OX)
     w=sm((ho-.9-u)/2.2)*sm((z-119.9)/1.6)*np.maximum(sm((-N[...,1]-.10)/.35),sm((6-u)/1.)*sm((z-122.5)/1)*sm((130.5-z)/1))*(y<-6)
@@ -37,6 +51,11 @@ def face(P,N):
     for cx,cz in((4.75,124.95),(-4.25,124.42),(5.2,125.15),(-4.7,124.62)):c=c*(1-np.exp(-((x-cx)/.55)**2-((z-cz)/.22)**2)[...,None]*(y<-8)[...,None]*np.array([.14,.24,.26]))      # the thin edge of skin under the corner of the mouth takes no bright line
     # no light band above the lip: in this zone the sheet may only be darker than plain skin, never lighter
     ml=np.interp(x,[-5.2,-4.3,0,2.5,4.9,5.8],[124.7,124.5,124.0,124.25,125.05,125.3]);m=(sm((z-ml)/.18)*sm((129.6-z)/3.2)*(1-sm((u-4.2)/4.2))*(y<-8))[...,None];lim=b*(1-.025*np.exp(-((z-125.45)/.55)**2)[...,None]*(1-sm((u-2.5)/2.5))[...,None]*np.array([1,1.2,1.3]));d=lim-c;c=c+np.minimum(d,0)*m*(1-sm((z-126.7)/.5)*(1-sm((u-2.5)/.9)))[...,None]
+    if SHADE is not None:
+        # the game light fills the painted shadows: what is darker than skin gets its full depth back (sides of the nose, lips, lids, brows), not at the corners of the mouth
+        t=np.clip(c/np.maximum(b,1),.3,1);cn=np.zeros(x.shape)
+        for cx,cz in((5.1,125.2),(-4.5,124.7)):cn=np.maximum(cn,np.exp(-(((x-cx)/1.15)**2+((z-cz)/.9)**2)**1.5))
+        up_=sm((z-np.interp(x,[-4.3,0,2.5,4.9],[124.45,123.95,124.2,125.0]))/.15)*sm((125.9-z)/.4)*(u<4.6);e=(.34+.20*up_)*(y<-7)*(1-cn);c=c*t**e[...,None]*light(P,N)
     # lash line of the sheet, thin at the nose, thicker to the outside
     s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(LUP,axis=0),axis=1))];s/=s[-1];q=np.linspace(0,1,160);Q=np.c_[np.interp(q,s,LUP[:,0]),np.interp(q,s,LUP[:,1])+.05];d,i=cKDTree(Q).query(np.stack([u,z],-1));wd=np.interp(q[i],[0,.08,.35,.75,.93,1],[.02,.07,.16,.27,.22,.03]);k=sm((wd-d)/.16+.5)*(y<-6)*.88
     return c*(1-k[...,None])+np.array([60,31,24.])*k[...,None]

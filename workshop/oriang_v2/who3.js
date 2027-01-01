@@ -1,0 +1,2 @@
+const d='./site/';for(const f of['core','narda','oriang'])require(d+f+'.js');const N=require(d+'oriang.json'),H=new OriangHero(N),V=H.V0||H.V,V1=H.V,T=H.T,pt=N.part;let n=0;
+for(let t=0;t<T.length;t+=3){const q=[T[t],T[t+1],T[t+2]];if(!/^(chest|head)$/.test(pt[q[0]]))continue;const c=e=>q.reduce((a,i)=>a+V[i*3+e],0)/3;if(Math.abs(c(0))<2&&c(1)>2&&c(2)>110&&c(2)<118){n++;console.log(pt[q[0]],q.join(),q.map(i=>[0,1,2].map(e=>V[i*3+e].toFixed(1)).join('/')+(H.cov&&H.cov[i]?'C':'-')+'>'+[0,1,2].map(e=>V1[i*3+e].toFixed(1)).join('/')).join('  '))}}

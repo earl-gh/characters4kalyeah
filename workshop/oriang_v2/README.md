@@ -33,3 +33,14 @@ Tools: `ceph.py` (side view in numbers, all finished heroes against her), `pfc.p
 - Sharp jaw: the front outline was right, the skin fell back too fast towards the jaw corner. Only the rim is filled.
 - Bald places: sideburn and temple hair in one piece with the fringe, a lock that rests on the ear, hair right behind it, and the roots painted on the skin.
 - Do not trust one side view. Check numbers, silhouette, close up and game light, each time.
+
+## Shading of the face: why it looked like chalk
+
+An early step took the light and shadow out of the sheet and kept only the flat color. `shade.py` compares the sheet with the game view at 21 places, `shademap.py` takes the missing light and shadow back from the sheet (soft, the same left and right, without eyes, brows and hair) and `headpaint.light` puts it on.
+
+- Keep the sheet's shadow: edge of the face, sides of the nose, under the lower lip, under the chin and on the neck.
+- The game light is cold. Cheekbone and nose bridge need a warmer, deeper base color, or the shine reads as white powder.
+- Shine is a soft spot on nose tip and lower lip, never on the edge where the lips meet.
+- From the side, do not use the dark rim of the front view. It becomes a stripe on the cheek.
+- Arms and feet follow the new tone of the face.
+- The last ring of the neck exists twice, on the head and on the body. Both must keep the same bones and must not be pulled under the shirt, or the neck opens when the character bends forward.
