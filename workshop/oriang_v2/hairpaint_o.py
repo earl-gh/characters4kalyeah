@@ -1,7 +1,7 @@
 """the paint of Oriang's hair: the same strokes twice, once in soft black and once in copper, and a ragged border between them. The bangs turn copper along each lock, the rest by height: early at the sides, late in the middle of the back"""
 from hairsculpt import *
 import trimesh
-BLACKO=((16,18,21),(28,31,35),(62,68,73),(44,49,54),(11,13,15),(12,13,15));COPPER=((48,29,18),(92,53,26),(158,93,44),(160,87,38),(32,20,14),(29,19,13))
+BLACKO=((16,18,21),(28,31,35),(62,68,73),(44,49,54),(11,13,15),(12,13,15));COPPER=((48,27,18),(92,49,26),(158,86,43),(160,80,37),(32,19,14),(29,18,13))
 def go(O):
     S=pickle.load(open(O+'_S.pkl','rb'));v,f=pickle.load(open(O+'_lo.pkl','rb'));SZ=int(os.environ.get('SIZE',2048));
     # the long locks are masses too: own strokes, own shine, own copper
