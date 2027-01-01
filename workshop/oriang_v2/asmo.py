@@ -201,7 +201,7 @@ for q in 'lr':x=np.where(BS['VP']==pn.index('arm_'+q))[0];im_['arm_'+q]=(x,np.ar
 for nm_ in('knee','elbow'):
     for q in 'lr':
         z=np.load('../n43/bend.npz')[f'{nm_}_{q}'];p='leg' if nm_=='knee' else 'arm_'+q;bi,nw=im_[p];M=MP[('calf_' if nm_=='knee' else 'lowerarm_')+q][2];dd=np.zeros((len(P[p][0]),3));ok=nw>=0;dd[nw[ok]]=z[bi[ok]]@M.T;i=np.where(np.abs(dd).max(1)>.01)[0];D['shape'][f'{nm_}_{q}']=dict(i=(i+of[p]).tolist(),d=np.round(dd[i],3).ravel().tolist())
-part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['cloth'];part[off[a]:off[a+1]]=np.array(BODY)[VPb[G[a][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';D['part']=part.tolist()
+part=np.empty(off[-1],object);part[:]='prop';part[:off[1]]=np.array(BODY)[VPb[G[0][1]['id']]];a=gi['cloth'];part[off[a]:off[a+1]]=np.array(BODY)[VPb[G[a][1]['id']]];a=gi['hair'];part[off[a]:off[a+1]]='hair';part[off[gi['rope']]:off[gi['rope']+1]]='rope';D['part']=part.tolist();D['ropeid']=[int(q) for q in G[gi['rope']][1]['id']]
 D['nt']=int(NT);D['hair']={c:[dict(p=list(map(float,p)),w=[1.,0,0,0]) for p in CHN[c]] for c in 'lbr'}
 # rope ends lie on the shirt
 D['K']['toe']=[[9.2,-.3],[8.9,-1.35],[7.9,-1.85],[2,-1.95],[9.0,.15],[3,1.7]];D['K']['ank']=[28,50,26,10,10,62,16];D['col']=[];D['of']={k:[int(of[k]),len(P[k][0])] for k in BODY};D['sk']={k:dict(R=Q['SKI'][k]['R'],C=Q['SKI'][k]['C']) for k in 'AB'};B_=Q['BAG'];D['bagb']=dict(c=B_['cen'].tolist(),R=np.asarray(B_['R']).ravel().tolist(),size=list(B_['size']),AF=B_['AF'].tolist(),AB=B_['AB'].tolist(),n=B_['n']);D['cuffz']=23.2
@@ -214,6 +214,7 @@ for k in range(8):
         else:
             a=k*np.pi/4;d=np.array([np.sin(a),-np.cos(a)]);c=sB[np.abs(sB[:,2]-z)<1.5];x=(c[:,:2]-[0,-.6]);j=np.argmax((x@d)/np.maximum(np.linalg.norm(x,axis=1),1e-6));hull.append(np.array([*(d*np.linalg.norm(x[j])+[0,-.6]),float(z)]))
 hull=np.array(hull);a_,b_=torsoW(hull,.0,1.);D['hull']=dict(p=hull.round(3).tolist(),wi=a_.tolist(),ww=b_.round(4).tolist())
+vz_=cat('v')[:,2];sk_=np.isin(np.array([str(q) for q in D['part']]),['skA','skB','skirt']);hd_=(sk_&(vz_>73.9))[T].all(1);T=T.copy();T[hd_]=T[hd_][:,:1];print('top band of the skirts under the shirt, not drawn:',int(hd_.sum()))      # always covered by the shirt
 D.update(n=int(off[-1]),nb=int(off[1]),v=b64(cat('v').astype('f4')),nn=b64(cat('n').astype('f4')),uv=b64(cat('uv').astype('f4')),src=b64(cat('src').astype('i4')),T=b64(T.astype('u2')),wi=b64(cat('wi').astype('u1')),ww=b64(cat('ww').astype('f4')),grp=grp);assert off[-1]<65536
 # it is dim inside the clothes: the shirt has a real inner layer (shade), everything else shows its back (inside)
 pa_=np.array([str(p) for p in D['part']]);sr_=cat('src').astype(int);hid=np.isin(pa_,['tank','psl_l','psl_r','pcol','skA','skB','pants','sash']);D['inside']=[[int(i),.45] for i in np.where(hid)[0]]

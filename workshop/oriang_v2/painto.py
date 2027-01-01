@@ -99,7 +99,21 @@ F9=np.clip(F9,-.6,.6)*.8
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
 AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
-cav=np.clip(-F9[:,0]/.35,0,1);C*=(sh*(1-.27*cav))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
+cav=np.clip(-F9[:,0]/.30,0,1);ridge_=np.clip(F9[:,0]/.35,0,1)
+# valleys and backs of the real folds: how far the cloth lies under or over its own smooth form
+def relief(nm_,it,wd):
+    i0=of[nm_];X=B['V'][i0:i0+len(KP['P'][nm_][0])];F_=np.asarray(KP['P'][nm_][1]);import scipy.sparse as sp;e=np.r_[F_[:,[0,1]],F_[:,[1,2]],F_[:,[2,3]],F_[:,[3,0]]];e=np.r_[e,e[:,::-1]];A_=sp.coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),(len(X),)*2).tocsr();A_.data[:]=1;A_=sp.diags(1/np.maximum(np.asarray(A_.sum(1)).ravel(),1))@A_;Y=X.copy()
+    for _ in range(it):Y=.4*Y+.6*(A_@Y)
+    m=np.where(is_(nm_))[0];ti=T[m]-i0;ok=(ti>=0).all(1)&(ti<len(X)).all(1);ti=np.where(ok[:,None],ti,0);D=X-Y;d=(D[ti]*w[m][...,None]).sum(1);return m,np.where(ok,(d*nr[m]).sum(1),0)/wd
+for s_ in('psl_l','psl_r'):m,q=relief(s_,14,.45);C[m]*=(1-.55*sm(-q)+.30*sm(q))[:,None]
+# long soft creases of the shirt, traced from the sheet (cm round the body from the front middle, height): pulls from the armpits, slack that slants down to the hem. A soft dark line with a light edge beside it
+m=np.where(is_('tank'))[0];v=V[m];p=np.c_[A[m]*14.5,v[:,2]];PR_=2*np.pi*14.5;H2=PR_/2;cr=np.zeros(len(m));lg=np.zeros(len(m))
+CR=[(-17,97,-9,81,.55,.8,1.2),(-14.5,103,-7,86,.5,.6,1.),(-20,88,-4,80.4,.5,.9,-1.),(-19,84,2,80,.45,.7,-.8),(-20,77,0,73.6,.5,1.,-.8),(-12,76.6,8,72.8,.45,.8,-.7),(17,98,11,82,.55,.7,-1.),(20,86,7,80.6,.5,.7,.8),(19,77,6,73.4,.45,.8,.6),(-4,104,-1.5,90,.45,.35,.6),(5,102,3.5,88,.45,.35,-.6)]
+CR+=[(H2-x0*s_,z0,H2-x1*s_,z1,w_,d_,b_*s_) for s_ in(1,) for x0,z0,x1,z1,w_,d_,b_ in CR]
+for x0,z0,x1,z1,w_,d_,b_ in CR:
+    qx=p[:,0]-x0;qx=(qx+PR_/2)%PR_-PR_/2;dx=x1-x0;dz=z1-z0;L_=np.hypot(dx,dz);dx,dz=dx/L_,dz/L_;t_=(qx*dx+(p[:,1]-z0)*dz)/L_;s_=(p[:,1]-z0)*dx-qx*dz-b_*4*t_*(1-t_);s_=s_*np.sign(dx);tp=sm(t_/.3)*sm((1-t_)/.45)*d_;cr=np.maximum(cr,tp*np.exp(-(s_/(w_*(.5+1.3*np.clip(t_,0,1))))**2));lg=np.maximum(lg,tp*np.exp(-((s_-1.5*w_)/(w_*1.1))**2))
+off_=(1-sm((1.6-np.abs(v[:,2]-78.3))/.8));C[m]*=1-(cr*off_)[:,None]*np.array([.20,.25,.30]);C[m]=C[m]*(1+.07*(lg*(1-cr)*off_))[:,None]
+C=C*(1+.05*ridge_)[:,None];C*=(sh*(1-.36*cav*(~is_('tank'))-.12*cav*is_('tank')))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
 for cx,cz in((4.95,125.10),(-4.15,124.62)):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
     S=np.sign(cx);q=is_('head')&(V[:,1]<-8.5);dx=(V[:,0]-cx)*S;d=np.hypot(dx+.1,(V[:,2]-cz-.05)/1.1);ring=q&(d>1.9)&(d<2.5)&(dx>.4);cs=np.median(C[ring],axis=0);lip=np.hypot(np.minimum(dx+.55,0),0*dx)
     g=(q*sm((2.1-d)/1.1)*sm((dx+1.35)/.8))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]

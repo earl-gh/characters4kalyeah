@@ -103,7 +103,7 @@ uu=s/SL;vv=np.clip(q/23,0,1);rg=pleat.ridge(uu,vv);dp=pleat.depth(uu,vv);nb=noi(
 c=np.array([131,121,114.])*(1+.035*noi(3.,v)+.03*ns_)[:,None];cr=band(per(s+.8*np.sin(q*.7)-3.4,9.2),0,.95,1.0)*(.62+.25*nb.clip(-1,1));t=pleat.t_(uu,vv);al=(band(t,.92,.10,.12)+band(t,2.9,.10,.12))*(.42+.25*nb.clip(-1,1))
 k=(1-(1-.95*cr.clip(0,1))*(1-.9*al.clip(0,1)))[:,None];c=c*(1-k)+np.array([46,78,58.])*k
 wl=np.exp(-((np.abs(per(s+.8*np.sin(q*.7)-3.4,9.2))-2.0)/.16)**2)*.22;c=c+(np.array([176,164,158.])-c)*wl[:,None]
-va=(1-rg)**1.6*dp;hi=sm((rg-.72)/.28)*dp;c*=(1-.42*va)[:,None]*(1-va[:,None]*np.array([.0,.03,.0]));c=c+(c*1.16-c)*hi[:,None]
+va=(1-rg)**1.6*dp;hi=sm((rg-.72)/.28)*dp;c*=(1-.60*va)[:,None]*(1-va[:,None]*np.array([.0,.03,.0]));c=c+(c*1.26-c)*hi[:,None]
 fi=np.sin(t*2*np.pi*3.3+2.*np.sin(uu*9)+nb);c*=(1+.035*fi)[:,None];tw=np.sin(s*2*np.pi/.22)*np.sin(q*2*np.pi/.22);c*=(1+.03*tw)[:,None];ed=np.exp(-(np.minimum(np.abs(q),np.abs(q-23))/.35)**2);c*=(1-.14*ed)[:,None];C[m]=c;RO[m]=.95;hh[m]+=.008*tw+.03*ed+.035*fi
 # ---- trousers: dark red cotton, the roll shows its paler inner side
 m=np.where(is_('pants'))[0];v=V[m];PI=KP['PI'];vi=T[m]-of['pants'];cu=(PI['cuff'][vi]*w[m]).sum(1);c=np.array([90,19,21.])*(1+.03*noi(5,v)+.025*noi(.4,v))[:,None];k=sm((cu-.5)/.1)[:,None];c=c*(1-k)+np.array([112,33,30.])*(1+.03*noi(4,v)+.03*noi(.35,v))[:,None]*k
@@ -123,7 +123,7 @@ import film as FM
 ck=is_('sash','pants','skA','skB');C=FM.wantf(C.clip(2,247),1.45)
 # folds: soft shade in the valleys of the skirts, a breath of light on the ridges
 for k_ in('skA','skB'):
-    X=Q[k_][0];S=KP['SKI'][k_[-1]];g=X[:S['R']*72].reshape(-1,72,3);r=np.hypot(g[...,0],g[...,1]+.6);f=np.fft.rfft(r,axis=1);f[:,4:]=0;d=r-np.fft.irfft(f,72,axis=1);d=np.r_[d.ravel(),np.tile(d[-1],3)][:len(X)];m=np.where(is_(k_))[0];q=(d[T[m]-of[k_]]*w[m]).sum(1);C[m]*=(.97-.40*sm(-q/1.1)+.06*sm(q/1.1))[:,None]
+    X=Q[k_][0];S=KP['SKI'][k_[-1]];g=X[:S['R']*72].reshape(-1,72,3);r=np.hypot(g[...,0],g[...,1]+.6);f=np.fft.rfft(r,axis=1);f[:,4:]=0;d=r-np.fft.irfft(f,72,axis=1);d=np.r_[d.ravel(),np.tile(d[-1],3)][:len(X)];m=np.where(is_(k_))[0];q=(d[T[m]-of[k_]]*w[m]).sum(1);va=sm((-q-.40)/1.15);C[m]*=(1.+.10*sm(q/.9))[:,None]*(1-va[:,None]*np.array([.46,.56,.60]))
 sh=.58+.42*np.clip(ao/.85,0,1);C*=sh[:,None]*(np.array([1,1,1.])+(1-sh)[:,None]*np.array([.08,-.02,.02]));im=put(C,(120,60,40));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a2.png')
 hb=nd.gaussian_filter(put(hh,0.)[...,0],.9);yy,xx=np.mgrid[0:R,0:R];hb+=.0025*(np.sin(xx*np.pi/2)*np.sin(yy*np.pi/2))*MK
 gy,gx=np.gradient(hb);gy=-gy;TU=Z['TU'];Vv=B['V'];Tt=Z['T'];e1,e2=Vv[Tt[:,1]]-Vv[Tt[:,0]],Vv[Tt[:,2]]-Vv[Tt[:,0]];a,b=TU[:,1]-TU[:,0],TU[:,2]-TU[:,0];Dt=a[:,0]*b[:,1]-a[:,1]*b[:,0];Dt=np.where(np.abs(Dt)<1e-14,1e-14,Dt)[:,None];cu=np.linalg.norm((e1*b[:,1:2]-e2*a[:,1:2])/Dt,axis=1)/R;cv=np.linalg.norm((e2*a[:,:1]-e1*b[:,:1])/Dt,axis=1)/R;sc=put(np.c_[np.clip(cu[Z['t']],.01,1),np.clip(cv[Z['t']],.01,1)],(.05,.05))

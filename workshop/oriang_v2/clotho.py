@@ -83,9 +83,14 @@ def folds(V,F,lab):
     for (x0,z0,x1,z1,w,h) in((-13.0,104,-8.0,80,1.1,.30),(-9.5,101,-3.5,82,.9,.22),(12.6,103,10.5,84,1.0,.26),(-11.5,83,-2.0,76.5,.9,.30),(9.5,82.5,1.5,76,.9,.26),(-6.5,79,4.5,74.6,.8,.22)):
         d=np.array([x1-x0,z1-z0]);L_=np.linalg.norm(d);d=d/L_;p=np.stack([x-x0,z-z0],1);t=p@d/L_;c=p@np.array([-d[1],d[0]])-1.6*np.sin(np.pi*np.clip(t,0,1))
         o+=g*h*(np.exp(-(c/w)**2)-.5*np.exp(-((c-1.5*w)/w)**2))*sm(t/.2)*sm((1-t)/.35)*fr
+    o+=g*(.55*np.exp(-((z-74.6)/1.7)**2)+.12*np.exp(-((z-82.6)/2.4)**2)-.45*np.exp(-((z-71.0)/.9)**2))
+    sd=1.*(V[:,1]>=CY);xx=np.where(sd>0,-x,x)
+    for (x0,z0,x1,z1,w,h) in((-13.5,86.5,0,80.5,.75,.42),(-13.8,82.8,3.5,75.2,.75,.50),(-12.0,78.0,7.,73.6,.65,.36),(12.5,85.5,2.,80.,.75,.36),(12.5,79.,4.,74.2,.7,.36)):
+        d=np.array([x1-x0,z1-z0]);L_=np.linalg.norm(d);d=d/L_;p=np.stack([xx-x0,z-z0],1);t=p@d/L_;c=p@np.array([-d[1],d[0]])+1.1*np.sin(np.pi*np.clip(t,0,1));o+=g*h*(np.exp(-(c/w)**2)-.6*np.exp(-((c-1.6*w)/w)**2))*sm(t/.2)*sm((1-t)/.35)
+    pk=(1-sm((np.abs(z-(78.2+.3*np.cos(a)))-.95)/1.9))*g;o=o*(1-pk)-.12*pk      # the cord draws the cloth in, no fold runs over it
     U=V.copy()
     for q in 'lr':
-        u=nz(H['lowerarm_'+q]-H['upperarm_'+q]);t=(V-H['upperarm_'+q])@u;s=1 if q=='l' else -1;m=np.isin(lab,['sleeve'])&(V[:,0]*s>0);o+=m*.22*np.sin(t*1.25+V[:,1]*.35+(.9 if s>0 else 0))*sm((12.2-t)/2)
+        u=nz(H['lowerarm_'+q]-H['upperarm_'+q]);t=(V-H['upperarm_'+q])@u;s=1 if q=='l' else -1;m=np.isin(lab,['sleeve'])&(V[:,0]*s>0);o+=m*.22*np.sin(t*1.25+V[:,1]*.35+(.9 if s>0 else 0))*sm((12.2-t)/2)+.30*m*sm((t-10.6)/.5);o+=.30*np.isin(lab,['cuff'])*(V[:,0]*s>0)
     return U+n*o[:,None]
 # ---------------------------------------------------------------- trousers
 def pants():
@@ -138,11 +143,11 @@ PH=np.cumsum(np.r_[0,1+.30*np.sin(np.arange(NC)*2*np.pi*3/NC+.7)+.22*np.sin(np.a
 def skirt(w):
     """gathered at the waist under the shirt, folds open downward. Both layers share their columns and their folds, so they lie in each other"""
     z=SKZ[w];a=np.arange(NC)*2*np.pi/NC;R=len(z);t=(76-z)/35.4
-    if w=='A':f,b,s=(np.interp(-z,[-76,-73,-68,-62,-56,-53],v) for v in([12.6,13.2,14.7,16.4,18.1,19.0],[11.6,12.3,13.9,15.8,17.8,18.8],[13.9,14.6,16.6,18.9,21.0,21.9]))
-    else:f,b,s=(np.interp(-z,[-76,-73,-68,-62,-56,-53,-47,-40.6],v) for v in([12.0,12.4,13.3,14.4,15.6,16.2,17.5,18.8],[11.0,11.5,12.5,13.8,15.3,16.1,17.8,19.4],[13.3,13.8,15.2,16.8,18.5,19.4,21.4,23.2]))
-    am=np.interp(-z,[-76,-72,-60,-40],[.12,.35,1.0,1.55])*(1.0 if w=='A' else .9);X=np.zeros((R,NC,3))
+    if w=='A':f,b,s=(np.interp(-z,[-76,-73,-68,-62,-56,-53],v) for v in([10.9,12.7,15.1,16.8,18.3,19.1],[9.9,11.5,13.9,15.8,17.8,18.8],[12.0,13.8,16.6,18.9,21.0,21.9]))
+    else:f,b,s=(np.interp(-z,[-76,-73,-68,-62,-56,-53,-47,-40.6],v) for v in([10.5,12.0,13.8,14.9,15.9,16.4,17.6,18.8],[9.5,10.9,12.5,13.8,15.3,16.1,17.8,19.4],[11.6,13.0,15.2,16.8,18.5,19.4,21.4,23.2]))
+    am=np.interp(-z,[-76,-72,-60,-40],[.15,.60,1.35,1.80])*(1.0 if w=='A' else .9);X=np.zeros((R,NC,3))
     for r in range(R):
-        fo=np.cos(11*PH[:-1]);fo=np.sign(fo)*np.abs(fo)**.85+.35*np.cos(5*PH[:-1]+1.3);q=sup(a,f[r],b[r],s[r],2.1)+am[r]*fo;X[r]=np.c_[np.sin(a)*q,-.6-np.cos(a)*q,np.full(NC,z[r])+(-.55*np.cos(3*a+.8)-.35*fo)*t[r]*(1 if w=='B' else 1.4)]
+        fo=np.cos(11*PH[:-1]);fo=np.where(fo>0,.72*np.abs(fo)**.7,-1.25*np.abs(fo)**1.25)+.30*np.cos(5*PH[:-1]+1.3);q=sup(a,f[r],b[r],s[r],2.1)+am[r]*fo;X[r]=np.c_[np.sin(a)*q,-.6-np.cos(a)*q,np.full(NC,z[r])+(-.55*np.cos(3*a+.8)-.35*fo)*t[r]*(1 if w=='B' else 1.4)]
     V=X.reshape(-1,3);F=grid_f(R,NC)
     st=np.r_[0,np.cumsum(np.linalg.norm(np.diff(X,axis=0),axis=2).mean(1))];cl_=np.linalg.norm(np.roll(X[-1],-1,0)-X[-1],axis=1);u=np.r_[0,np.cumsum(cl_)];U=grid_uv(R,NC,u,-st)
     # the hem turns in: a real edge and a little lining
@@ -201,7 +206,7 @@ def rope(S):
     def add(C,r,cl=False):V,F=tube(np.array(C),r,8,cl);FF.append(F+sum(len(v) for v in VV));VV.append(V);UU.append(tubeuv(len(C),8,(60 if cl and len(C)==n else 4.2*len(C)/12)))
     add(c,.58,True);k0=on(np.array(-.10),np.array(78.3),.75);t=np.linspace(0,2*np.pi,20,False);add(np.c_[1.05*np.cos(t),0*t-.12*np.cos(2*t),.8*np.sin(t)]+k0,.44,True)
     for s,l,b in((1,5.6,1.3),(-1,4.8,-1.5)):
-        t=np.linspace(0,1,12);C=np.c_[b*t**.8+.45*s,0*t-.3,-l*t]+k0;ot=on(np.arctan2(C[:,0],-(C[:,1]-CY)),C[:,2],.62);C[:,1]=np.minimum(ot[:,1],k0[1]+.2);add(C,np.r_[np.full(9,.36),.52,.52,.42])
+        t=np.linspace(0,1,12);C=np.c_[b*t**.8+.45*s,0*t-.3,-l*t]+k0;ot=on(np.arctan2(C[:,0],-(C[:,1]-CY)),C[:,2],1.05+1.05*np.exp(-((C[:,2]-74.4)/2.)**2));C[:,1]=np.minimum(ot[:,1],k0[1]+.2);add(C,np.r_[np.full(9,.36),.52,.52,.42])
     V=np.concatenate(VV);F=np.concatenate(FF);return V,F,*torsoW(V,0,1.),np.concatenate(UU),c
 def show(P,fn,only=None):
     from mj import out

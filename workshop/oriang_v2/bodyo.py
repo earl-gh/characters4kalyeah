@@ -57,7 +57,7 @@ def psleeve(q,A):
         c=np.array([np.interp(t,tt,C[:,k]) for k in range(3)]);u=nz(np.array([np.interp(t,tt,TG[:,k]) for k in range(3)]));e2=nz(np.cross([0,1,0],u));e2*=np.sign(e2[2]);e3=np.cross(u,e2);e3*=np.sign(e3[1]);D=np.outer(np.cos(th),e2)+np.outer(np.sin(th),e3)
         r=ray(AV,AT,np.tile(c,(n,1)),D,'far');r=np.where(np.isfinite(r)&(r<9),r,np.nan);r=np.where(np.isfinite(r),r,np.nanmean(r) if np.isfinite(r).any() else 4.4);f=np.fft.rfft(r);f[4:]=0;r=np.fft.irfft(f,n)
         x=t-.055*np.cos(th+.5*s)-.02*np.sin(2*th+1.);b=sm((x-.62)/.3);fo=np.sin(2*np.pi*(x-.4)/.128+.9*np.sin(th*1+.7*s)+.5*np.sin(2*th+2*s))
-        lo=.75*(1-.25*b)+b*(.42+.52*np.sign(fo)*np.abs(fo)**.8+.16*np.sin(3*th+t*20))
+        lo=.75*(1-.25*b)+b*(.50+.68*np.where(fo>0,np.abs(fo)**.6,-np.abs(fo)**1.3)+.16*np.sin(3*th+t*20))
         e=sm((t-1.09)/.08);lo=lo*(1-e)+.42*e;rows.append(c+D*(r+lo)[:,None]);cs.append(r)
     c_,D_=c,D
     rows.append(c+D*(r+.10)[:,None]+u*.12);rows.append(c+D*(r+.04)[:,None]-u*.7);F=grid_f(len(rows),n);V=np.concatenate(rows);k=(np.cross(V[F[:,2]]-V[F[:,0]],V[F[:,3]]-V[F[:,1]])*(V[F].mean(1)-np.repeat([np.mean(r_,0) for r_ in rows[:-1]],n,0))).sum(1)
