@@ -103,6 +103,15 @@ if __name__=='__main__':
     for _ in range(2):up=np.maximum(up,.5*up+.5*(G@up))
     A_[0]=sv+nn*up[:,None];P['sash']=tuple(A_);print('sash lifted',up.max().round(2))
     BW=wp(BV);P['bag']=(BW,BF,np.tile([IX['bag_root'],0,0,0],(len(BW),1)),np.tile([1.,0,0,0],(len(BW),1)),BU);Q['BAG']=dict(cen=cen,R=Rb,tag=BT,AF=AF_,AB=AB,size=(W_,H_,D_),X=X,N=Nn,n=n)
+    # the trousers stay inside both skirts at rest too: in the deep valleys of the folds they give way
+    V=P['pants'][0].copy();c=np.array([0,-.6]);ang=lambda p:np.arctan2(p[:,0]-c[0],-(p[:,1]-c[1]));rad=lambda p:np.hypot(p[:,0]-c[0],p[:,1]-c[1]);lim=np.full(len(V),1e9);n_=len(V)
+    for k in('skB','skA'):
+        S=P[k][0];sa,sr=ang(S),rad(S);lo=S[:,2].min()-.6
+        for i in range(n_):
+            if V[i,2]<lo:continue
+            d=np.abs(np.angle(np.exp(1j*(sa-ang(V[i:i+1])[0]))))*sr;m=(d<1.1)&(np.abs(S[:,2]-V[i,2])<2.2)
+            if m.any():lim[i]=min(lim[i],sr[m].min()-.45)
+    r=rad(V);f=np.minimum(1,lim/r);print('trousers moved in under the skirts:',int((f<1).sum()),'points, most %.2f cm'%((1-f)*r).max());V[:,:2]=c+(V[:,:2]-c)*f[:,None];P['pants']=(V,)+tuple(P['pants'][1:])
     pickle.dump(Q,open('parts.pkl','wb'));P['head']=(Q['HV'],HD['F']);show(P,'c1.json')
     # places at the hip: bag against pouch
     sys.path.append('../n43');import bag as BG;g=BG.hang(P['rope'][0],float((P['rope'][0][:,1].min()+P['rope'][0][:,1].max())/2),-66.);d=cKDTree(BW).query(g['v'])[0];print('air between pouch and bag',d.min().round(2));from mj import out
