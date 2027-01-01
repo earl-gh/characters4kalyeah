@@ -51,10 +51,13 @@ def S_(P,w,h=None,hs=H0,up=0.,**k):
     if len(P[0])==1:
         a=nz(pt(P[0][0])-C0);b=nz(sp(*P[1])-C0);w_=np.arccos(a@b);X=[nz(np.sin((1-e)*w_)*a+np.sin(e*w_)*b) for e in (.33,.66)];P=[P[0]]+[('d',x) for x in X]+list(P[1:])
     v=hv(hs,up,len(P));return mk([C0+p[1]*(env(p[1])+v[i]) if p[0]=='d' else pt(p[0],v[i]) if len(p)==1 else V(*p) if len(p)==3 else sp(*p,v[i]) for i,p in enumerate(P)],w,h,k)
-PNT=([0,.08,.3,.52,.70,.86,1],[.45,.75,1.,.95,.74,.44,.0])      # locks of the fringe end in a point
+PNT=([0,.08,.3,.50,.66,.82,1],[.45,.75,1.,.90,.58,.26,.0])      # locks of the fringe end in a point
 E0=(-.75,-.05,.1,.05,-.1);FK=dict(prof=PNT,split=.34,fan=.95,tip=1.9,short=(.78,1.),soft=2.)
 _F=F
-def F(q,*a,**k):      # the ends stop over the brow, so the eyes stay free when the head goes down in a run
+def cut(q,t):      # only the root part of a lock: the fringe you see is made of the long locks of hairwisp.py, this is the hair under it
+    q=[np.array(p[:2],float) for p in q];l=np.r_[0,np.cumsum([np.linalg.norm(b-a) for a,b in zip(q,q[1:])])];u=np.linspace(0,l[-1]*t,5);return [tuple(np.interp(x,l,[p[i] for p in q]) for i in(0,1)) for x in u]
+def F(q,*a,**k):
+    if k.get('prof') is PNT:q=cut(q,.60);k={**k,'tip':.5}      # the ends stop over the brow, so the eyes stay free when the head goes down in a run
     return _F([(p[0],p[1]-.13*max(p[1]-370,0),*p[2:]) for p in q],*a,**k)
 FR=[  # bangs, her right: drawn along the locks of the sheet
  F([(566,140),(440,235),(335,360),(250,480),(165,540,-5.0),(115,610,-2.2),(105,700,-.8)],2.0,.95,up=.35,seed=1,n=2,split=.62),
@@ -69,9 +72,6 @@ FR=[  # bangs, her right: drawn along the locks of the sheet
  F([(592,146),(690,240),(765,345),(815,432),(852,522)],1.5,.55,up=.05,seed=13,n=4,hs=E0,lift=.45,**FK),
  F([(594,143),(710,240),(805,355),(880,455),(950,512,-6.4),(1002,478,-5.8)],1.9,.9,up=.45,seed=9,n=3,split=.6),
  F([(596,140),(760,215),(880,330),(950,420),(1012,510,-4.2),(1040,600,-1.6)],2.1,.95,up=.05,seed=10,n=2),
- F([(571,152),(530,250),(492,340),(452,405),(392,462)],.7,.38,up=.45,seed=14,n=2,hs=E0,lift=.55,**FK),
- F([(569,148),(470,250),(412,350),(352,430),(262,512)],.8,.42,up=.45,seed=15,n=2,hs=E0,lift=.55,**FK),
- F([(590,150),(680,258),(735,355),(788,430),(880,512)],.8,.42,up=.4,seed=16,n=2,hs=E0,lift=.55,**FK),
 ]
 def side(g,y,z):
     q=_HV;z=min(z,133.6);m=(np.abs(q[:,1]-y)<1.1)&(np.abs(q[:,2]-z)<1.3)&(q[:,0]*g>0);return g*float(np.abs(q[m,0]).max())
@@ -92,12 +92,11 @@ CURL+=[mk([V(*p) for p in P],.95,.45,dict(EB,seed=q,out=(g,-.35,0.))) for g,q,P 
 SI=[]      # from the part over both sides, above the ear and behind it down into the wave. Wide and flat, one lies on the next
 for g in(1,-1):
     j=0 if g>0 else 50;k_=dict(prof=CAP,fan=.5,groove=.5)
-    SI+=[S_([(.0,),(g*34,146.),(g*52,141.6),(g*72,138.2),(g*88,136.4),(g*99,133)],2.9,.80,seed=19+j,n=2,up=.0,**k_),
-     S_([(.14,),(g*58,146.5),(g*74,141),(g*90,136.9),(g*104,131.6),(g*110,127)],3.2,.85,seed=20+j,n=3,up=.10,**k_),
-     S_([(.34,),(g*78,146.5),(g*90,141),(g*102,135.6),(g*110,130),(g*116,125)],3.4,.9,seed=21+j,n=3,up=.05,**k_),
-     S_([(.54,),(g*97,146.5),(g*105,141),(g*112,135),(g*121,129.6),(g*125,124.5)],3.4,.9,seed=22+j,n=3,up=.10,**k_),
-     S_([(.74,),(g*115,146.5),(g*122,141),(g*128,135),(g*134,129.6),(g*132,124.)],3.3,.9,seed=23+j,n=3,up=.05,**k_),
-     S_([(.90,),(g*140,144.),(g*143,139.5),(g*145,135),(g*144,130)],3.2,.8,seed=24+j,n=3,up=.06,**k_)]
+    for q,(a,w,up,Z,A_) in enumerate((      # start on the part, half width, height over the next one, way down
+      (.0,1.7,.30,(146.,142.,139.,137.,134.),(30,46,62,76,88)),(.08,1.8,.0,(146.3,141.4,137.4,133.6,129.6),(46,62,78,92,101)),(.18,1.8,.38,(146.5,141.2,136.6,131.4,127.4),(56,72,88,102,109)),
+      (.28,1.9,.02,(146.5,141,135.8,130.2,125.4),(67,82,96,107,113)),(.40,1.9,.36,(146.5,141,135.4,129.8,124.8),(80,92,104,112,118)),(.52,1.9,.05,(146.5,141,135,129.6,124.4),(93,103,111,120,124)),
+      (.64,1.9,.36,(146.5,141,135,129.6,124.2),(106,113,120,127,128)),(.76,1.9,.04,(146.5,141,135,129.6,124.),(118,125,130,135,133)),(.90,2.3,.16,(144.,139.5,135,130,126.),(140,143,145,144,142)))):
+        SI.append(S_([(a,)]+[(g*x,z) for x,z in zip(A_,Z)],w,.78,seed=19+j+q,n=3,up=up,prof=CAP,fan=.7,groove=1.3,split=.55))
 def P3(P,w,h=None,**k):return mk([V(*p) for p in P],w,h,{'prof':FULL,'n':2,'split':.66,'fan':.6,'tip':1.1,**k})
 FL=[  # the flicks of the outline as drawn on the sheet, and the short ends beside the neck
  P3([(11.8,3.,141),(14.9,1.6,136.4),(17.3,.2,131),(16.6,1.2,126.4),(14.4,2.0,122.8),(14.6,.2,120.9),(16.6,-.4,121.6),(17.7,-.8,123.2)],2.3,1.05,seed=90,n=2),

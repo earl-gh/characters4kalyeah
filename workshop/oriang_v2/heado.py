@@ -96,11 +96,12 @@ NU=np.array([(2.48,132.54),(2.58,132.84),(2.7,133.1),(2.89,133.35),(3.15,133.57)
 NL=np.array([(2.48,132.54),(2.52,132.4),(2.63,132.26),(2.8,132.14),(3.02,132.05),(3.28,131.99),(3.58,131.95),(3.9,131.95),(4.24,131.98),(4.6,132.04),(4.94,132.14),(5.24,132.25),(5.51,132.38),(5.74,132.53),(5.92,132.7),(6.04,132.87),(6.08,133.05)])
 SU=sh([(2.78,131.6),(3.0,131.95),(3.3,132.4),(3.6,132.84),(4.0,133.24),(4.5,133.6),(5.0,133.77),(5.5,133.82),(6.0,133.75),(6.5,133.55),(7.0,133.24),(7.5,132.9),(8.05,132.6)]);SL=sh([(2.78,131.6),(3.1,131.56),(4,131.53),(5,131.5),(6,131.53),(6.5,131.62),(7,131.85),(7.5,132.18),(8.05,132.6)])
 def zmap(x,z):
-    X=SU[0,0]+(x-2.48)*(SU[-1,0]-SU[0,0])/(6.08-2.48);u,l=np.interp(x,*NU.T),np.interp(x,*NL.T);U,L=np.interp(X,*SU.T),np.interp(X,*SL.T);g=np.maximum(u-l,.25);return X,np.where(z>u,U+(z-u)*1.3,np.where(z<l,L+(z-l)*1.3,L+(z-l)/g*(U-L)))
+    X=SU[0,0]+(x-2.48)*(SU[-1,0]-SU[0,0])/(6.08-2.48);u,l=np.interp(x,*NU.T),np.interp(x,*NL.T);U,L=np.interp(X,*SU.T),np.interp(X,*SL.T);g=np.maximum(u-l,.25);return X+OFF*np.interp(X,[2.0,2.8,5.,6.8,8.,8.6],[.10,.34,.26,.10,.20,.15]),np.where(z>u,U+(z-u)*1.3,np.where(z<l,L+(z-l)*1.3,L+(z-l)/g*(U-L)))
+NW=.30;SH=(.62,.32,.22);OFF=0      # her left eye sits a little further out on the sheet: every eye gets its own lines
 ex=lambda p:(lambda q:np.c_[q[0],bl(q[0],q[1],CJ,RJ)+.95*(p[:,1]-bl(p[:,0],p[:,2],CN,RN))-.07,q[1]])(zmap(p[:,0],p[:,2]))
 BJ=np.zeros_like(BL);D=np.zeros_like(W);w=np.zeros(len(W));wskin=np.where(ball,0,.35)
 for h,q in enumerate('lr'):
-    s=[1,1,1] if q=='l' else [-1,1,1];k=np.where(tg=='eye'+q)[0];p=V[k]*s;e=ex(p)*s;t=ex(p+BL[h][k]*s)*s;BJ[h][k]=(t-e)*np.array([.12,.55,1,1,1])[row[k]][:,None]
+    OFF=1. if q=='l' else 0.;s=[1,1,1] if q=='l' else [-1,1,1];k=np.where(tg=='eye'+q)[0];p=V[k]*s;e=ex(p)*s;t=ex(p+BL[h][k]*s)*s;BJ[h][k]=(t-e)*np.array([.12,.55,1,1,1])[row[k]][:,None]
     k2=k[row[k]>=2];D[k2]=(ex(V[k2]*s)*s)-W[k2];w[k2]=30;wskin[k]=0
     m=np.where(tg=='ball'+q)[0];W[m]=(V[m]*s-CN)*RJ/RN*s+CJ*s
 # ---- mouth: the line and the lips of the sheet, small smile, higher on her left
@@ -217,6 +218,19 @@ for q,sg in(('l',1),('r',-1)):
 # the corner where the jaw meets the neck under the ear is soft: a child has no hard jaw edge
 k=np.exp(-(((W[:,1]+2.6)/2.3)**2+((W[:,2]-122.8)/3.4)**2)**1.5)*(np.abs(W[:,0])>4)*~isear;k=(1.3*k).clip(0,1)
 for _ in range(16):W=W+.5*k[:,None]*(G@W-W)
+# the nose: the folded shelf of the template's nostrils goes. One soft sheet through the ridge and the cheeks, then round wings and a round underside where the sheet has them. The nostrils are paint
+ax_=np.abs(W[:,0]);zn=(ax_<2.95)&(W[:,2]>126.35)&(W[:,2]<129.3)&(W[:,1]<-10.5)&~mou&~ball;mid_=zn&(ax_<.35)&(W[:,2]>127.3)
+hl_=np.where(mid_,2.,np.where(ax_<1.0,.05,.006));W=sheet_(W,zn,hl_)
+d_=np.zeros_like(W);b_=lambda cx,cz,sx,sz:np.exp(-((ax_-cx)/sx)**2-((W[:,2]-cz)/sz)**2)*(W[:,1]<-10.5)*~mou*~ball
+g=b_(1.75,127.85,.75,.75);d_[:,1]-=NW*g;d_[:,0]+=.16*g*np.sign(W[:,0]);g=b_(2.95,127.9,.35,.9);d_[:,1]+=.10*g
+# the underside turns in under a round edge: forward above it, back below it
+bw=np.exp(-(ax_/2.35)**6)*(W[:,1]<-10.5)*~mou*~ball*(1-.25*np.exp(-((ax_-1.05)/.45)**2));d_[:,1]+=bw*(-SH[0]*np.exp(-((W[:,2]-127.75)/.5)**2)+SH[1]*np.exp(-((W[:,2]-126.55)/.5)**2));d_[:,2]-=bw*SH[2]*np.exp(-((W[:,2]-127.55)/.45)**2)
+W+=d_
+for _ in range(2):W=W+.25*(zn&~mid_)[:,None]*(G@W-W)
+# the corners of the mouth: no small peak
+for cx,cz in((4.95,125.05),(-4.15,124.6)):
+    k=np.exp(-(((W[:,0]-cx)/.75)**2+((W[:,2]-cz)/.6)**2)**2)*(W[:,1]<-8)
+    for _ in range(5):W[:,1]+=(.5*k*((G@W)[:,1]-W[:,1]))
 # the ear gets its form: rim, groove, fold and bowl
 import earo
 en=nrm(W);k=isear&(np.abs(W[:,0])>9.5)&(en[:,0]*np.sign(W[:,0])>.15);W[k,0]+=np.sign(W[k,0])*earo.h(W[k,1],W[k,2])*np.clip(en[k,0]*np.sign(W[k,0])*1.6,0,1)

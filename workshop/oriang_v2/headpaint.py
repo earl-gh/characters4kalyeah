@@ -21,16 +21,17 @@ def skin(P,N):
 LUP=np.array([(2.62,131.48),(2.78,131.6),(3.0,131.95),(3.3,132.4),(3.6,132.84),(4.0,133.24),(4.5,133.6),(5.0,133.77),(5.5,133.82),(6.0,133.75),(6.5,133.55),(7.0,133.24),(7.5,132.92),(8.05,132.68),(8.6,132.72)])
 import os
 SHADE=np.load('shade.npy') if os.path.exists('shade.npy') else None      # light and shadow of the sheet (shademap.py)
-NECK=np.array([-.44,-.60,-.70])      # warm shadow under the chin; painto.py puts the same one on the body part of the neck
+NECK=np.array([-.62,-.80,-.90])      # warm shadow under the chin; painto.py puts the same one on the body part of the neck
 def light(P,N,k=.95):
     from scipy.ndimage import map_coordinates as mc
     x,y,z=P[...,0],P[...,1],P[...,2];lx=np.interp(z,OZ,OX)-1.1;xs_=np.where(np.abs(x)<lx*.8,x,np.sign(x)*(lx*.8+lx*.2*np.tanh((np.abs(x)-lx*.8)/(lx*.2))));R=np.stack([mc(SHADE[...,i],[((142-z)*20-.5).ravel(),((xs_+14)*20-.5).ravel()],order=1,mode='nearest').reshape(x.shape) for i in range(3)],-1)
-    fr=sm((-N[...,1]+.15)/.75);side=np.array([-.17,-.24,-.26]);R=np.clip(R,[-.62,-.72,-.76],[.03,.03,.03])
+    fr=np.maximum(sm((-N[...,1]+.15)/.75),sm((7.6-np.abs(x))/1.5)*sm((z-120.5)/1.5)*sm((-y-7.)/2.5));side=np.array([-.17,-.24,-.26]);R=np.clip(R,[-.62,-.72,-.76],[.03,.03,.03])
     up=sm((z-136.5)/3.);R=R*(1-.6*up[...,None]);R=R*fr[...,None]+np.maximum(R,side)*(1-fr[...,None])      # from the side the edge of the front view is no edge: calm warm skin there
     al=sm((z-124.9)/.5)*sm((127.-z)/.5)*(1-sm((np.abs(x)-3.5)/1.5));R=np.where(R>0,R*(1-al[...,None]),R)
     low=sm((z-118.2)/2.2);R=R*low[...,None]+NECK*(1-low)[...,None]*sm((z-105.)/12.)[...,None];bk=sm((2.-y)/5.)
     u=np.abs(x);g=lambda cx,cz,sx,sz:np.exp(-((u-cx)/sx)**2-((z-cz)/sz)**2)
     w=.16*g(5.4,129.9,3.2,1.5)+.09*g(0,131.6,1.3,2.0)+.05+.17*g(5.4,131.2,2.7,.55)      # the game light is strongest and coldest on cheekbone and bridge: warmer and deeper there, as on the sheet
+    ls=np.exp(-((x+2.1)/.95)**2-((z-128.2)/1.3)**2)*(y<-8);R=R-(.26*ls)[...,None]*np.array([.9,1.25,1.3])      # the side of the nose that the game light hits
     R=R-(w*fr*low)[...,None]*np.array([.75,1.05,1.35])
     return np.exp(k*R*bk[...,None])
 def face(P,N):
@@ -44,26 +45,23 @@ def face(P,N):
     q=.55*np.exp(-(((u-5.6)/3.2)**2+((z-130.55)/.75)**2)**2)*(z<131.45);w=w*(1-q);q=.8*np.exp(-((u-8.0)/1.3)**2-((z-130.9)/.8)**2)*(z<np.interp(u,[7,8.45,9],[131.7,132.5,132.6]));w=w*(1-q)
     w=w*(1-.75*np.exp(-((u-2.45)/.7)**2-((z-131.15)/.75)**2)*(1-sm((z-131.45)/.2)*sm((u-2.7)/.2)))      # no light spot in the inner corner
     w=w*(1-.90*sm((126.95-z)/.45)*sm((z-125.35)/.25)*np.exp(-(u/2.6)**6))      # plain skin between nose and lip: no dark wedge, no pale band
-    w=w*(1-.95*np.exp(-(((u-2.72)/.50)**2+((z-127.0)/.55)**2)**1.5));w=w*(1-.60*np.exp(-((x-.2)/2.6)**2-((z-122.35)/.75)**2)*(z<123.05+.02*x*x));w=w*(1-.55*np.exp(-((x-4.35)/.55)**2-((z-125.5)/.35)**2))
-    w=w*(1-.55*np.exp(-((x+4.3)/.5)**2-((z-124.75)/.4)**2))
-    q=np.maximum(np.exp(-(((x-5.75)/.72)**2+((z-125.25)/.8)**2)**1.5),np.exp(-(((x+4.95)/.72)**2+((z-124.7)/.8)**2)**1.5));w=w*(1-.8*q)
+    w=w*(1-.95*np.exp(-(((u-2.72)/.50)**2+((z-127.0)/.55)**2)**1.5));w=w*(1-.60*np.exp(-((x-.2)/2.6)**2-((z-122.35)/.75)**2)*(z<123.05+.02*x*x))
     c=b*(1-w[...,None])+f*w[...,None]
-    for cx,cz in((4.75,124.95),(-4.25,124.42),(5.2,125.15),(-4.7,124.62)):c=c*(1-np.exp(-((x-cx)/.55)**2-((z-cz)/.22)**2)[...,None]*(y<-8)[...,None]*np.array([.14,.24,.26]))      # the thin edge of skin under the corner of the mouth takes no bright line
     # no light band above the lip: in this zone the sheet may only be darker than plain skin, never lighter
     ml=np.interp(x,[-5.2,-4.3,0,2.5,4.9,5.8],[124.7,124.5,124.0,124.25,125.05,125.3]);m=(sm((z-ml)/.18)*sm((129.6-z)/3.2)*(1-sm((u-4.2)/4.2))*(y<-8))[...,None];lim=b*(1-.025*np.exp(-((z-125.45)/.55)**2)[...,None]*(1-sm((u-2.5)/2.5))[...,None]*np.array([1,1.2,1.3]));d=lim-c;c=c+np.minimum(d,0)*m*(1-sm((z-126.7)/.5)*(1-sm((u-2.5)/.9)))[...,None]
     if SHADE is not None:
         # the game light fills the painted shadows: what is darker than skin gets its full depth back (sides of the nose, lips, lids, brows), not at the corners of the mouth
         t=np.clip(c/np.maximum(b,1),.3,1);cn=np.zeros(x.shape)
         for cx,cz in((5.1,125.2),(-4.5,124.7)):cn=np.maximum(cn,np.exp(-(((x-cx)/1.15)**2+((z-cz)/.9)**2)**1.5))
-        up_=sm((z-np.interp(x,[-4.3,0,2.5,4.9],[124.45,123.95,124.2,125.0]))/.15)*sm((125.9-z)/.4)*(u<4.6);e=(.34+.20*up_)*(y<-7)*(1-cn);c=c*t**e[...,None]*light(P,N)
+        up_=sm((z-np.interp(x,[-4.3,0,2.5,4.9],[124.45,123.95,124.2,125.0]))/.15)*sm((125.9-z)/.4)*(u<4.6);ns_=np.exp(-((u-2.0)/1.0)**2-((z-128.1)/1.3)**2);e=(.34+.62*up_+.45*ns_)*(y<-7)*(1-cn);c=c*t**e[...,None]*light(P,N)
     # lash line of the sheet, thin at the nose, thicker to the outside
-    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(LUP,axis=0),axis=1))];s/=s[-1];q=np.linspace(0,1,160);Q=np.c_[np.interp(q,s,LUP[:,0]),np.interp(q,s,LUP[:,1])+.05];d,i=cKDTree(Q).query(np.stack([u,z],-1));wd=np.interp(q[i],[0,.08,.35,.75,.93,1],[.02,.07,.16,.27,.22,.03]);k=sm((wd-d)/.16+.5)*(y<-6)*.88
+    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(LUP,axis=0),axis=1))];s/=s[-1];q=np.linspace(0,1,160);Q=np.c_[np.interp(q,s,LUP[:,0]),np.interp(q,s,LUP[:,1])+.05];u_=np.where(x>0,x-np.interp(x,[2.0,2.8,5.,6.8,8.,8.6],[.10,.34,.26,.10,.20,.10]),u);d,i=cKDTree(Q).query(np.stack([u_,z],-1));wd=np.interp(q[i],[0,.08,.35,.75,.93,1],[.02,.07,.16,.27,.22,.03]);k=sm((wd-d)/.16+.5)*(y<-6)*.88
     return c*(1-k[...,None])+np.array([60,31,24.])*k[...,None]
 E_=dict(R=1.36,z=.06,x=-.14)      # iris of the sheet: size, height and place against the middle of the ball
 def eye(P,C,R,s):
     d=nz(P-C);X=d[...,0]*R;dx=X*s-E_['x'];dz=d[...,2]*R-E_['z'];r=np.hypot(dx,dz);r=np.where(d[...,1]>0,9,r);aa=lambda e,w=.045:sm((e-r)/w+.5);R1=E_['R']
-    c=np.ones(P.shape)*np.array([186,152,128.]);c*=(1-.38*sm((np.abs(dx)-1.45)/1.3))[...,None];c*=(1-.66*sm((dz+.15)/1.1))[...,None]
-    t=np.clip(r/R1,0,1);iris=np.array([66,34,16.])+(np.array([138,78,22.])-np.array([66,34,16.]))*sm((-dz+.15)/1.0)[...,None]*sm((1.03-t)/.3)[...,None];iris*=np.array([1,.90,.86])*(1-.62*sm((dz+.10)/.75))[...,None]+(1-np.array([1,.90,.86]))*(1-sm((dz+.10)/.75))[...,None]
+    c=np.ones(P.shape)*np.array([168,130,106.]);c*=(1-.38*sm((np.abs(dx)-1.45)/1.3))[...,None];c*=(1-.66*sm((dz+.15)/1.1))[...,None]
+    t=np.clip(r/R1,0,1);iris=np.array([74,38,18.])+(np.array([150,86,26.])-np.array([66,34,16.]))*sm((-dz+.15)/1.0)[...,None]*sm((1.03-t)/.3)[...,None];iris*=np.array([1,.90,.86])*(1-.62*sm((dz+.10)/.75))[...,None]+(1-np.array([1,.90,.86]))*(1-sm((dz+.10)/.75))[...,None]
     a=np.arctan2(dz,dx);iris*=(1+.05*np.sin(a*17+3*np.sin(a*5))*sm((t-.45)/.2)*sm((1-t)/.2))[...,None];iris*=(1-.40*sm((t-.86)/.12))[...,None]
     k=aa(R1,.16)[...,None];c=c*(1-k)+iris*k;p=aa(.62,.36)[...,None];c=c*(1-p)+np.array([40,20,14.])*p
     h=np.hypot(X-(-.13-.12*s*0-(.0)),dz-.36);g=sm((.16-h)/.06+.5)[...,None];c=c*(1-g)+252*g;h=np.hypot(dx,dz+.75);g=.28*sm((.5-h)/.45)[...,None];return c*(1-g)+np.array([190,118,48.])*g
@@ -76,7 +74,7 @@ if __name__=='__main__':
     # the edge of the lids inside: dark over the eye, the soft rose rim under it, then the white of the eye in shade where it meets the ball
     lid=np.isin(tg,['eyel','eyer']);r_=np.where(lid,H['row'],0).astype(float);rr=(r_[t]*b).sum(1);k=sm((rr-2.75)/.35);s_=np.sign(P[:,0]);C=H['CJ'];up=sm((P[:,2]-np.interp(np.abs(P[:,0]),[2.7,4,7,8.6],[131.7,132.25,132.3,132.6]))/.5)[:,None]
     rim=np.array([150,92,70.])*(1-up)+np.array([62,36,27.])*up;c=c*(1-k[:,None])+rim*k[:,None]
-    k=sm((rr-3.45)/.3)[:,None];c=c*(1-k)+(np.array([165,134,117.])*(1-up)+np.array([92,68,57.])*up)*k
+    k=sm((rr-3.45)/.3)[:,None];c=c*(1-k)+(np.array([150,94,74.])*(1-up)+np.array([92,68,57.])*up)*k
     for q,s in(('l',1),('r',-1)):
         e=(tg[t]=='ball'+q).all(1);c[e]=eye(P[e][None],H['CJ']*[s,1,1],float(H['RJ']),s)[0]
     im[ok]=np.clip(c,0,255);im=grow(im,I);Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save('head_c.png');out('hp.json',V,F,None,U);out('hpb.json',V+H['bl'].sum(0),F,None,U)

@@ -40,18 +40,24 @@ C[sk]*=1-np.clip(red[sk],0,1)[:,None]*np.array([0,.08,.09])
 import headpaint as HPT
 C[is_('arm_l','arm_r','leg')]*=np.array([.945,.905,.86])      # arms and feet in the warm tone of the face
 m=np.where(is_('head','chest'))[0];C[m]*=np.exp(.95*HPT.NECK*(sm((V[m,2]-105.)/12.)*(1-sm((V[m,2]-118.2)/2.2))*sm((2.-V[m,1])/5.))[:,None])      # shadow under the chin, one and the same on head and body
-hm=is_('head');m=np.where(hm)[0];h0=of['head'];HV=np.zeros((len(B['V']),3));HV[h0:h0+len(HD['V'])]=HD['V'];PO_=np.stack([pv(HV[:,k]) for k in range(3)],1)[m];c=FM.want(HPT.face(PO_[None],nr[m][None])[0]*GL,LI)
+hm=is_('head');m=np.where(hm)[0];h0=of['head'];HV=np.zeros((len(B['V']),3));HV[h0:h0+len(HD['V'])]=B['V'][h0:h0+len(HD['V'])];PO_=np.stack([pv(HV[:,k]) for k in range(3)],1)[m];c=FM.want(HPT.face(PO_[None],nr[m][None])[0]*GL,LI)
 lu_=c.mean(1);ax_=np.abs(PO_[:,0])
 k=.62*np.exp(-(((ax_-4.6)/3.6)**2+((PO_[:,2]-132.4)/2.6)**2)**2)*sm((lu_-50)/22);k=np.maximum(k,.5*np.exp(-((ax_/2.4)**2+((PO_[:,2]-134.2)/3.)**2)**2))*(PO_[:,1]<-5);c=c*(1-k[:,None])+SK*np.array([.96,.93,.90])*k[:,None]      # the lid is round itself, so its painted shadow is only half needed
 c=c*(1+sm((62-lu_)/20)[:,None]*np.array([.10,-.02,-.16]))
 k=sm((PO_[:,2]-114.5)/3.)[:,None];C[m]=C[m]*(1-k)+c*k;tag=np.array([str(t) for t in HD['tag']])
 at=lambda A:pv(np.r_[np.zeros(h0),A,np.zeros(len(B['V'])-h0-len(A))])
+# iris, white and the soft shade on them come straight from the sheet; what lies under the lids goes on from the edge of the opening
+SHT=np.asarray(Image.open('t/fs.png').convert('RGB')).astype(float)
+def sheet_eye(P_,old,q):
+    k=(tag=='eye'+q)&(HD['row']==4);r=HD['V'][k][:,[0,2]];c0=np.array([5.22 if q=='l' else -5.18,132.6]);a=np.arctan2(r[:,1]-c0[1],r[:,0]-c0[0]);o=np.argsort(a);a=a[o];l=np.hypot(*(r-c0).T)[o]
+    d=P_[:,[0,2]]-c0;t=np.arctan2(d[:,1],d[:,0]);L_=np.hypot(*d.T);lim=np.interp(t,np.r_[a-2*np.pi,a,a+2*np.pi],np.tile(l,3))*.95;s=np.minimum(1,lim/np.maximum(L_,1e-6));p=c0+d*s[:,None]
+    c=np.stack([nd.map_coordinates(SHT[...,i],[(145-p[:,1])*40-.5,(p[:,0]+15)*40-.5],order=1) for i in range(3)],1);c=FM.want(c*1.06,LI);w_=sm((6.3-L_)/.6)[:,None]*(P_[:,1]<HD['CJ'][1])[:,None];return old*(1-w_)+c*w_
 for q,s_ in(('l',1),('r',-1)):
-    e=at((tag=='ball'+q)*1.)[m]>.98;C[m[e]]=FM.want(HPT.eye(PO_[e][None],HD['CJ']*[s_,1,1],float(HD['RJ']),s_)[0]*1.06,LI);RO[m[e]]=.25;ao[m[e]]=1
+    e=at((tag=='ball'+q)*1.)[m]>.98;C[m[e]]=FM.want(HPT.eye(PO_[e][None],HD['CJ']*[s_,1,1],float(HD['RJ']),s_)[0]*1.06,LI);C[m[e]]=sheet_eye(PO_[e],C[m[e]],q);RO[m[e]]=.85;ao[m[e]]=1
 # skin at temple and ear lies under the side locks, the scalp under the hair: root colour, strictly behind the face
 m=np.where(is_('head'))[0];k=.94*(sm((V[m,1]+3.)/2.2)*sm((V[m,2]-136.)/2.5))[:,None];C[m]=C[m]*(1-k)+np.array([30,26,25.])*k;RO[m]=np.where(k[:,0]>.5,.8,RO[m])
 m=np.where(is_('head'))[0];x_,y_,z_=V[m].T;u_=np.abs(x_);G2=lambda cx,cz,sx,sz:np.exp(-((u_-cx)/sx)**2-((z_-cz)/sz)**2)*(y_<-7)      # the soft sheen of the sheet: nose, lips, cheekbones, brow
-RO[m]=np.where(RO[m]==.60,np.clip(.56-.15*G2(0,128.6,1.5,1.2)-.0*G2(0,132,1.6,2.)-.10*G2(0,123.2,2.6,.55)+.25*np.exp(-((z_-np.interp(x_,[-4.3,0,2.5,4.9],[124.5,124.0,124.25,125.05]))/.42)**2)*(u_<5.6)*(y_<-8)+.03*G2(5.6,129.8,3.2,1.9)-.07*G2(0,138,5.,3.)-.05*G2(0,120.8,2.6,1.4),.34,.8),RO[m])
+RO[m]=np.where(RO[m]==.60,np.clip(.56+.16*np.exp(-(u_/2.6)**4-((z_-128.6)/2.)**4)*(y_<-8)-.0*G2(0,132,1.6,2.)-.10*G2(0,123.2,2.6,.55)+.30*np.exp(-(u_/1.3)**4-((z_-132.2)/2.2)**4)*(y_<-8)+.15*G2(3.6,130.6,1.6,.8)+.25*np.exp(-((z_-np.interp(x_,[-4.3,0,2.5,4.9],[124.5,124.0,124.25,125.05]))/.42)**2)*(u_<5.6)*(y_<-8)+.03*G2(5.6,129.8,3.2,1.9)-.07*G2(0,138,5.,3.)-.05*G2(0,120.8,2.6,1.4),.34,.8),RO[m])
 RO[m]=np.where(RO[m]>.5,RO[m]+.2*(1-sm((z_-119.5)/2.5))*(RO[m]<.7),RO[m])      # no cold shine in the shadow under the chin
 m=np.where(is_('chest'))[0];RO[m]=.74
 m=is_('scalp');C[m]=np.array([30,26,25.]);RO[m]=.8;ao[m]=np.maximum(ao[m],.7)
@@ -105,7 +111,7 @@ acc[:,0]+=.35*(acc[:,5]+acc[:,6])+.2*acc[:,1];zt=v[:,2];lo=71.4;acc*=(sm((zt-lo-
 F9=np.clip(F9,-.6,.6)*.8
 k=np.zeros((R,R),bool);k[I[:,0],I[:,1]]=1;dt,(IY,IX_)=nd.distance_transform_edt(~k,return_indices=True);MK=dt<9
 def put(v,fill):v=v.reshape(n,-1);o=np.zeros((R,R,v.shape[1]),np.float32);o[I[:,0],I[:,1]]=v;return np.where(MK[...,None],o[IY,IX_],np.array(fill,np.float32))
-AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=AOs+np.maximum(.72-AOs,0)*is_('head','chest')*(1-sm((V[:,2]-113.)/7.));AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
+AOs=np.clip(ao,0,1);soft=hm*sm((-V[:,1]+1)/8.5)*sm((V[:,2]-120)/3);AOs=AOs+(1-AOs)*.80*soft;er=hm*sm((V[:,2]-126)/3)*sm((V[:,1]+6)/2);AOs=np.maximum(AOs,.74*er);AOs=AOs+np.maximum(.72-AOs,0)*is_('head','chest')*(1-sm((V[:,2]-113.)/7.));nz_=hm*np.exp(-(V[:,0]/2.9)**4-((V[:,2]-128.)/1.9)**4)*(V[:,1]<-8);AOs=AOs+(1-AOs)*.9*nz_;AOs=np.where(is_('scalp'),np.maximum(AOs,.66),AOs);sh=(.62+.38*np.clip(AOs/.92,0,1))
 cav=np.clip(-F9[:,0]/.30,0,1);ridge_=np.clip(F9[:,0]/.35,0,1)
 # valleys and backs of the real folds: how far the cloth lies under or over its own smooth form
 def relief(nm_,it,wd):
@@ -123,9 +129,19 @@ off_=(1-sm((1.6-np.abs(v[:,2]-78.3))/.8));C[m]*=1-(cr*off_)[:,None]*np.array([.2
 C=C*(1+.05*ridge_)[:,None];C*=(sh*(1-.36*cav*(~is_('tank'))-.12*cav*is_('tank')))[:,None]*np.where(sk[:,None],np.array([1,1,1.])+(1-sh)[:,None]*np.array([.24,.02,-.05]),1)
 for cx,cz in((4.95,125.10),(-4.15,124.62)):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
     S=np.sign(cx);q=is_('head')&(V[:,1]<-8.5);dx=(V[:,0]-cx)*S;d=np.hypot(dx+.1,(V[:,2]-cz-.05)/1.1);dz_=V[:,2]-cz;ring=np.where(q&(d>1.75)&(d<2.15)&((dx>.2)|(np.abs(dz_)>1.5)))[0];ring=ring[::max(1,len(ring)//500)];zo=np.where(q&(d<1.8))[0];wt=1/(((V[zo][:,None]-V[ring][None])**2).sum(-1)+.02)**1.5;cs=C.copy();cs[zo]=wt@C[ring]/wt.sum(1)[:,None]      # filled from the skin all round, so it has the same light;lip=np.hypot(np.minimum(dx+.55,0),0*dx)
-    g=(q*sm((1.75-d)/.8)*sm((dx+1.35)/.8))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]
+    g=(q*sm((1.75-d)/.8)*sm((dx+1.35)/.8))[:,None];hh*=1-g[:,0]
     cl_=HD['V'][(HD['tag']=='mouth')&(HD['row']==2)&(HD['V'][:,0]*S>3.2)];oz=np.argsort(cl_[:,0]*S);cl_=cl_[oz];lz=np.interp(V[:,0]*S,cl_[:,0]*S,nd.gaussian_filter1d(cl_[:,2],1.2,mode='nearest'))      # the crease itself stays a soft brown line that fades out at the corner, no pale speck
-    e_=q*np.exp(-(np.abs(V[:,2]-lz)/.20)**2)*sm((.42-dx)/.5)*sm((dx+1.7)/.8);C=C*(1-e_[:,None]*np.array([.24,.34,.36]))
+    e_=q*np.exp(-(np.abs(V[:,2]-lz)/.20)**2)*sm((.42-dx)/.5)*sm((dx+1.7)/.8);pass
+# where hair lies on the skin it throws a narrow warm shadow, as on the sheet. Without it the hair floats like a cap
+HQ=np.load('ha_q.npz');hc=HQ['V'][HQ['F'][:,:4].clip(0)];hc=np.concatenate([hc.mean(1)]+[.5*(hc[:,a_]+hc[:,(a_+1)%4]) for a_ in range(4)]+[HQ['V']]);m=np.where(is_('head')&(V[:,2]>122))[0];from scipy.spatial import cKDTree as KT_
+d_=KT_(hc).query(V[m],workers=-1,distance_upper_bound=4.)[0];eye_=np.exp(-((np.abs(V[m,0])-5.4)/3.4)**4-((V[m,2]-132.5)/2.2)**4)*(V[m,1]<-7);k_=(.62*np.exp(-(np.minimum(d_,9)/.55)**1.4)+.22*np.exp(-(np.minimum(d_,9)/1.5)**2))*(1-.8*eye_);C[m]*=1-k_[:,None]*np.array([.52,.66,.72])
+m=np.where(is_('head')&(V[:,1]<-9))[0];lx_=np.interp(V[m,0],[-4.15,-3.5,-3,-2,-1,0,1,2,3,4,4.5,4.95],[124.62,124.5,124.4,124.17,124.06,124.02,124.1,124.3,124.5,124.76,124.95,125.1]);en_=sm((np.abs(V[m,0]-.4)-2.6)/1.2);k=np.exp(-((V[m,2]-lx_+.07+.08*en_)/(.13+.10*en_))**2)*sm((V[m,0]+4.8)/.6)*sm((5.4-V[m,0])/.6);C[m]*=1-k[:,None]*np.array([.34,.46,.48])      # the edge of the lower lip looks up into the light: no white line there
+# the last word has the eye: tonemap.py compares her face in the game with the sheet, dot by dot, and what still differs goes in here
+import os
+if os.path.exists('tone.npy'):
+    TN_=np.load('tone.npy');m=np.where(is_('head'))[0];P_=np.stack([pv(HV[:,k]) for k in range(3)],1)[m];g=np.stack([nd.map_coordinates(TN_[...,i],[((145-P_[:,2])*20-.5),((P_[:,0]+15)*20-.5)],order=1,mode='nearest') for i in range(3)],1);w_=np.maximum(sm((-nr[m,1]-.12)/.55),sm((7.6-np.abs(P_[:,0]))/1.5)*sm((P_[:,2]-120.5)/1.5)*sm((-P_[:,1]-7.)/2.5))*sm((-P_[:,1]-5.)/2.)*sm((P_[:,2]-118.7)/1.2)*(1-sm((np.abs(P_[:,0])-8.9)/1.4))*(1-.75*sm((P_[:,2]-137.2)/1.8));g0=np.load('tone0.npy');sk2=is_('head','chest','arm_l','arm_r','leg')&~und;y_=V[m,1];kb=sm((6.-y_)/6.);C[sk2&~is_('head')]*=np.exp(g0)
+    sd_=(sm((nr[m,1]+.75)/.5)*sm((P_[:,2]-117.5)/3.)*kb*(np.abs(P_[:,0])<11))[:,None];C[m]*=1+sd_*np.array([-.07,-.03,.0])      # the sides of the face as warm as the front, not redder
+    C[m]*=np.exp(g0*kb[:,None]+(g-g0)*w_[:,None])      # the mean tone goes on over the whole head, neck, arms and feet; only the finer part ends where the front view ends
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
 Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
 for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):

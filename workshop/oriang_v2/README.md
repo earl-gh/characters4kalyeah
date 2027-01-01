@@ -44,3 +44,19 @@ An early step took the light and shadow out of the sheet and kept only the flat 
 - From the side, do not use the dark rim of the front view. It becomes a stripe on the cheek.
 - Arms and feet follow the new tone of the face.
 - The last ring of the neck exists twice, on the head and on the body. Both must keep the same bones and must not be pulled under the shirt, or the neck opens when the character bends forward.
+
+## Face against the sheet, third pass: small tests first
+
+- `facecam.js` takes the head straight from the front in game light, in the same frame as the sheet: 40 dots a cm, whatever the body does.
+- `facefit.py` searches 44 small patches of the sheet in that picture and says in mm how far each part is off. `lines.py` draws the form lines of the mesh over the sheet.
+- Found: the game file held an older head than the one the paint was made for, up to 12 mm apart at the nose. `asmo.py` now always takes the face from `headj.npz`.
+- Found: `asmo.py` also moves dots at the corners of the mouth after the paint was placed, which tore the paint there. `painto.py` now looks up the sheet at the final place of every dot.
+- Found: the nose was a folded shelf with hard edges. It is now one round form with wings and an underside. Her left eye sat 3 mm too close to the nose.
+- `tonemap.py` closes the loop: it compares face and sheet dot by dot in game light and writes what still differs into the paint. `bash loop.sh 3` runs it three times. Mean difference of the skin went from 13 to under 3 of 255.
+
+## Hair: why it looked like a wig
+
+- The fringe was one fused shell. The sculpt rounds off everything thinner than 0.3 cm, so it had one long rim, one tip, and no skin between the ends.
+- It ran as a brim from the forehead over the ears to the back, and it threw no shadow on the skin.
+- Now `hairwisp.py` builds 28 long locks as clean quads, traced from the sheet, each with its own pointed end and its own height. Near the root they take the paint of the hair they grow out of, so no seam shows.
+- The copper follows each lock. The black tuft in the middle stays black. The hair throws a narrow warm shadow on the skin.

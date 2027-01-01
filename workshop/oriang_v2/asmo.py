@@ -4,7 +4,7 @@ import pickle,json,base64,collections,os,sys
 from clotho import *
 import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components as CCs
-Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=dict(Q['FI']);LMAP=Q['LMAP'];HM_=np.load('ha_m.npz');HD=dict(np.load('headj.npz',allow_pickle=True));HD['V']=Q['HV'];NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz');names=list(Q['names'])
+Q=pickle.load(open('parts.pkl','rb'));P=Q['P'];FIx=dict(Q['FI']);LMAP=Q['LMAP'];HM_=np.load('ha_m.npz');HD=dict(np.load('headj.npz',allow_pickle=True));_z=HD['V'][:,2]>121.5;HD['V']=np.where(_z[:,None],HD['V'],Q['HV']);NT=Q['NT'];H=Q['H'];RH=Q['RH'];MP=Q['MP'];LB=np.load('../n43/lod0.npz');names=list(Q['names'])
 HCHIN=122.0
 from unfold import unfold
 # mouth corners: the net was folded like a fan there. The skin outside of the lips follows one smooth surface
