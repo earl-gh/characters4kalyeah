@@ -21,3 +21,15 @@ Checks: `safe.js` (shirt hem over skirt top), `toe2.js` (toes and floor), `ord2.
 - The top band of the skirts is always under the shirt, so it is not drawn.
 - On a raised thigh the upper hem lies flatter. Pushing it harder under the sash only drove it through the lower skirt.
 - Deeper folds at rest need the trousers moved in at rest too (`gearo.py`).
+
+## The head, second pass: what was measured and what was wrong
+
+Tools: `ceph.py` (side view in numbers, all finished heroes against her), `pfc.py` (side silhouettes next to each other), `pw.py` (how the face turns to the side, by height), `h360.py` and `hnum.py` (bare heads all round), `gridh.py` (sheet and model with a cm grid), `lipv.sh` (nose to chin close up). The correction is `headfix.py`: only broad soft warps, so the skin stays smooth.
+
+- Snout: lips and the strip under the nose stood in front of the brow, and the nose ran down into the lip without an underside.
+- Split lip look: a keel in the middle of the strip under the nose, with the dark nose shadow painted on it. The nose now ends about 1 cm above the lip.
+- Pushed in look: too much of a good thing. Forehead forward, strip under the nose back, cheeks beside the mouth back, chin forward. The angle brow, nose base, chin was 188 degrees, that is hollow. Now 175. Jopay has 162.
+- Milk on the lip: the sheet has a painted light edge above the lip. In that zone the paint may not be lighter than plain skin.
+- Sharp jaw: the front outline was right, the skin fell back too fast towards the jaw corner. Only the rim is filled.
+- Bald places: sideburn and temple hair in one piece with the fringe, a lock that rests on the ear, hair right behind it, and the roots painted on the skin.
+- Do not trust one side view. Check numbers, silhouette, close up and game light, each time.

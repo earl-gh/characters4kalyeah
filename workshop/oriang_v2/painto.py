@@ -117,6 +117,8 @@ C=C*(1+.05*ridge_)[:,None];C*=(sh*(1-.36*cav*(~is_('tank'))-.12*cav*is_('tank'))
 for cx,cz in((4.95,125.10),(-4.15,124.62)):      # no dark tick at the corners of the mouth: there the lips run out into plain skin
     S=np.sign(cx);q=is_('head')&(V[:,1]<-8.5);dx=(V[:,0]-cx)*S;d=np.hypot(dx+.1,(V[:,2]-cz-.05)/1.1);ring=q&(d>1.9)&(d<2.5)&(dx>.4);cs=np.median(C[ring],axis=0);lip=np.hypot(np.minimum(dx+.55,0),0*dx)
     g=(q*sm((2.1-d)/1.1)*sm((dx+1.35)/.8))[:,None];C=C*(1-g)+cs*g;hh*=1-g[:,0]
+    cl_=HD['V'][(HD['tag']=='mouth')&(HD['row']==2)&(HD['V'][:,0]*S>3.2)];oz=np.argsort(cl_[:,0]*S);cl_=cl_[oz];lz=np.interp(V[:,0]*S,cl_[:,0]*S,nd.gaussian_filter1d(cl_[:,2],1.2,mode='nearest'))      # the crease itself stays a soft brown line that fades out at the corner, no pale speck
+    e_=q*np.exp(-(np.abs(V[:,2]-lz)/.20)**2)*sm((.42-dx)/.5)*sm((dx+1.7)/.8);C=C*(1-e_[:,None]*np.array([.24,.34,.36]))
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')
 Wm=nd.gaussian_filter(put(F9[:,1:],0.),(1,1,0));enc=lambda a:np.clip(127.5+a/.6*127.5,0,255).round().astype(np.uint8);half=lambda a:a.reshape(1024,2,1024,2,-1).mean((1,3));e=enc(half(Wm))
 for i,c in enumerate(((0,1,2),(3,4,5),(6,7,7))):
