@@ -60,3 +60,14 @@ An early step took the light and shadow out of the sheet and kept only the flat 
 - It ran as a brim from the forehead over the ears to the back, and it threw no shadow on the skin.
 - Now `hairwisp.py` builds 28 long locks as clean quads, traced from the sheet, each with its own pointed end and its own height. Near the root they take the paint of the hair they grow out of, so no seam shows.
 - The copper follows each lock. The black tuft in the middle stays black. The hair throws a narrow warm shadow on the skin.
+
+## Hair ends, color, corners of the mouth, sleeve
+
+- The sculpt cannot make thin ends, so the long locks at the back and sides are now built in `hairwisp.py` too, traced from the back view of the sheet. Each one starts near the crown, swings in its own S and ends in a thin flick.
+- The copper at the back is read from the back view, lock by lock. Lock edges and the layer between the locks stay dark.
+- Place along and across a lock comes from its own net. Taking it from the nearest dot gave dashes along the edges.
+- A wide lock that hangs straight shows its dark edge as a black line. Give it the same swing as its neighbours.
+- Light spot at the corners of the mouth, three causes: the edge of the lower lip stood 3 mm proud there and caught the light (`heado.py` now lets it fade flat), the old corner shade took out green and blue only, and `tonemap.py` spilled light over the line of the lips. Look at the corners with `mc.py`.
+- The lips meet at row 3 of the mouth, not at row 2. Moving row 2 onto the line ruins both lips.
+- The purple sleeve has rounder folds and a plum shade in them, never black. `sleeve.py` rebuilds only the sleeves. `scan.js` reports skin at this sleeve, but it counts the arm inside the open cuff; check with a picture.
+- `hl.sh` rebuilds only the long locks, `pb.sh` puts sheet and game side by side.

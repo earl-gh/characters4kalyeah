@@ -4,8 +4,8 @@ from hairsculpt import *
 from scipy.interpolate import PchipInterpolator as PC
 C0=V(-.3,-2.,134.);YC=-2.;TOPZ=151.5
 _z=[108,114,118,121,124,128,131,134,137,140,143,146,148,150,150.8,TOPZ]      # the outline of the sheet less the thickness of the locks; from the side a round head, the nape comes in
-AR=[10,11,11.8,13,14.7,16.8,16.9,15.7,14.3,13.6,13.0,11.5,9.8,6.9,4.6,.05]
-AL=[10,11,11.6,12.8,14.5,16.7,16.9,15.6,14.1,13.6,12.9,11.4,9.6,6.7,4.4,.05]
+AR=[10,11,11.6,12.4,13.8,15.6,16.0,15.7,14.3,13.6,13.0,11.5,9.8,6.9,4.6,.05]
+AL=[10,11,11.5,12.3,13.7,15.5,16.0,15.6,14.1,13.6,12.9,11.4,9.6,6.7,4.4,.05]
 YF=[-6,-6.3,-6.7,-7.,-7.7,-10.2,-12.1,-14.0,-14.8,-15.3,-15.0,-13.5,-11.4,-7.8,-5.6,-2.05]
 YB=[8.4,9.2,10.2,11.1,12.2,13.9,15.2,16.0,16.1,15.3,13.7,11.5,9.2,5.6,3.3,-1.95]
 _f=[PC(_z,q) for q in(AR,AL,YF,YB)];E_=2.15
@@ -119,12 +119,12 @@ def crown(k,az,z1,amp,ph,w,seed,up=.3,g=1,wave=.55,**q):
     return mk(Q,w,1.05,{'n':3,'prof':TAP,'split':.45,'fan':.8,'seed':seed,'tip':1.2,'N0':110,'soft':2.6,'groove':1.35,'short':(.72,.98),**q})
 sm=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
 _J=lambda i:.28*np.sin(i*2.4+1.)      # neighbours wave together, only a little apart
-BT=[crown(k,a,z,5.5+.8*np.sin(i*1.7),.55+_J(i),w,30+i,up=u,g=1 if a>0 else -1) for i,(k,a,z,m,p,w,u,g) in enumerate((      # own length, swing and height for each, the lower ones first
+BT=[crown(k,a,z,5.5+.8*np.sin(i*1.7),.55+_J(i),w,30+i,up=u*.42,wave=.3,g=1 if a>0 else -1) for i,(k,a,z,m,p,w,u,g) in enumerate((      # own length, swing and height for each, the lower ones first
   (.86,112,128.6,6,.4,2.3,.05,1),(.90,134,127.4,8,1.1,2.3,.10,1),(.95,157,126.2,9,.3,2.3,.05,-1),(1.,180,127.0,8,.9,2.2,.12,1),(.95,-158,125.8,8,.6,2.3,.05,1),(.90,-136,127.8,9,.2,2.3,.12,-1),(.86,-113,128.9,6,.8,2.3,.05,-1),
   (.88,122,133.4,6,.9,1.9,.75,-1),(.93,146,131.6,8,.2,2.0,.80,1),(.98,169,133.0,8,.7,1.9,.85,-1),(.98,-170,131.2,7,.1,1.9,.80,1),(.93,-147,133.2,8,1.0,2.0,.75,-1),(.88,-123,132.2,6,.5,1.9,.75,1),(1.,178,131.0,5,1.4,2.0,.30,1),(.97,152,134.5,5,.2,1.8,.35,1),(.97,-154,134.0,5,.9,1.8,.35,1)))]
 def ribbon(az,z1,g,amp,ph,w,seed,z0=141.,h=.15,flick=1.,rev=1,**k):
     """one wavy lock: comes out from under the top layer, swings in an S and ends in a full flick away from the middle of the back"""
-    n=9;P=[]
+    n=9;P=[];z1=z1+(2.6 if seed<115 else .8);flick=flick*.12;h=min(h,.1)-.75      # only the body under the long locks of hairwisp.py
     for i in range(n):
         q=i/(n-1);z=z0+(z1+1.6-z0)*q;P.append(sp(az+g*amp*np.sin(ph+q*7.2)*(.25+.75*q),z,h+np.interp(q,[0,.2,.45,1],[-1.7,-.5,0,0])+.85*np.sin(ph+1.3+q*7.2)*q))
     e=az+g*amp*np.sin(ph+7.2)
@@ -137,7 +137,7 @@ RB+=[ribbon(180,118.2,1,3,.4,2.5,115,z0=141,h=-.25,flick=.5),ribbon(-149,118.6,-
 RB+=[ribbon(a,z,np.sign(a),2.5,p,3.1,120+i,z0=136,h=-1.15,flick=.22,rev=r) for i,(a,z,p,r) in enumerate((      # behind them straight short ends, they only fill
   (118,118.6,.6,1),(135,116.8,.9,1),(150,116.6,.5,1),(166,114.9,.9,-1),(180,115.6,.6,1),(-120,118.2,.7,1),(-134,117.6,.9,1),(-149,115.6,.5,1),(-163,116.3,.9,-1)))]
 def line(az):a=np.abs((np.asarray(az,float)+180)%360-180);return np.interp(a,[0,20,40,55,70,85,95,104,114,130,180],[42,40,33,27,23,18,12,0,-18,-30,-38])
-ALL=RB+FL+SI+BT+FR+CURL
+ALL=RB+SI+BT+FR+CURL
 if __name__=='__main__':
     import trimesh;O=sys.argv[1]
     if len(sys.argv)<3:

@@ -52,17 +52,17 @@ def psleeve(q,A):
     """long sleeve pushed up over the elbow: rolls of cloth lie behind each other, deepest inside the bend. It lies on the arm"""
     U0,E,W0=(H[x+'_'+q] for x in('upperarm','lowerarm','hand'));l1,l2=np.linalg.norm(E-U0),np.linalg.norm(W0-E);d1,d2=(E-U0)/l1,(W0-E)/l2;s=1 if q=='l' else -1
     tt=np.linspace(0,2,401);C=np.where((tt<1)[:,None],U0+(tt*l1)[:,None]*d1,E+((tt-1)*l2)[:,None]*d2);C=np.stack([nd.gaussian_filter1d(C[:,k],16,mode='nearest') for k in range(3)],1);TG=nz(np.gradient(C,axis=0));AV,AT=A[0],tri(A[1]);n=36;th=np.arange(n)*2*np.pi/n
-    rows=[];prof=[(t,None) for t in np.linspace(.40,1.17,30)];cs=[]
+    rows=[];prof=[(t,None) for t in np.linspace(.40,1.17,44)];cs=[]
     for i,(t,_) in enumerate(prof):
         c=np.array([np.interp(t,tt,C[:,k]) for k in range(3)]);u=nz(np.array([np.interp(t,tt,TG[:,k]) for k in range(3)]));e2=nz(np.cross([0,1,0],u));e2*=np.sign(e2[2]);e3=np.cross(u,e2);e3*=np.sign(e3[1]);D=np.outer(np.cos(th),e2)+np.outer(np.sin(th),e3)
         r=ray(AV,AT,np.tile(c,(n,1)),D,'far');r=np.where(np.isfinite(r)&(r<9),r,np.nan);r=np.where(np.isfinite(r),r,np.nanmean(r) if np.isfinite(r).any() else 4.4);f=np.fft.rfft(r);f[4:]=0;r=np.fft.irfft(f,n)
         x=t-.055*np.cos(th+.5*s)-.02*np.sin(2*th+1.);b=sm((x-.62)/.3);fo=np.sin(2*np.pi*(x-.4)/.128+.9*np.sin(th*1+.7*s)+.5*np.sin(2*th+2*s))
-        lo=.75*(1-.25*b)+b*(.50+.68*np.where(fo>0,np.abs(fo)**.6,-np.abs(fo)**1.3)+.16*np.sin(3*th+t*20))
+        lo=.75*(1-.25*b)+b*(.60+.68*np.where(fo>0,np.abs(fo)**.75,-.62*np.abs(fo)**1.5)+.16*np.sin(3*th+t*20))
         e=sm((t-1.09)/.08);lo=lo*(1-e)+.42*e;rows.append(c+D*(r+lo)[:,None]);cs.append(r)
     c_,D_=c,D
     rows.append(c+D*(r+.10)[:,None]+u*.12);rows.append(c+D*(r+.04)[:,None]-u*.7);F=grid_f(len(rows),n);V=np.concatenate(rows);k=(np.cross(V[F[:,2]]-V[F[:,0]],V[F[:,3]]-V[F[:,1]])*(V[F].mean(1)-np.repeat([np.mean(r_,0) for r_ in rows[:-1]],n,0))).sum(1)
     st=np.r_[0,np.cumsum([np.linalg.norm(a-b,axis=1).mean() for a,b in zip(rows,rows[1:])])];UV=grid_uv(len(rows),n,np.arange(n+1)*(2*np.pi*5.2/n),-st)
-    if k[:n*20].sum()<0:F=F[:,::-1];UV=UV[:,::-1]
+    if k[:n*30].sum()<0:F=F[:,::-1];UV=UV[:,::-1]
     M=dense(A[2],A[3]);kd,i=cKDTree(AV).query(V,k=6);w=1/(kd+.2)**2;w/=w.sum(1)[:,None];M=(M[i]*w[...,None]).sum(1);G=nbr(F,len(V))
     for _ in range(3):M=.5*M+.5*(G@M)
     return V,F,*top4(M),UV

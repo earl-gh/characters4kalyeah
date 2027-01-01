@@ -115,6 +115,8 @@ gx=np.linspace(0,7.4,20);yu=np.nanmean([front(s*gx,np.full(20,z)) for s in(1,-1)
 for i in np.where(mou&(row>=1))[0]:
     t=V[i,0]/cx;X=t*(CXL if t>0 else -CXR);T_=np.clip(t,-1,1);up=V[i,2]>=mid(V[i,0]);r=row[i];b=np.sqrt(max(1-T_**2,0));yb=np.interp(abs(X),gx,YL)
     H=hu(T_) if up else -hl(T_);fz,fy=({1:(1,.0),2:(.5,-.44),3:(.02,-.30),4:(.0,.35)} if up else {1:(1,.05),2:(.52,-.40),3:(.02,-.22),4:(.0,.35)})[r]
+    # toward the corners the lower lip fades flat into the skin: its edge stood 3 mm proud there and caught the light
+    if not up and r in(2,3):fy*=float(sm((.97-abs(T_))/.42))
     e=max(abs(t)-1,0);D[i]=np.array([X,yb+fy*b+(.12 if r>=3 else 0)*(1-b),lz(np.clip(X,CXR,CXL))+fz*H])-W[i];w[i]=30
 near_m=(np.abs(W[:,0])<5.8)&(W[:,2]>122.)&(W[:,2]<126.2)&(W[:,1]<-10);wskin[mou]=0;wskin[near_m&~mou]=.02
 w=np.where(w>0,w,np.where(ball,1,wskin));W=spread(W,D,w,2.);
