@@ -71,3 +71,13 @@ An early step took the light and shadow out of the sheet and kept only the flat 
 - The lips meet at row 3 of the mouth, not at row 2. Moving row 2 onto the line ruins both lips.
 - The purple sleeve has rounder folds and a plum shade in them, never black. `sleeve.py` rebuilds only the sleeves. `scan.js` reports skin at this sleeve, but it counts the arm inside the open cuff; check with a picture.
 - `hl.sh` rebuilds only the long locks, `pb.sh` puts sheet and game side by side.
+
+## Why the face looked like a mask, and the shadow of the bangs
+
+- The front of the face matched the sheet, but the tone loop (`tonemap.py`) only ever looked from the front. At the side of the face the skin fell from light to dark within 2 cm and then stayed flat, too dark and too red. That edge was the mask.
+- The ears were too red. The neck was evenly dark. On the sheet only the strip right under the chin is dark, then the neck opens up toward the collar.
+- `round360.js` takes the head and neck from any side without hair, `r360.py` gives the texel under every pixel, `around.py` compares the tones with the sheet and writes one soft correction in space. `ring.sh` takes 14 views, `aloop.sh rounds strength` repeats it. The sheet has no side view, so the side targets carry on from the edge of the face, the ear and the neck on the front portrait.
+- Keep the correction off the hair roots and off the front of the face, and limit its color part. Otherwise red wedges at the temple and a purple forehead appear.
+- Bangs: on the sheet every lock has a soft warm shadow about 1 cm wide on the skin. `hairshade.py` works it out per texel from the real locks. Run it again after every change of the hair (`full3.sh` does).
+- The layer of hair over the ear had a light rim like the edge of a cap. It now lies in shade.
+- The pale sliver at the corners of the mouth was a real gap: the last ring of the mouth was open by half a millimetre and one looked through the head. `asmo.py` now shuts it. The ridge named above was only part of it.

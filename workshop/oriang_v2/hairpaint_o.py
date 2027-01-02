@@ -43,7 +43,8 @@ def go(O):
     rd=lambda q:np.asarray(Image.open(q)).astype(np.float32)
     WL=np.zeros((SZ,SZ),np.float32);WL[m]=wl;WL=nd.gaussian_filter(WL[tuple(ix)],1.)[...,None]
     BKF=np.zeros((SZ,SZ),np.float32);BKF[m]=sm((side-85)/40);BKF=BKF[tuple(ix)][...,None]      # the back lies in shade, its copper is a little warmer
+    RM=np.zeros((SZ,SZ),np.float32);RM[m]=(own<nS)*sm((side-38)/18)*sm((128-side)/22)*sm((139.5-X[:,2])/4.)*sm((X[:,2]-132.3)/2.2);RM=nd.gaussian_filter(RM[tuple(ix)],2.)[...,None]      # over the ear: the edge of the layer under the locks lies in deep shade, it is no rim of a cap
     for c in 'cnr':
         for t_ in 'ko':Image.fromarray((rd(f'{O}{t_}0_{c}.png')*(1-WL)+rd(f'{O}{t_}_{c}.png')*WL).clip(0,255).astype(np.uint8)).save(f'{O}{t_}_{c}.png')
-        a=rd(f'{O}k_{c}.png')*(1-K)+rd(f'{O}o_{c}.png')*K*(1 if c!='c' else 1+BKF*np.array([.08,.20,.16]));Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f'{O}_{c}.png')
+        a=rd(f'{O}k_{c}.png')*(1-K)+rd(f'{O}o_{c}.png')*K*(1 if c!='c' else 1+BKF*np.array([.08,.20,.16]));a=a*(1-RM*np.array([.62,.60,.56])) if c=='c' else a;Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f'{O}_{c}.png')
     np.savez(O+'_m.npz',v=v,n=n,u=u,i=i);print('hair paint',v.shape,i.shape)

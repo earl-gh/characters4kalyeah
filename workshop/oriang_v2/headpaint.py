@@ -9,19 +9,23 @@ OZ=np.array([119.0,119.15,119.5,120,121,122,123,124,125,126,127,128,129,131,133,
 def samp(img,x,z):
     sh=x.shape;n=x.size;k=-n%1024;f=lambda a:np.pad(a.ravel(),(0,k)).reshape(-1,1024).astype(np.float32)
     return cv2.remap(img,f((x+16)*40-.5),f((145-z)*40-.5),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).reshape(-1,3)[:n].reshape(*sh,3)
+def root(P):
+    x,y,z=P[...,0],P[...,1],P[...,2];u=np.abs(x)
+    # the roots of the hair on the skin, soft at the edge: temple, sideburn, behind the ear, nape. So no bare skin shows between hair and ear
+    yl=np.interp(z,[127.2,128.5,131,134,137,140,143],[-5.2,-6.1,-6.7,-7.2,-8.0,-9.4,-11.5])+.10*np.sin(z*1.1);e=(u<np.interp(z,[126,130,134,136],[11.2,11.0,11.2,12.5]))*(u>5)
+    t=sm((y-yl)/1.9)*sm((z-129.0)/2.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.0)/3.2)*sm((z-119.6-.7*np.cos(x*1.1)-.35*np.sin(x*4.3))/7.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
+    return t
 def skin(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];c=np.ones(P.shape)*SKIN;u=np.abs(x)
     warm=np.exp(-(((u-6.6)/2.6)**2+((z-127.8)/2.4)**2))*(y<-6);c*=1+warm[...,None]*np.array([.03,-.05,-.05])
     ear=sm((u-10.0)/.8)*sm((z-125.3)/.8)*(z<135.5)*sm((y+6.2)/.8);d,l=earo.shade(y,z);o=np.clip(N[...,0]*np.sign(x)*2+.2,0,1)*ear;c=c*(1+ear[...,None]*np.array([.02,-.05,-.04]))
-    c=c*(1-(o*d)[...,None]*np.array([.36,.50,.56]));c=c*(1+(o*l)[...,None]*np.array([.07,.08,.09]))
-    # the roots of the hair on the skin, soft at the edge: temple, sideburn, behind the ear, nape. So no bare skin shows between hair and ear
-    yl=np.interp(z,[127.2,128.5,131,134,137,140,143],[-5.2,-6.1,-6.7,-7.2,-8.0,-9.4,-11.5])+.35*np.sin(z*5.1+y*1.3)*.5;e=(u<np.interp(z,[126,130,134,136],[11.2,11.0,11.2,12.5]))*(u>5)
-    t=sm((y-yl)/1.1)*sm((z-129.0)/1.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.0)/3.2)*sm((z-119.6-.7*np.cos(x*1.1)-.35*np.sin(x*4.3))/7.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
+    c=c*(1-(o*d)[...,None]*np.array([.44,.50,.50]));c=c*(1+(o*l)[...,None]*np.array([.07,.08,.09]))
+    t=root(P)
     st=1+.10*np.sin(y*9+z*2.1)*np.sin(z*.9);return c*(1-.93*t[...,None])+np.array([44,30,27.])*st[...,None]*.93*t[...,None]
 LUP=np.array([(2.62,131.48),(2.78,131.6),(3.0,131.95),(3.3,132.4),(3.6,132.84),(4.0,133.24),(4.5,133.6),(5.0,133.77),(5.5,133.82),(6.0,133.75),(6.5,133.55),(7.0,133.24),(7.5,132.92),(8.05,132.68),(8.6,132.72)])
 import os
 SHADE=np.load('shade.npy') if os.path.exists('shade.npy') else None      # light and shadow of the sheet (shademap.py)
-NECK=np.array([-.62,-.80,-.90])      # warm shadow under the chin; painto.py puts the same one on the body part of the neck
+NECK=np.array([-.34,-.44,-.48])      # warm shadow under the chin; painto.py puts the same one on the body part of the neck
 def light(P,N,k=.95):
     from scipy.ndimage import map_coordinates as mc
     x,y,z=P[...,0],P[...,1],P[...,2];lx=np.interp(z,OZ,OX)-1.1;xs_=np.where(np.abs(x)<lx*.8,x,np.sign(x)*(lx*.8+lx*.2*np.tanh((np.abs(x)-lx*.8)/(lx*.2))));R=np.stack([mc(SHADE[...,i],[((142-z)*20-.5).ravel(),((xs_+14)*20-.5).ravel()],order=1,mode='nearest').reshape(x.shape) for i in range(3)],-1)

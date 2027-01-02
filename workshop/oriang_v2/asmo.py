@@ -13,6 +13,13 @@ for S in(-1,1):
     p=_V*[S,1,1];d=np.linalg.norm(p-[3.85,-12.80,124.72],axis=1);b=lambda q:np.c_[np.ones(len(q)),q[:,0]-4.4,q[:,2]-124.8,(q[:,0]-4.4)**2,(q[:,0]-4.4)*(q[:,2]-124.8),(q[:,2]-124.8)**2]
     r=(d>1.0)&(d<2.8)&(p[:,0]>3.7)&(p[:,1]<-8.8);c=np.linalg.lstsq(b(p[r]),p[r,1],rcond=None)[0];e=p[r,1]-b(p[r])@c;k=np.abs(e)<.15;c=np.linalg.lstsq(b(p[r][k]),p[r,1][k],rcond=None)[0];w=(d<1.7)*(p[:,1]<-9.8)*sm((p[:,0]-3.9)/.3)*sm((1.75-d)/.5);new=b(p)@c;print('mouth corner moved',np.abs((new-p[:,1])*w).max().round(2));_V[:,1]+=(new-p[:,1])*w
 b2=np.array([IX.get(b,-1) for b in bn]);wi_=b2[HD['wi']];wi_[wi_<0]=0;P['head']=(unfold(HD['V'],HD['F'],HD['tag']),HD['F'],wi_,HD['ww']);HD['V']=P['head'][0]
+# the mouth is shut: its last ring was still open by half a millimetre at the corners, one looked through the head. Both halves now lie on one line, the lower a touch over the upper
+_q=np.where((HD['tag']=='mouth')&(HD['row']==4))[0];_x=HD['V'][_q,0];_a,_b=_q[_x.argmax()],_q[_x.argmin()];_up=_q[(_q>_a)&(_q<_b)];_lo=np.setdiff1d(_q,np.r_[_up,_a,_b])
+_c=lambda s:(lambda o:o[np.argsort(HD['V'][o,0])])(np.r_[s,_a,_b]);_cu,_cl=HD['V'][_c(_up)],HD['V'][_c(_lo)];_gap=0
+_md=lambda x,k:(np.interp(x,_cu[:,0],_cu[:,k])+np.interp(x,_cl[:,0],_cl[:,k]))/2
+for s,o,y in((_up,-.01,0.),(_lo,.05,.05)):
+    x=HD['V'][s,0];e=sm((x-_cu[0,0])/.3)*sm((_cu[-1,0]-x)/.3);n_=np.c_[x,_md(x,1)+y*e+.06*e,_md(x,2)+o*e];_gap=max(_gap,np.abs(n_-HD['V'][s]).max());HD['V'][s]=n_
+print('mouth shut, moved',round(float(_gap),3),'upper',len(_up),'lower',len(_lo))
 v_,f_,i_,w_=P['head'];k_=sm((-v_[:,1]-4.5)/3)*sm((v_[:,2]-HCHIN)/2.);h_=i_==IX['head'];s_=(w_*h_).sum(1);t_=s_+(1-s_)*k_;w_=np.where(h_,w_*(t_/np.maximum(s_,1e-6))[:,None],w_*((1-t_)/np.maximum(1-s_,1e-6))[:,None]);w_/=w_.sum(1)[:,None];P['head']=(v_,f_,i_,w_)      # the face moves with the head only
 FIx['head']=np.where(BS['FP']==pn.index('head'))[0]
 for q in 'lr':k='arm_'+q;i=np.where(BS['FP']==pn.index(k))[0];FIx[k]=np.r_[i,np.full(len(P[k][1])-len(i),-1)]
