@@ -13,7 +13,7 @@ def root(P):
     x,y,z=P[...,0],P[...,1],P[...,2];u=np.abs(x)
     # the roots of the hair on the skin, soft at the edge: temple, sideburn, behind the ear, nape. So no bare skin shows between hair and ear
     yl=np.interp(z,[127.2,128.5,131,134,137,140,143],[-5.2,-6.1,-6.7,-7.2,-8.0,-9.4,-11.5])+.10*np.sin(z*1.1);e=(u<np.interp(z,[126,130,134,136],[11.2,11.0,11.2,12.5]))*(u>5)
-    t=sm((y-yl)/1.9)*sm((z-129.0)/2.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.0)/3.2)*sm((z-119.6-.7*np.cos(x*1.1)-.35*np.sin(x*4.3))/7.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
+    t=sm((y-yl)/1.9)*sm((z-129.0)/2.6)*e*np.where(z<135.3,1-sm((y+5.6)/.7),1);t=np.maximum(t,sm((y-2.0)/3.2)*sm((z-119.6-.7*np.cos(x*1.1)-.12*np.sin(x*4.3))/7.)*(z<150));t=np.maximum(t,sm((z-143.5)/2.))
     return t
 def skin(P,N):
     x,y,z=P[...,0],P[...,1],P[...,2];c=np.ones(P.shape)*SKIN;u=np.abs(x)

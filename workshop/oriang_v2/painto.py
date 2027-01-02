@@ -84,6 +84,7 @@ m=np.where(is_('strap_b'))[0];v=V[m];ti=(T[m]-of['strap_b'])%8;a=np.array([-1,-1
 # the purple shirt goes on under the light one: all of the chest below its collar, and the arm inside the sleeve
 co=V[is_('pcol')];ca=np.arctan2(co[:,0],-(co[:,1]-.2));B_=np.linspace(-np.pi,np.pi,25);cz=np.array([np.median(co[np.abs(np.angle(np.exp(1j*(ca-b))))<.25][:,2]) for b in B_]);va=np.arctan2(V[:,0],-(V[:,1]-.2))
 und=(is_('chest')&(V[:,2]<np.interp(va,B_,cz)-5.5*sm((V[:,1]+5.)/4.)))      # at the back the line lies deeper, so a bent neck shows calm skin inside the collar
+LN_=np.interp(va,B_,cz)-5.5*sm((V[:,1]+5.)/4.)
 und=und|(is_('arm_l','arm_r')&(np.abs(V[:,0])<24.5)&(V[:,2]>94))
 C[und]=FM.wantf(np.tile(np.array([72,24,42.]),(und.sum(),1)),1.45)*.8
 m=~sk;C[m]=FM.wantf(C[m].clip(2,247),1.45);C[is_('scalp')]=np.array([30,26,25.])
@@ -145,7 +146,19 @@ if os.path.exists('tone.npy'):
     C[m]*=np.exp(g0*kb[:,None]+(g-g0)*w_[:,None])      # the mean tone goes on over the whole head, neck, arms and feet; only the finer part ends where the front view ends
 # sides, ears and neck: matched from all sides by around.py, so the front of the face is no mask
 if os.path.exists('around.npz'):
-    A_=np.load('around.npz');m=np.where(is_('head','chest')&~und&(V[:,2]>104))[0];q_=((V[m]-A_['O'])/A_['h']).T;g_=np.stack([nd.map_coordinates(A_['G'][...,i],q_,order=1,mode='nearest') for i in range(3)],1);a_=g_.mean(1,keepdims=True);g_=a_+np.clip(g_-a_,-.22,.22);C[m]*=np.exp(g_*(1-HPT.root(V[m])*is_('head')[m])[:,None]);np.save('hs_.npy',np.where(is_('head','chest'),1,0).astype(np.int8))
+    A_=np.load('around.npz');m=np.where(is_('head','chest')&~und&(V[:,2]>104))[0];q_=((V[m]-A_['O'])/A_['h']).T;g_=np.stack([nd.map_coordinates(A_['G'][...,i],q_,order=1,mode='nearest') for i in range(3)],1);a_=g_.mean(1,keepdims=True);rt_=HPT.root(V[m])*is_('head')[m];g_=a_*(1-sm(rt_/.55))[:,None]+np.clip(g_-a_,-.22,.22)*(1-sm(rt_/.12))[:,None];C[m]*=np.exp(g_);np.save('hs_.npy',np.where(is_('head','chest'),1,0).astype(np.int8))
+    # head and body are two sheets of skin that meet on the neck: the body takes the tone of the head right at the seam, direction by direction, fading downward
+    _az=np.arctan2(V[:,0],-(V[:,1]-0.));_c=np.linspace(-np.pi,np.pi,49);_hd,_ch=is_('head'),is_('chest')&~und;_tz=[];_rt=[]
+    for q in _c:
+        nb=np.abs(np.angle(np.exp(1j*(_az-q))))<.16;z1=np.quantile(V[nb&_hd&(V[:,2]<121),2],.01) if (nb&_hd&(V[:,2]<121)).any() else np.nan
+        h_,b_=nb&_hd&(V[:,2]<z1+.9),nb&_ch&(V[:,2]>z1-.9);ok=h_.sum()>8 and b_.sum()>8;_tz.append(z1 if ok else np.nan);_rt.append(np.log(np.median(C[h_],0)/np.median(C[b_],0)) if ok else [np.nan]*3)
+    _tz,_rt=np.array(_tz),np.array(_rt);g_=np.isfinite(_tz);print('seam of the neck: directions',g_.sum(),'of 49, off by',np.abs(np.exp(_rt[g_])-1).max(0).round(2));_rt=np.stack([nd.gaussian_filter1d(np.interp(_c,_c[g_],_rt[g_,k]),1.,mode='wrap') for k in range(3)],1);_tz=np.interp(_c,_c[g_],_tz[g_])
+    m=np.where(_ch)[0];f_=1-.5*sm((np.interp(_az[m],_c,_tz)-V[m,2])/8.);C[m]*=np.exp(np.stack([np.interp(_az[m],_c,_rt[:,k]) for k in range(3)],1).clip(-.3,.3)*f_[:,None]);RO[m]=np.median(RO[_hd&(V[:,2]<119)])
+    # the skin inside the collar takes the tone of the neck right above its line, direction by direction, so a bent neck shows no band
+    _az=np.arctan2(V[:,0],-(V[:,1]-0.));_ln=LN_;_hi=np.where(is_('head','chest')&~und&(V[:,2]<_ln+1.6)&(V[:,2]>_ln+.3))[0];_lo=np.where(is_('chest')&und)[0];_c=np.linspace(-np.pi,np.pi,49)
+    _r=np.array([[np.median(C[_hi[np.abs(np.angle(np.exp(1j*(_az[_hi]-q))))<.3]],0)] for q in _c])[:,0];_r=nd.gaussian_filter1d(_r[:-1],1.5,axis=0,mode='wrap');_r=np.r_[_r,_r[:1]];print('inside the collar, was',np.median(C[_lo],0).round(3),'neck above',np.median(_r,0).round(3))
+    C[_lo]=np.stack([np.interp(_az[_lo],_c,_r[:,k]) for k in range(3)],1)
+    for _A in(RO,ao):_A[_lo]=np.median(_A[_hi])
 # the last word at the line of the lips toward the corners: never lighter than the warm shade there, whatever the loops say
 m=np.where(is_('head')&(V[:,1]<-9)&(np.abs(V[:,2]-124.5)<1.2)&(np.abs(V[:,0]-.4)<5.3))[0];lx_=np.interp(V[m,0],[-4.15,-3.5,-3,-2,-1,0,1,2,3,4,4.5,4.95],[124.62,124.5,124.4,124.17,124.06,124.02,124.1,124.3,124.5,124.76,124.95,125.1]);dz_=V[m,2]-lx_;cx_=np.abs(V[m,0]-.4);ref=np.median(C[m][(np.abs(dz_+.5)<.08)&(cx_>3.4)&(cx_<4.3)],0);lm_=ref*np.array([.66,.60,.58]);w_=(sm((.20-np.abs(dz_+.04))/.09)*sm((cx_-2.3)/.9)*sm((5.0-cx_)/.5))[:,None];C[m]=C[m]*(1-w_)+np.minimum(C[m],lm_)*w_
 im=put(C,(150,120,100));Image.fromarray(im.clip(0,255).astype(np.uint8)).save('site/a.png')

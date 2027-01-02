@@ -81,3 +81,4 @@ An early step took the light and shadow out of the sheet and kept only the flat 
 - Bangs: on the sheet every lock has a soft warm shadow about 1 cm wide on the skin. `hairshade.py` works it out per texel from the real locks. Run it again after every change of the hair (`full3.sh` does).
 - The layer of hair over the ear had a light rim like the edge of a cap. It now lies in shade.
 - The pale sliver at the corners of the mouth was a real gap: the last ring of the mouth was open by half a millimetre and one looked through the head. `asmo.py` now shuts it. The ridge named above was only part of it.
+- Look from behind with a bent neck too. The correction had turned the hair roots at the nape grey-green, and the body part of the neck was a step greener than the head part, which showed as a band above the collar. `painto.py` now keeps the color correction off the roots and gives the body the tone of the head at the seam.
