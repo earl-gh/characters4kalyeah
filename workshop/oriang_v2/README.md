@@ -101,3 +101,17 @@ Measured first. Her shoulder joints were the widest of the five heroes (20.7 per
 Every hero is 127.7 cm from the sole to the top of the hair, standing straight. This is the mean height of Filipino children of 9.0 to 10.0 years, boys and girls together (boys 127.1, girls 128.4): 2018-2019 Expanded National Nutrition Survey, FNRI-DOST, table A.5.
 
 The workshop draws each hero larger. `height.js` gives the factor of each one and draws all five at one scale. Narda 0.85365, Jumong 0.79214, Inggo 0.77645, Jopay 0.69348, Oriang 0.84027. Her file carries hers as `scale`. The files of the finished heroes are not changed. The older notes say 1.30 m for the game.
+
+## One paint style for all five
+
+Lights, tone and materials were already the same for all five. The difference was in the paint. The first four carry nearly flat skin color and let the game light model the form. Oriang's skin had the light and shadow of the sheet painted into it.
+
+Measured straight from the textures (`style.py`): light of the arm 95 before, 109 now (Jopay 106, Jumong and Inggo 115). Spread of light on the shirt 1.50 before, 1.24 now. Middle of the hair black 37 before, the others 25 to 27.
+
+- `family.py` takes the painted light and shadow out of the skin (a quarter stays) and keeps the fine lines of brows, lids, lips and nostrils. The shadow of the bangs stays at about half.
+- `headpaint.py` eye2: the eyes are drawn clean like on the first four. Place, size, color and light are traced from Oriang's own sheet.
+- `paintc.py`, `painto.py`: fewer painted creases and no stains on shirt, sash, skirt and trousers. The real folds and the game light do the work.
+- `hairpaint_o.py`: the black is as deep as the others, the copper is clearer.
+- `five.sh` draws the five side by side. `tonemap.py 0` only measures now, it no longer writes.
+
+The face is now lighter than the sheet on purpose, because the sheet itself is darker than the style of the first four. `tonemap.py` and the corrections it writes must not be fitted to the sheet again after this step.

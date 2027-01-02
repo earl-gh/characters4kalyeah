@@ -69,6 +69,13 @@ def eye(P,C,R,s):
     a=np.arctan2(dz,dx);iris*=(1+.05*np.sin(a*17+3*np.sin(a*5))*sm((t-.45)/.2)*sm((1-t)/.2))[...,None];iris*=(1-.40*sm((t-.86)/.12))[...,None]
     k=aa(R1,.16)[...,None];c=c*(1-k)+iris*k;p=aa(.62,.36)[...,None];c=c*(1-p)+np.array([40,20,14.])*p
     h=np.hypot(X-(-.13-.12*s*0-(.0)),dz-.36);g=sm((.16-h)/.06+.5)[...,None];c=c*(1-g)+252*g;h=np.hypot(dx,dz+.75);g=.28*sm((.5-h)/.45)[...,None];return c*(1-g)+np.array([190,118,48.])*g
+def eye2(P,C,R,s):      # the eye drawn clean like on the first four: white, iris with a dark ring, pupil, one light. Place, size and amber brown are her own
+    d=nz(P-C);X=d[...,0]*R;dx=X*s-(E_['x']-.12);dz=d[...,2]*R-E_['z'];r=np.hypot(dx,dz);r=np.where(d[...,1]>0,9,r);aa=lambda e,w=.05:sm((e-r)/w+.5);R1=E_['R']
+    c=np.ones(P.shape)*np.array([214,192,176.]);c*=(1-.16*sm((np.abs(dx)-1.5)/1.3))[...,None];c*=(1-.50*sm((dz-.15)/1.2))[...,None]
+    t=np.clip(r/R1,0,1);iris=np.array([78,40,16.])+(np.array([156,90,30.])-np.array([78,40,16.]))*sm((-dz+.35)/1.5)[...,None]*sm((1.02-t)/.3)[...,None];iris*=(1-.32*sm((dz+.1)/1.2))[...,None]
+    a=np.arctan2(dz,dx);iris*=(1+.05*np.sin(a*17+3*np.sin(a*5))*sm((t-.45)/.2)*sm((1-t)/.2))[...,None];iris*=(1-.45*sm((t-.86)/.12))[...,None]
+    k=aa(R1,.08)[...,None];c=c*(1-k)+iris*k;p=aa(.50*R1,.10)[...,None];c=c*(1-p)+np.array([38,18,11.])*p
+    h=np.hypot(X-(-.28-.34*s),dz-.25);g=sm((.175-h)/.06+.5)[...,None];c=c*(1-g)+255*g;h=np.hypot(dx-.45,dz+.72);g=.30*sm((.34-h)/.3)[...,None];return c*(1-g)+np.array([205,140,75.])*g
 if __name__=='__main__':
     from fit import BS,pn;from mj import out
     H=np.load('headj.npz',allow_pickle=True);V,F=H['V'],H['F'];fi=np.where(BS['FP']==pn.index('head'))[0];LB=np.load('../n43/lod0.npz');U=LB['UV'][fi].astype(float);m=F>=0

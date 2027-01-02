@@ -34,7 +34,8 @@ T=np.clip(O+k_*R,np.where(eye[...,None],np.log(.12),np.log([.35,.30,.28])),np.lo
 ll=np.interp(X,[-4.15,-3.5,-3,-2,-1,0,1,2,3,4,4.5,4.95],[124.62,124.5,124.4,124.17,124.06,124.02,124.1,124.3,124.5,124.76,124.95,125.1]);dn=ll-Z
 wl=np.clip((.42-dn)/.12,0,1)*np.clip((dn+.05)/.05,0,1)*np.clip((np.abs(X-.4)-1.6)/1.,0,1)*np.clip((4.75-np.abs(X-.4))/.5,0,1);r_=np.clip(((145-(ll-.5))*D).astype(int),0,599);B_=T[r_,np.arange(600)[None].repeat(600,0)]
 B_=np.stack([nd.gaussian_filter1d(B_[...,i],3,axis=1) for i in range(3)],-1);T=(T+(np.minimum(0,(B_-T).mean(2)+.06)*wl)[...,None]).astype(np.float32)
-np.save('tone.npy',T);np.save('tone0.npy',np.median(T[e(ok,.5)],0))
+import sys
+if len(sys.argv)<2 or float(sys.argv[1])>0:np.save('tone.npy',T);np.save('tone0.npy',np.median(T[e(ok,.5)],0))      # strength 0 only measures
 E=np.abs(S-M).mean(2);r=lambda m:round(float(E[m].mean()),1);print('mean difference of 255: skin',r(ok),'eyes',r(eye),'| over 20:',round(float((E[ok]>20).mean()*100),1),'% of the skin. mean tone sheet',S[ok].mean(0).round(),'game',M[ok].mean(0).round())
 for n,m in(('white',(M.mean(2)>95)),('iris',M.mean(2)<=95)):m=m&e(eye,.1);print(n,'sheet',S[m].mean(0).round(),'game',M[m].mean(0).round())
 Image.fromarray(np.hstack([S,M,np.exp(T)*150,ok[...,None]*S]).clip(0,255).astype(np.uint8)).save('t/tone.png')
