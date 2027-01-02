@@ -1,0 +1,3 @@
+// does a new build of the code move any point? node same.js old.js new.js clip
+const[,,A,B,k]=process.argv,run=f=>{const d='./site/';require(d+'core.js');require(d+'narda.js');delete require.cache[require.resolve(f)];require(f);const N=require('./site/oriang.json'),N2=JSON.parse(JSON.stringify(N)),c=require('../nrd/clips_nf.js')[+k],P=new KidPlayer(N2.K,[]),H=new OriangHero(N2),o=[];for(let n=0;n<150;n++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},c.fn(n/60)),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z));if(n%30==29)o.push(Float32Array.from(H.pos))}return o};
+const a=run(A),b=run(B);let m=0;a.forEach((x,i)=>x.forEach((v,j)=>{m=Math.max(m,Math.abs(v-b[i][j]))}));console.log('clip',k,'most any point moved',m.toFixed(4),'cm')

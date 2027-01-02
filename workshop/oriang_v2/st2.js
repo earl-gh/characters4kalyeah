@@ -1,0 +1,4 @@
+// stretch of the base sheet by rows: node st2.js clip frame
+const d='./site/';for(const f of['core','narda','oriang'])require(d+f+'.js');const N=require(d+'oriang.json'),[,,k,fr]=process.argv,c=[...require('../nrd/clips_nf.js'),...require('../nrd/clips_shot.js')][+k],P=new KidPlayer(N.K,[]),H=new OriangHero(N);for(let q=0;q<=+fr;q++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},c.fn(q/60)),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))}
+const M=H.MB,G=M.sk.X0,C=40,L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);for(const[n,X]of[['x',M.sk.x],['sx',M.sk.sx]]){console.log(n,'down / across, every 2nd column, percent of rest');for(let r=1;r<G.length/C;r++){let s='',u='';for(let j=0;j<C;j+=2){const i=r*C+j,a=r*C+(j+1)%C;s+=String(Math.round(100*L(X[i],X[i-C])/L(G[i],G[i-C]))).padStart(4);u+=String(Math.round(100*L(X[i],X[a])/L(G[i],G[a]))).padStart(4)}console.log(G[r*C][2].toFixed(0),s,' | ',u)}}
+console.log('ride',M.sk.rd?[...M.sk.rd].filter(q=>q>.02).length:0)

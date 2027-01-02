@@ -1,0 +1,5 @@
+// front skirt points: height off each thigh, simulated and shown. node off.js clip frame side
+const d='./site/';for(const f of['core','narda','oriang'])require(d+f+'.js');const N=require(d+'oriang.json'),M=KidMath,CS=require('../nrd/clips_nf.js');const[,,k,f,q]=process.argv,c=CS[k],P=new KidPlayer(N.K,[]),H=new OriangHero(N);
+for(let F=0;F<=+f;F++){P.update(Object.assign({mx:0,my:0,yaw:0,pitch:-7},c.fn(F/60+1e-7)),1/60);H.run(P.B,1/60,(x,y,z)=>P.gz(x,y,z))}
+const s=H.MB.sk,S=H.solids(),z=S[q=='l'?0:4],ab=M.sub(z.b,z.a),L=M.len(ab),off=p=>{const a=M.sub(p,z.a),t=M.dot(a,ab)/L/L,tt=Math.min(Math.max(t,0),1);return t.toFixed(1)+':'+(M.len(M.sub(a,M.mul(ab,tt)))-z.r0).toFixed(1)};
+for(const a of[0,15,30,45,60,80]){const an=(q=='l'?1:-1)*a;let b=0,bd=9;for(let i=0;i<40;i++){const e=Math.abs(Math.atan2(s.o[i][0],-s.o[i][1])-an/57.3);if(e<bd){bd=e;b=i}}console.log('az',a,'sim',[0,2,3,5,7,9].map(r=>off(s.x[r*40+b])).join(' '),'| shown',[0,2,3,5,7,9].map(r=>off(s.sx[r*40+b])).join(' '),'| ride',s.rd?s.rd[9*40+b].toFixed(2):'')}
