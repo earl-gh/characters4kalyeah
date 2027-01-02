@@ -155,7 +155,7 @@ if os.path.exists('around.npz'):
     _tz,_rt=np.array(_tz),np.array(_rt);g_=np.isfinite(_tz);print('seam of the neck: directions',g_.sum(),'of 49, off by',np.abs(np.exp(_rt[g_])-1).max(0).round(2));_rt=np.stack([nd.gaussian_filter1d(np.interp(_c,_c[g_],_rt[g_,k]),1.,mode='wrap') for k in range(3)],1);_tz=np.interp(_c,_c[g_],_tz[g_])
     m=np.where(_ch)[0];f_=1-.5*sm((np.interp(_az[m],_c,_tz)-V[m,2])/8.);C[m]*=np.exp(np.stack([np.interp(_az[m],_c,_rt[:,k]) for k in range(3)],1).clip(-.3,.3)*f_[:,None]);RO[m]=np.median(RO[_hd&(V[:,2]<119)])
     # the skin inside the collar takes the tone of the neck right above its line, direction by direction, so a bent neck shows no band
-    _az=np.arctan2(V[:,0],-(V[:,1]-0.));_ln=LN_;_hi=np.where(is_('head','chest')&~und&(V[:,2]<_ln+1.6)&(V[:,2]>_ln+.3))[0];_lo=np.where(is_('chest')&und)[0];_c=np.linspace(-np.pi,np.pi,49)
+    _az=np.arctan2(V[:,0],-(V[:,1]-0.));_ln=LN_;_hi=np.where(is_('head','chest')&~und&(V[:,2]<_ln+1.6)&(V[:,2]>_ln+.3))[0];_lo=np.where(is_('chest')&und&~((V[:,2]<100)|((np.abs(V[:,0])>10.5)&(V[:,2]<107))))[0];_c=np.linspace(-np.pi,np.pi,49)
     _r=np.array([[np.median(C[_hi[np.abs(np.angle(np.exp(1j*(_az[_hi]-q))))<.3]],0)] for q in _c])[:,0];_r=nd.gaussian_filter1d(_r[:-1],1.5,axis=0,mode='wrap');_r=np.r_[_r,_r[:1]];print('inside the collar, was',np.median(C[_lo],0).round(3),'neck above',np.median(_r,0).round(3))
     C[_lo]=np.stack([np.interp(_az[_lo],_c,_r[:,k]) for k in range(3)],1)
     for _A in(RO,ao):_A[_lo]=np.median(_A[_hi])
