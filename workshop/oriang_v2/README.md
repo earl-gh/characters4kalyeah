@@ -82,3 +82,22 @@ An early step took the light and shadow out of the sheet and kept only the flat 
 - The layer of hair over the ear had a light rim like the edge of a cap. It now lies in shade.
 - The pale sliver at the corners of the mouth was a real gap: the last ring of the mouth was open by half a millimetre and one looked through the head. `asmo.py` now shuts it. The ridge named above was only part of it.
 - Look from behind with a bent neck too. The correction had turned the hair roots at the nape grey-green, and the body part of the neck was a step greener than the head part, which showed as a band above the collar. `painto.py` now keeps the color correction off the roots and gives the body the tone of the head at the seam.
+
+## Shoulders: arms on top of the torso
+
+Measured first. Her shoulder joints were the widest of the five heroes (20.7 percent of her height, the others 17 to 20), and the shoulder line lay 2 to 3 cm lower than on the sheet. So the shirt slid from the neck like a cape and the arms seemed to start at the chest.
+
+- `shtrace.py` traces the top line of the shoulder on the sheet and compares it with the model and the four finished heroes.
+- `shoulder_o.py` lifts shoulder, shirt and joint together in one smooth field. The joint went from 15.7 out and 108.3 high to 14.0 and 109.5. Sash and strap keep their place at the neck.
+- The sleeve follows the arm down to its hem. Before, it stood off more and more.
+- The purple sleeve hangs on arm bones only. Before, it took rib bones at the armpit and tore into sharp pieces when the arm went up.
+- The turned in edge lies deeper, and the hidden skin at the armpit lies deeper and takes the bones of the shirt, so nothing comes through.
+- The hidden arm is slimmer, but the hidden ribs next to it stay where they are. First they were drawn outward too and came through the shirt under the arm.
+- `hidep.js` and `ray.js` tell which part a strange spot in a picture belongs to.
+- `poke2.js` lists points that stand outside the shirt near the armpit.
+
+## One fixed height
+
+Every hero is 127.7 cm from the sole to the top of the hair, standing straight. This is the mean height of Filipino children of 9.0 to 10.0 years, boys and girls together (boys 127.1, girls 128.4): 2018-2019 Expanded National Nutrition Survey, FNRI-DOST, table A.5.
+
+The workshop draws each hero larger. `height.js` gives the factor of each one and draws all five at one scale. Narda 0.85365, Jumong 0.79214, Inggo 0.77645, Jopay 0.69348, Oriang 0.84027. Her file carries hers as `scale`. The files of the finished heroes are not changed. The older notes say 1.30 m for the game.

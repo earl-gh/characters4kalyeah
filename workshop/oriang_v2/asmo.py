@@ -228,4 +228,5 @@ D.update(n=int(off[-1]),nb=int(off[1]),v=b64(cat('v').astype('f4')),nn=b64(cat('
 # it is dim inside the clothes: the shirt has a real inner layer (shade), everything else shows its back (inside)
 pa_=np.array([str(p) for p in D['part']]);sr_=cat('src').astype(int);hid=np.isin(pa_,['tank','psl_l','psl_r','pcol','skA','skB','pants','sash']);D['inside']=[[int(i),.45] for i in np.where(hid)[0]]
 vv_=cat('v');tk_=np.where((pa_=='tank')&(sr_-of['tank']>=NT))[0];od=cKDTree(vv_[(pa_=='tank')&(sr_-of['tank']<NT)]).query(vv_[tk_])[0];D['shade']=[[int(i),.62] for i,d in zip(tk_,od) if d>.12]
+_z=cat('v')[:,2];D['height_cm']=127.7;D['scale']=round(127.7/float(_z.max()-_z.min()),5)      # one fixed height for every hero, see height.js
 json.dump(D,open('site/oriang.json','w'),default=float);print('points',D['n'],'triangles',len(T),[(g,n//3) for _,n,g in grp],os.path.getsize('site/oriang.json')//1024,'KB','height',cat('v')[:,2].max().round(1))

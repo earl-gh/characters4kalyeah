@@ -27,11 +27,11 @@ def closer(Q,H,rep=True):
             V=V+d/np.maximum(r,1e-6)[:,None]*sh[:,None];print('  ',k,q,'closer to the arm by up to',(-sh).max().round(2));a[0]=V;Q['P'][k]=tuple(a)
         for k in('arm_'+q,'chest'):      # skin inside the shirt at the armpit, never seen: a little slimmer, so a raised arm stays inside
             a=list(Q['P'][k]);V=np.asarray(a[0],float);g=V-U;t=g@ax/L;d=g-np.outer(t*L,ax);r=np.linalg.norm(d,axis=1);h=d@up/np.maximum(r,1e-6)
-            k_=(.16+.36*sm((.1-h)/.6))*sm((.35-h)/.6)*(1-sm((t-.6)/.25))*sm((V[:,0]*s-8)/4)*(r<14);a[0]=V-d*k_[:,None];Q['P'][k]=tuple(a)
+            k_=(.16+.46*sm((.1-h)/.6))*sm((.35-h)/.6)*(1-sm((t-.6)/.25))*sm((V[:,0]*s-8)/4)*(1-sm((r-5.)/3.));a[0]=V-d*k_[:,None];Q['P'][k]=tuple(a)
 TT=np.array([.1,.3,.45,.6,.8]);FULL=np.array([5.2,4.75,4.55,4.5,4.5])
 def topline(V,xs):return np.array([max(V[np.abs(V[:,0]-x)<.35][:,2].max(),V[np.abs(V[:,0]+x)<.35][:,2].max()) for x in xs])
 def under(Q,H):
-    """hidden skin at the armpit lies at least 1.7 cm under the shirt, and the turned in edge of the sleeve takes the bones of the cloth over it"""
+    """hidden skin at the armpit lies about 2.5 cm under the shirt, and the turned in edge of the sleeve takes the bones of the cloth over it"""
     from scipy.spatial import cKDTree as K_
     a=list(Q['P']['tank']);V=np.asarray(a[0],float);F=np.asarray(a[1]);NT=Q['NT'];F=F[(F<NT).all(1)];n=np.zeros((NT,3))
     for i,j,k in((0,1,2),(0,2,3)):
@@ -43,15 +43,15 @@ def under(Q,H):
     for k in('chest','arm_l','arm_r'):
         b=list(Q['P'][k]);X=np.asarray(b[0],float);X0=X.copy();M=np.c_[np.where(X[:,0]<0,-1.,1.),np.ones((len(X),2))];p=X*M;t=(p-U)@ax
         w=sm((p[:,0]-7.5)/3)*sm((p[:,2]-86)/4)*sm((109-p[:,2])/4)*(1-sm((t-.5)/.14))
-        for _ in range(3):
-            d,i=T.query(X,k=6);q=1/(d+.2)**2;q/=q.sum(1)[:,None];N=(n[i]*q[...,None]).sum(1);N/=np.maximum(np.linalg.norm(N,axis=1),1e-9)[:,None];dep=(((V[i]-X[:,None])*N[:,None]).sum(2)*q).sum(1);X=X-N*(np.clip(1.7-dep,0,1.2)*w*.7)[:,None]
+        for _ in range(5):
+            d,i=T.query(X,k=6);q=1/(d+.2)**2;q/=q.sum(1)[:,None];N=(n[i]*q[...,None]).sum(1);N/=np.maximum(np.linalg.norm(N,axis=1),1e-9)[:,None];dep=(((V[i]-X[:,None])*N[:,None]).sum(2)*q).sum(1);X=X-N*(np.clip(2.9-dep,0,2.4)*w*.7)[:,None]
         print('  ',k,'armpit skin deeper by up to',np.linalg.norm(X-X0,axis=1).max().round(2));b[0]=X;Q['P'][k]=tuple(b)
     WI,WW=np.array(a[2])[:NT],np.array(a[3],float)[:NT];nb=max(int(WI.max()),max(int(np.max(Q['P'][k][2])) for k in('chest','arm_l','arm_r','psl_l','psl_r')))+1;DS=np.zeros((NT,nb))
     for c in range(4):np.add.at(DS,(np.arange(NT),WI[:,c]),WW[:,c])
     for k in('chest','arm_l','arm_r'):
         b=list(Q['P'][k]);X=np.asarray(b[0],float);p=X*np.c_[np.where(X[:,0]<0,-1.,1.),np.ones((len(X),2))];t=(p-U)@ax;D=np.zeros((len(X),nb));wi,ww=np.array(b[2]),np.array(b[3],float)
         for c in range(4):np.add.at(D,(np.arange(len(X)),wi[:,c]),ww[:,c])
-        m=sm((p[:,0]-9)/3)*sm((114-p[:,2])/3)*(1-sm((t-.48)/.22))
+        m=sm((p[:,0]-9)/3)*sm((114-p[:,2])/3)*(1-sm((t-.22)/.25))
         d,i=T.query(X,k=5);q=1/(d+.3)**2;q/=q.sum(1)[:,None];S=(DS[i]*q[...,None]).sum(1);D=D*(1-m)[:,None]+S*m[:,None]
         o=np.argsort(-D,1)[:,:4];w=np.take_along_axis(D,o,1);w/=w.sum(1)[:,None];wi[:]=o;b[2]=wi;b[3]=w.astype(np.asarray(b[3]).dtype);Q['P'][k]=tuple(b)
     wi,ww=np.array(a[2]),np.array(a[3]);s=np.where(np.abs(V[NT:,0])>15)[0]+NT;i=T.query(V[s])[1];wi[s],ww[s]=wi[i],ww[i];
