@@ -8,7 +8,7 @@
 - This is the working format. A Unity FBX is not made yet. The original files of the hero are not changed.
 - Build scripts, checks and notes: `workshop/oriang_v2`.
 
-Height: `height_cm` and `scale` in the json set the fixed height of 127.7 cm, the average of a nine year old Filipino child. Only Oriang carries these two values so far.
+Height: `height_cm` and `scale` in the json set the fixed height of 127.7 cm, the average of a nine year old Filipino child. It is the same for every hero. The model is drawn larger; multiply it by `scale` when it goes into the game.
 
 Barefoot: in the 14 test clips no toe is more than 0.5 cm under the floor.
 

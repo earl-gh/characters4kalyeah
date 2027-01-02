@@ -25,3 +25,5 @@ Kneel: the back foot stands on its toes with the heel up. Before, the sole lay f
 Toes: `K.toe` in the json is the side outline of the toes, measured with `workshop/jopay_v2/toehull.js`. In every move the toes bend or curl until they are free of the floor. Before, they went up to 7 cm into it. In the knee slide a foot that turns over on its tip is lifted, the knee moves up to 9 cm for about 8 frames. Hips, head and timing are as before.
 
 Slipper: `slipper.js` holds the band between the toes and at both edges of the sole and lays it tight over the bent foot. Before, it followed the folding skin, broke in the middle and sank in. On a flat foot only the edges that lay under the skin moved out.
+
+Height: `height_cm` and `scale` in the json set the fixed height of 127.7 cm, the average of a nine year old Filipino child, the same for every hero. The model is drawn larger; multiply it by `scale` when it goes into the game.

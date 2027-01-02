@@ -104,7 +104,7 @@ All of this was said by the user while Narda was made. The newest decision stand
 - Ribbons never clip into strap, shirt, shoulder, arm or slingshot.
 - Glass has no color tint. It is clear, looks thick like real glass, and never like plastic.
 - One output only: Narda, Jumong and Inggo run side by side, and one column of small screens on the right shows each one close, head to chest. No separate zoom film.
-- Every hero has the same real speed at 1.30 m. A correction that one hero needs goes to all heroes, and the user hears about it before it goes in, with the reason. Never give one hero a different speed, jump or timing in silence.
+- Every hero has the same fixed height, 127.7 cm, and the same real speed at that height (it was 1.30 m before). A correction that one hero needs goes to all heroes, and the user hears about it before it goes in, with the reason. Never give one hero a different speed, jump or timing in silence.
 
 ## Added 2026-12-26 (faces, joints, props)
 

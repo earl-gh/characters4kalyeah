@@ -100,7 +100,7 @@ Measured first. Her shoulder joints were the widest of the five heroes (20.7 per
 
 Every hero is 127.7 cm from the sole to the top of the hair, standing straight. This is the mean height of Filipino children of 9.0 to 10.0 years, boys and girls together (boys 127.1, girls 128.4): 2018-2019 Expanded National Nutrition Survey, FNRI-DOST, table A.5.
 
-The workshop draws each hero larger. `height.js` gives the factor of each one and draws all five at one scale. Narda 0.85365, Jumong 0.79214, Inggo 0.77645, Jopay 0.69348, Oriang 0.84027. Her file carries hers as `scale`. The files of the finished heroes are not changed. The older notes say 1.30 m for the game.
+The workshop draws each hero larger. `height.js` gives the factor of each one and draws all five at one scale. Narda 0.85365, Jumong 0.79214, Inggo 0.77645, Jopay 0.69348, Oriang 0.84027. Every hero file carries its own factor as `scale`, and the height as `height_cm`. The older study notes say 1.30 m; 127.7 cm replaces that.
 
 ## One paint style for all five
 

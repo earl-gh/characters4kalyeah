@@ -15,3 +15,5 @@ Kneel: the back foot stands on its toes with the heel up, the ankle bends at mos
 Toes: `K.toe` is the side outline of her toes. In every move they bend or curl until they are free of the floor. In the 14 test clips no toe is more than 0.5 cm under it.
 
 Slipper: `slipper.js` holds the band between the toes and at both edges of the sole and lays it tight over the bent foot.
+
+Height: `height_cm` and `scale` in the json set the fixed height of 127.7 cm, the average of a nine year old Filipino child, the same for every hero. The model is drawn larger; multiply it by `scale` when it goes into the game.
